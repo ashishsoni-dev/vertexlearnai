@@ -18,7 +18,7 @@ The application has been deployed as an internship demonstration. It should not 
 | Backend API base | https://vertexlearnai-production.up.railway.app/api/v1 |
 | Source repository | https://github.com/ashishsoni-dev/vertexlearnai |
 
-The GitHub repository is private.
+The GitHub repository is public. Keep credentials and provider secrets out of the repository.
 
 ## 3. Hosting architecture
 
