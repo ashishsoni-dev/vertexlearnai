@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./global.css";
+@import "./landing.css";
+@import "./catalog.css";
+@import "./auth.css";
+@import "./student-dashboard.css";
+@import "./student-my-courses.css";
+@import "./assignments-quizzes.css";
+@import "./student-learning-center.css";
+@import "./instructor-dashboard.css";
+@import "./instructor-operations.css";
+@import "./course-management.css";
+@import "./admin-workspace.css";
+@import "./course-discussions.css";
+@import "./typography.css";
+@import "./notifications.css";
+
+/* Keep the approved open hero and calm mascot motion. */
+@import "./home-hero-restoration.css";
+
+/* Shared Obsidian Coral theme. */
+@import "./theme-refinement.css";
+
+/* Public and workspace dark-theme refinements. */
+@import "./catalog-design-v2.css";
+@import "./register-page-design-v1.css";
+@import "./login-page-design-v1.css";
+@import "./forgot-password-page-design-v1.css";
+@import "./student-dashboard-design-v1.css";
+@import "./instructor-landing.css";
+@import "./public-discovery.css";
+
+/* Soft Pearl light mode — public-facing pages. */
+@import "./homepage-light-refinement.css";
+@import "./public-discovery-light-refinement.css";
+@import "./catalog-light-refinement.css";
+@import "./course-details-light-refinement.css";
+
+/* Soft Pearl light mode — Student workspace. */
+@import "./student-workspace-light-refinement.css";
+
+/* Soft Pearl light mode — authentication and nested Student course routes;
+   keep last so these route-specific corrections win without changing dark mode. */
+@import "./auth-and-student-course-light-refinement.css";
+
+/* Soft Pearl light mode — Admin workspace only. */
+@import "./admin-workspace-light-refinement.css";

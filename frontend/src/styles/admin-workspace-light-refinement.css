@@ -1,0 +1,768 @@
+/* VertexLearn AI — Soft Pearl light mode: Admin workspace only.
+   Covers dashboard, users, course approvals, moderation, analytics and notifications.
+   All selectors are scoped to the Admin workspace and light theme. */
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] {
+  --color-bg: #EEE9F0;
+  --color-bg-elevated: #F7F3F7;
+  --color-surface: #F7F3F7;
+  --color-surface-2: #EFE9F2;
+  --color-surface-3: #E5DDE9;
+  --color-border: #DCD2E1;
+  --color-border-strong: #C8BCCF;
+
+  --color-primary: #B83F56;
+  --color-primary-hover: #963348;
+  --color-primary-soft: #B83F56;
+  --color-secondary: #6E4AC7;
+  --color-accent: #6E4AC7;
+  --color-ai: #6E4AC7;
+  --color-pink: #B83F56;
+  --color-gold: #946000;
+
+  --color-success: #167A5A;
+  --color-warning: #946000;
+  --color-danger: #B4233C;
+  --color-info: #6E4AC7;
+
+  --color-text: #29232D;
+  --color-text-muted: #5F5665;
+  --color-text-soft: #776D7C;
+  --color-text-disabled: #908695;
+
+  --color-shadow: rgba(54, 37, 61, 0.09);
+  --color-card-glow: rgba(110, 74, 199, 0.08);
+  --color-focus-ring: #6E4AC7;
+
+  --admin-chart-text: #514957;
+  --admin-chart-grid: rgba(103, 88, 112, 0.20);
+
+  color: #29232D;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(110, 74, 199, 0.045), transparent 34%),
+    radial-gradient(ellipse at 8% 12%, rgba(184, 63, 86, 0.035), transparent 30%),
+    #EEE9F0;
+}
+
+/* Admin workspace shell */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .workspace-sidebar {
+  background: rgba(247, 243, 247, 0.95);
+  border-right-color: #DCD2E1;
+  box-shadow: 8px 0 28px rgba(54, 37, 61, 0.035);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .workspace-label {
+  color: #776D7C;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-link {
+  color: #625969;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-link:hover {
+  color: #29232D;
+  background: #EFE9F2;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-link.active {
+  color: #963348;
+  background: linear-gradient(100deg, rgba(184, 63, 86, 0.12), rgba(110, 74, 199, 0.055));
+  border-color: rgba(184, 63, 86, 0.22);
+  box-shadow: inset 3px 0 #B83F56;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-link.active svg {
+  color: #B83F56;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-bottom {
+  background: linear-gradient(145deg, #F7F3F7, #EEE8F1);
+  border-color: #DCD2E1;
+  box-shadow: 0 8px 22px rgba(54, 37, 61, 0.045);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-help-icon {
+  color: #6E4AC7;
+  background: rgba(110, 74, 199, 0.09);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-bottom strong {
+  color: #332B38;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .sidebar-bottom p {
+  color: #756B7A;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .workspace-topbar {
+  background: rgba(247, 243, 247, 0.90);
+  border-bottom-color: #DCD2E1;
+  box-shadow: 0 5px 20px rgba(54, 37, 61, 0.025);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .workspace-content {
+  background: transparent;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .demo-label {
+  color: #946000;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .role-switcher {
+  color: #756B7A;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .icon-button {
+  color: #625969;
+  background: #F7F3F7;
+  border-color: #DCD2E1;
+  box-shadow: 0 3px 10px rgba(54, 37, 61, 0.035);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .icon-button:hover {
+  color: #963348;
+  background: #F2EAF0;
+  border-color: rgba(184, 63, 86, 0.35);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .global-search-field,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .global-search-dropdown {
+  color: #514957;
+  background: #F7F3F7;
+  border-color: #DCD2E1;
+  box-shadow: 0 14px 35px rgba(54, 37, 61, 0.10);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .global-search-result:hover,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .global-search-result.is-active {
+  background: #EFE9F2;
+}
+
+/* Shared Admin surfaces, hero and supporting information */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page {
+  color: #29232D;
+  --admin-chart-text: #514957;
+  --admin-chart-grid: rgba(103, 88, 112, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-hero {
+  color: #29232D;
+  border-color: #D7C9DD;
+  background:
+    radial-gradient(ellipse at 80% 42%, rgba(110, 74, 199, 0.13), transparent 42%),
+    radial-gradient(ellipse at 8% 8%, rgba(184, 63, 86, 0.11), transparent 43%),
+    linear-gradient(112deg, #E8DFEB 0%, #F1EAF1 58%, #EEE8F1 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.78), 0 16px 38px rgba(54, 37, 61, 0.085);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-hero::after {
+  background: linear-gradient(90deg, transparent, #B83F56, #6E4AC7, transparent);
+  opacity: 0.72;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-eyebrow {
+  color: #A63C52;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-hero h1,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-panel-heading h2 {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-hero p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-hero-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-panel-footnote {
+  color: #5F5665;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-live-dot {
+  background: #946000;
+  box-shadow: 0 0 9px rgba(148, 96, 0, 0.24);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-hero-art {
+  color: #6E4AC7;
+  filter: drop-shadow(0 0 17px rgba(110, 74, 199, 0.20));
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-hero-art > svg:first-child {
+  color: #6E4AC7;
+  border-color: rgba(110, 74, 199, 0.25);
+  background: linear-gradient(145deg, rgba(110, 74, 199, 0.13), rgba(184, 63, 86, 0.10));
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-orbit {
+  border-color: rgba(110, 74, 199, 0.30);
+  border-left-color: transparent;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-orbit.orbit-two {
+  border-color: rgba(184, 63, 86, 0.25);
+  border-right-color: transparent;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-art-spark {
+  color: #B83F56;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-demo-note {
+  color: #514957;
+  background: rgba(110, 74, 199, 0.075);
+  border-color: rgba(110, 74, 199, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-demo-note svg {
+  color: #6E4AC7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-card,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-panel,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-approval-card,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-card {
+  color: #29232D;
+  background: linear-gradient(145deg, #FBF8FB 0%, #F0EAF2 100%);
+  border-color: #DCD2E1;
+  box-shadow: 0 10px 28px rgba(54, 37, 61, 0.065);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-panel:hover,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-card:hover,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-approval-card:hover,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-card:hover {
+  border-color: rgba(110, 74, 199, 0.32);
+  box-shadow: 0 13px 28px rgba(54, 37, 61, 0.095);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-panel-heading h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-copy strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-copy > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-compact-copy strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-summary strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-completion-row strong {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-copy small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-compact-copy small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-chart-legend,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-role-legend > div,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-summary > div,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-completion-row > div:first-child {
+  color: #5F5665;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-chart-period,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-result-count {
+  color: #5F5665;
+  background: #EFE9F2;
+  border-color: #DCD2E1;
+}
+
+/* Metric, shortcut and report icons: coral/violet/amber with success kept semantic. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-course-mark,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-type-icon {
+  color: #6E4AC7;
+  background: rgba(110, 74, 199, 0.10);
+  border-color: rgba(110, 74, 199, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-icon.cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-icon.cyan {
+  color: #6E4AC7;
+  background: rgba(110, 74, 199, 0.10);
+  border-color: rgba(110, 74, 199, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-icon.pink,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-icon.pink {
+  color: #A63C52;
+  background: rgba(184, 63, 86, 0.10);
+  border-color: rgba(184, 63, 86, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-icon.green {
+  color: #167A5A;
+  background: rgba(22, 122, 90, 0.10);
+  border-color: rgba(22, 122, 90, 0.22);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-icon.amber {
+  color: #946000;
+  background: rgba(148, 96, 0, 0.10);
+  border-color: rgba(148, 96, 0, 0.22);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-course-mark,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-summary svg,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-empty-state svg,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-type-icon {
+  color: #6E4AC7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-link {
+  color: #29232D;
+  background: #F7F3F7;
+  border-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-link:hover {
+  background: #F2ECF4;
+  border-color: rgba(184, 63, 86, 0.34);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-link strong {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-link small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-link > svg {
+  color: #6A6071;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-text-link {
+  color: #6E4AC7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-text-link:hover {
+  color: #4F2EA6;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-chart-legend .legend-violet {
+  background: #B83F56;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-chart-legend .legend-cyan {
+  background: #6E4AC7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-role-legend i {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.64);
+}
+
+/* Tables, filters and role controls */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-table-panel,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-approval-panel,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-moderation-panel {
+  background: linear-gradient(145deg, #FBF8FB 0%, #F0EAF2 100%);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-search,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-filter-label select,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-role-select {
+  color: #29232D;
+  background: #FBF8FB;
+  border-color: #D4C8DB;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-search:focus-within,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-filter-label select:focus-visible,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-role-select:focus-visible {
+  border-color: #6E4AC7;
+  box-shadow: 0 0 0 3px rgba(110, 74, 199, 0.13);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-search input,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-role-select,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-filter-label {
+  color: #514957;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-search input::placeholder {
+  color: #776D7C;
+  opacity: 1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-filter-label select option,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-role-select option {
+  color: #29232D;
+  background: #F7F3F7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-table th {
+  color: #625969;
+  background: rgba(229, 221, 233, 0.58);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-table td {
+  color: #514957;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-table tbody tr:hover {
+  background: rgba(110, 74, 199, 0.045);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-user-cell,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-user-cell strong {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-user-cell small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-protected-label {
+  color: #625969;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-avatar {
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #B83F56, #6E4AC7);
+  border-color: rgba(110, 74, 199, 0.22);
+  box-shadow: 0 4px 12px rgba(110, 74, 199, 0.14);
+}
+
+/* Actions and meaningful status colours */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button-primary {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #BE485D 0%, #A93650 100%);
+  border-color: rgba(184, 63, 86, 0.35);
+  box-shadow: 0 8px 20px rgba(184, 63, 86, 0.18);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button-primary:hover {
+  background: linear-gradient(105deg, #CC566A 0%, #B83F56 100%);
+  box-shadow: 0 10px 24px rgba(184, 63, 86, 0.23);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button-secondary {
+  color: #514957;
+  background: #EFE9F2;
+  border-color: #D4C8DB;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button-secondary:hover,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button-ghost:hover {
+  color: #963348;
+  background: #F2EAF0;
+  border-color: rgba(184, 63, 86, 0.34);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button-ghost {
+  color: #5F5665;
+  background: transparent;
+  border-color: #D4C8DB;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button-danger {
+  color: #A9233B;
+  background: rgba(180, 35, 50, 0.075);
+  border-color: rgba(180, 35, 50, 0.25);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-status {
+  color: #5F5665;
+  background: #EFE9F2;
+  border-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-status-success {
+  color: #126849;
+  background: #E5F3EC;
+  border-color: #BBDCCB;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-status-warning {
+  color: #805100;
+  background: #FBF1D9;
+  border-color: #EAD6A5;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-status-danger {
+  color: #A9233B;
+  background: #FBE8EC;
+  border-color: #EDC2CB;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-approval-title h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-card-title h3 {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-approval-title p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-card-title p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-approval-summary,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-excerpt {
+  color: #514957;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-approval-meta span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-meta span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-review-facts span {
+  color: #625969;
+  background: #EFE9F2;
+  border-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-review-comment {
+  color: #514957;
+  background: rgba(110, 74, 199, 0.075);
+  border: 1px solid rgba(110, 74, 199, 0.15);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-review-comment strong {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-empty-inline,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-empty-state,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-empty-state span {
+  color: #5F5665;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-empty-state strong {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-summary > div {
+  border-bottom-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-revenue-note {
+  color: #805100;
+  background: #FBF1D9;
+  border-color: #EAD6A5;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-revenue-note strong {
+  color: #47351B;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-revenue-note span {
+  color: #66543A;
+}
+
+/* Completion, charts, and modal surfaces */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-progress-track {
+  background: #E5DDE9;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-progress-track span {
+  background: linear-gradient(90deg, #B83F56 0%, #6E4AC7 100%);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page .recharts-cartesian-axis-tick-value,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page .recharts-label,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page .recharts-polar-angle-axis-tick-value,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page .recharts-polar-radius-axis-tick-value {
+  fill: #514957 !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page .recharts-cartesian-grid line {
+  stroke: rgba(103, 88, 112, 0.20) !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page .recharts-cartesian-axis-line,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page .recharts-cartesian-axis-tick-line {
+  stroke: #C8BCCF !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-modal-backdrop {
+  background: rgba(43, 34, 48, 0.46);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-modal {
+  color: #29232D;
+  background: linear-gradient(145deg, #FBF8FB 0%, #F0EAF2 100%);
+  border-color: #D7C9DD;
+  box-shadow: 0 28px 80px rgba(43, 34, 48, 0.24);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-modal-heading h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-detail-grid dd,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-detail-user strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-review-course h3 {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-modal-heading p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-review-course p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-review-description,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-detail-user span:not(.admin-avatar):not(.admin-status) {
+  color: #514957;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-icon-button {
+  color: #625969;
+  background: #EFE9F2;
+  border-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-detail-grid div,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-detail-user,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-review-course {
+  background: #F7F3F7;
+  border-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-detail-grid dt {
+  color: #776D7C;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-warning-box {
+  color: #805100;
+  background: #FBF1D9;
+  border-color: #EAD6A5;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-warning-box span {
+  color: #66543A;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-report-quote {
+  color: #473B4C;
+  background: #EFE9F2;
+  border-left-color: #6E4AC7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-page :focus-visible,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-modal :focus-visible {
+  outline: 2px solid #6E4AC7;
+  outline-offset: 2px;
+}
+
+/* Admin Notifications route uses the shared notification component. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-page {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-hero {
+  color: #29232D;
+  background:
+    radial-gradient(ellipse at 86% 30%, rgba(110, 74, 199, 0.12), transparent 40%),
+    linear-gradient(112deg, #E8DFEB 0%, #F1EAF1 58%, #EEE8F1 100%);
+  border-color: #D7C9DD;
+  box-shadow: 0 14px 34px rgba(54, 37, 61, 0.075);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-hero-icon {
+  color: #6E4AC7;
+  background: rgba(110, 74, 199, 0.11);
+  border-color: rgba(110, 74, 199, 0.22);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-eyebrow {
+  color: #A63C52;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-hero-copy h1,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-hero-count strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-panel-heading h2 {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-hero-copy p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-hero-count span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-panel-heading p {
+  color: #5F5665;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-panel {
+  color: #29232D;
+  background: linear-gradient(145deg, #FBF8FB 0%, #F0EAF2 100%);
+  border-color: #DCD2E1;
+  box-shadow: 0 12px 30px rgba(54, 37, 61, 0.065);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-mark-all {
+  color: #5B3AAE;
+  background: rgba(110, 74, 199, 0.08);
+  border-color: rgba(110, 74, 199, 0.22);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-mark-all:hover:not(:disabled) {
+  background: rgba(110, 74, 199, 0.13);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-filters {
+  background: #EFE9F2;
+  border-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-filters button {
+  color: #625969;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-filters button.active {
+  color: #29232D;
+  background: #FBF8FB;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-demo-note,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item-meta {
+  color: #6A6071;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item {
+  border-bottom-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item.is-unread {
+  background: rgba(184, 63, 86, 0.055);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item:hover {
+  background: rgba(110, 74, 199, 0.055);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item-topline,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item-topline strong {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item-message {
+  color: #514957;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item-meta span:first-child {
+  color: #6E4AC7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-category-icon {
+  color: #6E4AC7;
+  background: rgba(110, 74, 199, 0.09);
+  border-color: rgba(110, 74, 199, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-category-icon.category-course-review {
+  color: #6E4AC7;
+  background: rgba(110, 74, 199, 0.09);
+  border-color: rgba(110, 74, 199, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-category-icon.category-moderation {
+  color: #946000;
+  background: rgba(148, 96, 0, 0.09);
+  border-color: rgba(148, 96, 0, 0.20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item-actions button {
+  color: #625969;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-item-actions button:hover {
+  color: #963348;
+  background: #EFE9F2;
+  border-color: #DCD2E1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-empty,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-empty span {
+  color: #5F5665;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-empty strong {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .notification-empty svg {
+  color: #6E4AC7;
+}
+
+/* Do not add motion for reduced-motion users; the page's existing layout rules remain intact. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-panel,
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-metric-card,
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-quick-link,
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="admin"] .admin-button {
+    transition: none;
+  }
+}

@@ -1,0 +1,226 @@
+/* VertexLearn AI — AI Tutor: Obsidian Coral dark-mode refinement.
+   AI stays violet-led; coral is used for primary actions. */
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero {
+  min-height: 190px;
+  background:
+    radial-gradient(ellipse at 78% 112%, rgba(182,154,251,.20), transparent 44%),
+    radial-gradient(ellipse at 9% 2%, rgba(241,107,101,.14), transparent 40%),
+    linear-gradient(112deg, #1B1820, #211923 60%, #19151D);
+  border-color: rgba(182,154,251,.24);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero::before {
+  border-color: rgba(241,107,101,.48);
+  box-shadow: 0 -7px 28px rgba(199,71,80,.18);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero::after {
+  border-color: rgba(182,154,251,.44);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero-copy .eyebrow {
+  color: #F16B65;
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-demo-pill {
+  color: #D8C8FF;
+  background: rgba(110,74,199,.16);
+  border-color: rgba(182,154,251,.28);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-demo-pill > span {
+  background: #34D399;
+  box-shadow: 0 0 9px rgba(52,211,153,.72);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero-art {
+  height: 168px;
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-art-orbit {
+  border-color: rgba(241,107,101,.42);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-art-orbit-two {
+  border-color: rgba(182,154,251,.46);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero-companion {
+  display: block;
+  width: 110px;
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(182,154,251,.22));
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-art-spark {
+  color: #D8C8FF;
+  filter: drop-shadow(0 0 9px rgba(182,154,251,.65));
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-art-spark-two {
+  color: #F16B65;
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-art-caption {
+  color: #F8F5F8;
+  background: rgba(27,24,32,.90);
+  border-color: rgba(182,154,251,.30);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-panel,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-side-card {
+  background: #1B1820;
+  border-color: #3A3440;
+  box-shadow: 0 12px 30px rgba(0,0,0,.17), inset 0 1px rgba(255,255,255,.025);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-avatar,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-message-avatar {
+  color: #F8F5F8;
+  background: linear-gradient(145deg, #68458E, #302438);
+  border-color: rgba(182,154,251,.34);
+  box-shadow: 0 0 16px rgba(182,154,251,.16);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-message-avatar-user {
+  color: #FFF7F8;
+  background: linear-gradient(145deg, #A94358, #4B293A);
+  border-color: rgba(241,107,101,.34);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-message-ai-badge {
+  color: #E8DCFF;
+  background: rgba(110,74,199,.22);
+  border-color: rgba(182,154,251,.28);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-message-bubble {
+  background: linear-gradient(145deg, #27222D, #211D26);
+  border-color: #403748;
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-message-user .ai-message-bubble {
+  color: #FFFFFF;
+  background: linear-gradient(120deg, #A93E50, #704A9C);
+  border-color: rgba(241,107,101,.36);
+  box-shadow: 0 8px 20px rgba(199,71,80,.16);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-message-takeaway {
+  background: rgba(110,74,199,.13);
+  border-color: rgba(182,154,251,.27);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-empty-state > span {
+  color: #E8DCFF;
+  background: rgba(110,74,199,.20);
+  border-color: rgba(182,154,251,.28);
+  box-shadow: 0 0 24px rgba(182,154,251,.14);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-composer {
+  border-color: rgba(182,154,251,.36);
+  box-shadow: 0 0 0 3px rgba(182,154,251,.07), 0 8px 22px rgba(0,0,0,.12);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-composer:focus-within {
+  border-color: #B69AFB;
+  box-shadow: 0 0 0 3px rgba(182,154,251,.14), 0 8px 22px rgba(0,0,0,.12);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-send-button {
+  color: #FFFFFF;
+  background: linear-gradient(145deg, #C74750, #8056B7);
+  border-color: rgba(241,107,101,.40);
+  box-shadow: 0 5px 16px rgba(199,71,80,.24);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-side-heading > svg,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-context-line svg {
+  color: #C4A9FF;
+  filter: drop-shadow(0 0 7px rgba(182,154,251,.20));
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-context-card .ai-tutor-side-heading > span,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-course-select-trigger,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-history-panel {
+  background: rgba(110,74,199,.14);
+  border-color: rgba(182,154,251,.28);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-course-symbol,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-history-icon,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-mode-icon {
+  color: #E8DCFF;
+  background: rgba(110,74,199,.23);
+  border: 1px solid rgba(182,154,251,.24);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-history-item:hover,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-history-item.is-active,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-mode-option.is-selected {
+  background: rgba(110,74,199,.18);
+  border-color: rgba(182,154,251,.42);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-chat-history-current,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-mode-option.is-selected .ai-tutor-mode-check {
+  color: #FFFFFF;
+  background: #8056B7;
+  border-color: #B69AFB;
+  box-shadow: 0 0 10px rgba(182,154,251,.22);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-tool-button:hover {
+  border-color: rgba(182,154,251,.46);
+  box-shadow: 0 8px 20px rgba(182,154,251,.10);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-study-plan-progress > span,
+:root:not([data-theme="light"]) .ai-tutor-page .ai-flashcard-dots span.is-active {
+  background: linear-gradient(90deg, #C74750, #B69AFB);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-study-plan-task input {
+  accent-color: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-flashcard-face {
+  background: radial-gradient(circle at 82% 10%, rgba(182,154,251,.22), transparent 36%), linear-gradient(135deg, #302438, #1B1820 62%, #4B293A);
+  border-color: rgba(182,154,251,.38);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-flashcard-face.is-answer {
+  background: radial-gradient(circle at 12% 5%, rgba(241,107,101,.18), transparent 38%), linear-gradient(135deg, #3B2530, #211D26 58%, #493044);
+  border-color: rgba(241,107,101,.42);
+}
+
+:root:not([data-theme="light"]) .ai-tutor-page .ai-flashcard-master {
+  color: #FFFFFF;
+  background: linear-gradient(120deg, #C74750, #8056B7);
+  border-color: rgba(241,107,101,.38);
+}
+
+@media (max-width: 767px) {
+  :root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero {
+    min-height: 150px;
+  }
+
+  :root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero-art {
+    width: 145px;
+    min-width: 120px;
+    height: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero {
+    min-height: auto;
+  }
+
+  :root:not([data-theme="light"]) .ai-tutor-page .ai-tutor-hero-art {
+    width: 105px;
+    min-width: 92px;
+    height: 95px;
+  }
+}

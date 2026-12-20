@@ -1,0 +1,322 @@
+/* VertexLearn AI — Soft Pearl light mode for Programs and Resources.
+   This stylesheet is intentionally route-scoped. It does not alter the
+   approved dark theme, homepage, Instructor introduction, or workspaces. */
+
+:root[data-theme="light"] .public-discovery-page {
+  --color-bg: #EEE9F0;
+  --color-bg-elevated: #F8F4F8;
+  --color-surface: #F7F3F7;
+  --color-surface-2: #EDE6F0;
+  --color-surface-3: #E3D9E8;
+  --color-border: #DED4E2;
+  --color-border-strong: #CEBED5;
+  --color-primary: #B93E49;
+  --color-primary-hover: #922E3D;
+  --color-primary-soft: #A93645;
+  --color-secondary: #6E4AC7;
+  --color-accent: #6E4AC7;
+  --color-gold: #986000;
+  --color-text: #29232D;
+  --color-text-muted: #5F5665;
+  --color-text-soft: #786F7D;
+  --color-shadow: rgba(41, 31, 48, 0.085);
+  --color-card-glow: rgba(185, 62, 73, 0.055);
+
+  color: #29232D;
+  background:
+    radial-gradient(ellipse at 83% 4%, rgba(182, 154, 251, 0.105), transparent 35%),
+    radial-gradient(ellipse at 8% 26%, rgba(241, 107, 101, 0.075), transparent 32%),
+    linear-gradient(180deg, #F1ECF2 0%, #EEE9F0 54%, #EBE5ED 100%);
+}
+
+/* Match the homepage's Soft Pearl public shell, but only on these two routes. */
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) {
+  background: #EEE9F0;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-header {
+  background: rgba(247, 243, 247, 0.94) !important;
+  border-bottom-color: #DED4E2 !important;
+  box-shadow: 0 4px 20px rgba(41, 31, 48, 0.035);
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-nav a,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .header-signin,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-search-button {
+  color: #39313E !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-nav a:hover,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-nav a.active,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-search-button:hover {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .header-signin,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-header .icon-button,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-menu-button {
+  color: #39313E !important;
+  background: #F8F4F8 !important;
+  border-color: #DED4E2 !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .header-signin:hover,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-header .icon-button:hover,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-menu-button:hover {
+  color: #6E4AC7 !important;
+  background: #F0EAF6 !important;
+  border-color: #CFC1E1 !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-mobile-nav {
+  background: #F8F4F8;
+  border-color: #DED4E2;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-mobile-nav a {
+  color: #39313E;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-mobile-nav a:hover,
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-mobile-nav a.active {
+  color: #A93645;
+  background: #F0EAF6;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-footer {
+  color: #5F5665 !important;
+  border-top-color: #D8CEDD;
+}
+
+:root[data-theme="light"] .public-layout:has(.public-discovery-page) .public-footer small {
+  color: #786F7D !important;
+}
+
+/* Page glow stays subtle, adding depth without washing out the canvas. */
+:root[data-theme="light"] .public-discovery-page::before {
+  background: #B69AFB;
+  opacity: 0.105;
+}
+
+:root[data-theme="light"] .public-discovery-page::after {
+  background: #F16B65;
+  opacity: 0.075;
+}
+
+/* Hero panel: a gently raised pearl surface with coral/violet ambient colour. */
+:root[data-theme="light"] .public-discovery-hero {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(182, 154, 251, 0.17), transparent 39%),
+    radial-gradient(ellipse at 4% 100%, rgba(241, 107, 101, 0.105), transparent 46%),
+    linear-gradient(145deg, #FAF7FA 0%, #F4EEF6 100%) !important;
+  border-color: #D8CCDE !important;
+  box-shadow: 0 22px 58px rgba(41, 31, 48, 0.075), inset 0 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+:root[data-theme="light"] .public-discovery-eyebrow {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] .public-discovery-hero h1,
+:root[data-theme="light"] .public-discovery-section-heading h2,
+:root[data-theme="light"] .public-discovery-bottom h2 {
+  color: #29232D !important;
+}
+
+:root[data-theme="light"] .public-discovery-hero h1 span,
+:root[data-theme="light"] .public-discovery-section-heading h2 span,
+:root[data-theme="light"] .public-discovery-bottom h2 span {
+  background: linear-gradient(100deg, #B83F56 0%, #C05A78 48%, #7655C5 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="light"] .public-discovery-hero-copy > p:not(.public-discovery-eyebrow),
+:root[data-theme="light"] .public-discovery-section-heading > p,
+:root[data-theme="light"] .public-discovery-bottom p:last-child {
+  color: #5F5665 !important;
+}
+
+:root[data-theme="light"] .public-discovery-actions .button-secondary {
+  color: #39313E !important;
+  background: #F8F4F8 !important;
+  border-color: #D6CBDC !important;
+  box-shadow: 0 3px 10px rgba(41, 31, 48, 0.035);
+}
+
+:root[data-theme="light"] .public-discovery-actions .button-secondary:hover {
+  color: #6543B5 !important;
+  background: #F0EAF6 !important;
+  border-color: #C8B8DB !important;
+}
+
+/* Programs learning-direction panel. */
+:root[data-theme="light"] .programs-hero-aside {
+  background: linear-gradient(145deg, rgba(250, 247, 250, 0.96), rgba(235, 227, 239, 0.96)) !important;
+  border-color: #D8CCDE !important;
+  box-shadow: 0 16px 38px rgba(41, 31, 48, 0.075), inset 0 1px rgba(255, 255, 255, 0.88) !important;
+}
+
+:root[data-theme="light"] .programs-hero-aside-icon {
+  color: #986000 !important;
+  background: linear-gradient(145deg, #F8F0E1, #F1E5CF) !important;
+  border-color: #E8D7B5 !important;
+}
+
+:root[data-theme="light"] .programs-hero-aside strong {
+  color: #332B38 !important;
+}
+
+:root[data-theme="light"] .programs-hero-aside p {
+  color: #655C6B !important;
+}
+
+:root[data-theme="light"] .programs-hero-aside-line span {
+  background: #DDD3E2 !important;
+}
+
+:root[data-theme="light"] .programs-hero-aside-line span:first-child {
+  background: #B83F56 !important;
+}
+
+:root[data-theme="light"] .programs-hero-aside-line span:nth-child(2) {
+  background: #7655C5 !important;
+}
+
+/* Program category cards share the homepage's warm pearl card treatment. */
+:root[data-theme="light"] .program-category-card,
+:root[data-theme="light"] .resource-card {
+  color: #29232D !important;
+  background: linear-gradient(145deg, #FBF8FB 0%, #F5F0F6 100%) !important;
+  border-color: #DCD1E0 !important;
+  box-shadow: 0 8px 22px rgba(41, 31, 48, 0.065), inset 0 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+:root[data-theme="light"] .program-category-card:hover,
+:root[data-theme="light"] .resource-card:hover {
+  background: linear-gradient(145deg, #FFFCFF 0%, #F6EFF8 100%) !important;
+  border-color: #C8B5D8 !important;
+  box-shadow: 0 14px 30px rgba(67, 46, 83, 0.11) !important;
+}
+
+:root[data-theme="light"] .program-category-card::after {
+  border-color: rgba(185, 62, 73, 0.14);
+  box-shadow: 0 0 0 20px rgba(185, 62, 73, 0.025), 0 0 0 42px rgba(110, 74, 199, 0.02);
+}
+
+:root[data-theme="light"] .program-category-icon,
+:root[data-theme="light"] .resource-card-icon {
+  color: #B83F56 !important;
+  background: linear-gradient(145deg, #FBECEF, #F5E6EB) !important;
+  border-color: #EAD0D8 !important;
+}
+
+:root[data-theme="light"] .program-category-card-2 .program-category-icon,
+:root[data-theme="light"] .resource-card-2 .resource-card-icon {
+  color: #7655C5 !important;
+  background: linear-gradient(145deg, #F1ECFA, #EAE3F6) !important;
+  border-color: #D9CDEA !important;
+}
+
+:root[data-theme="light"] .program-category-card-3 .program-category-icon,
+:root[data-theme="light"] .resource-card-3 .resource-card-icon {
+  color: #986000 !important;
+  background: linear-gradient(145deg, #F8F0E1, #F2E7D1) !important;
+  border-color: #E8D7B5 !important;
+}
+
+:root[data-theme="light"] .program-category-card-4 .program-category-icon,
+:root[data-theme="light"] .resource-card-4 .resource-card-icon {
+  color: #7655C5 !important;
+  background: linear-gradient(145deg, #F1ECFA, #EAE3F6) !important;
+  border-color: #D9CDEA !important;
+}
+
+:root[data-theme="light"] .program-category-card-5 .program-category-icon,
+:root[data-theme="light"] .resource-card-5 .resource-card-icon {
+  color: #986000 !important;
+  background: linear-gradient(145deg, #F8F0E1, #F2E7D1) !important;
+  border-color: #E8D7B5 !important;
+}
+
+:root[data-theme="light"] .program-category-number,
+:root[data-theme="light"] .resource-card-top > span:last-child {
+  color: #786F7D !important;
+}
+
+:root[data-theme="light"] .program-category-card > strong,
+:root[data-theme="light"] .resource-card h3 {
+  color: #332B38 !important;
+}
+
+:root[data-theme="light"] .program-category-card > small,
+:root[data-theme="light"] .resource-card > p {
+  color: #655C6B !important;
+}
+
+:root[data-theme="light"] .program-category-link,
+:root[data-theme="light"] .resource-card-link {
+  color: #7655C5 !important;
+}
+
+:root[data-theme="light"] .resource-card-detail {
+  color: #786F7D !important;
+  border-top-color: #DED4E2 !important;
+}
+
+:root[data-theme="light"] .resource-card-link:hover,
+:root[data-theme="light"] .program-category-card:hover .program-category-link {
+  color: #A93645 !important;
+}
+
+/* Resources illustration cards: clear contrast without stark white panels. */
+:root[data-theme="light"] .resources-hero-item {
+  background: rgba(250, 247, 250, 0.96) !important;
+  border-color: #D8CCDE !important;
+  box-shadow: 0 12px 30px rgba(41, 31, 48, 0.075), inset 0 1px rgba(255, 255, 255, 0.92) !important;
+}
+
+:root[data-theme="light"] .resources-hero-item > span {
+  color: #B83F56 !important;
+  background: linear-gradient(145deg, #FBECEF, #F5E6EB) !important;
+}
+
+:root[data-theme="light"] .resources-hero-item-two > span {
+  color: #7655C5 !important;
+  background: linear-gradient(145deg, #F1ECFA, #EAE3F6) !important;
+}
+
+:root[data-theme="light"] .resources-hero-item-three > span {
+  color: #986000 !important;
+  background: linear-gradient(145deg, #F8F0E1, #F2E7D1) !important;
+}
+
+:root[data-theme="light"] .resources-hero-item strong {
+  color: #332B38 !important;
+}
+
+:root[data-theme="light"] .resources-hero-item small,
+:root[data-theme="light"] .resources-hero-item > svg {
+  color: #786F7D !important;
+}
+
+/* CTA panel and demo note finish the two pages in the same palette. */
+:root[data-theme="light"] .public-discovery-bottom {
+  background:
+    radial-gradient(ellipse at 94% 0%, rgba(182, 154, 251, 0.15), transparent 43%),
+    linear-gradient(115deg, #EAE2EC 0%, #F3EAF0 100%) !important;
+  border-color: #D7C9DF !important;
+  box-shadow: 0 10px 28px rgba(41, 31, 48, 0.045), inset 0 1px rgba(255, 255, 255, 0.7);
+}
+
+:root[data-theme="light"] .resources-demo-note {
+  color: #786F7D !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .program-category-card,
+  :root[data-theme="light"] .resource-card {
+    transition: none !important;
+  }
+}

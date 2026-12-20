@@ -1,0 +1,123 @@
+/* Reusable VertexLearn AI learning companion. Size and placement belong to its parent. */
+.learning-companion {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  flex: 0 0 auto;
+  transform-box: fill-box;
+  transform-origin: 50% 78%;
+}
+
+.learning-companion[data-animated="true"] {
+  animation: learning-companion-hover 5.8s cubic-bezier(.45, .05, .55, .95) infinite;
+  will-change: transform;
+}
+
+.learning-companion__head-group {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.learning-companion[data-animated="true"] .learning-companion__head-group {
+  animation: learning-companion-head-idle 6.8s ease-in-out infinite;
+}
+
+/* Both eye groups intentionally share one animation and timing: they blink together. */
+.learning-companion[data-animated="true"] .learning-companion__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: learning-companion-blink 6.8s ease-in-out infinite;
+}
+
+.learning-companion__tassel {
+  transform-box: view-box;
+  transform-origin: 151px 27px;
+}
+
+.learning-companion[data-animated="true"] .learning-companion__tassel {
+  animation: learning-companion-tassel 3.8s ease-in-out infinite;
+}
+
+.learning-companion[data-animated="true"] .learning-companion__antenna circle:first-of-type {
+  animation: learning-companion-sensor 2.4s ease-in-out infinite;
+}
+
+.learning-companion__logo {
+  fill: #9C3F58;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+@keyframes learning-companion-hover {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  48%, 54% { transform: translate3d(0, -8px, 0) rotate(-.45deg); }
+}
+
+@keyframes learning-companion-head-idle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(.55deg); }
+}
+
+@keyframes learning-companion-blink {
+  0%, 90%, 94%, 100% { transform: scaleY(1); }
+  91.5%, 93% { transform: scaleY(.08); }
+}
+
+@keyframes learning-companion-tassel {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes learning-companion-sensor {
+  0%, 100% { opacity: .72; }
+  50% { opacity: 1; }
+}
+
+/* Homepage controls placement; the reusable illustration itself stays context-neutral. */
+.landing-visual > .landing-companion-wrap {
+  position: absolute;
+  z-index: 4;
+  right: 3%;
+  bottom: 11%;
+  width: 160px;
+  pointer-events: none;
+  filter: drop-shadow(0 17px 18px rgba(0, 0, 0, .42));
+}
+
+@media (max-width: 1023px) {
+  .landing-visual > .landing-companion-wrap {
+    right: -1%;
+    bottom: 11%;
+    transform: scale(.88);
+    transform-origin: bottom right;
+  }
+}
+
+@media (max-width: 767px) {
+  .landing-visual > .landing-companion-wrap {
+    right: -2%;
+    bottom: 10%;
+    transform: scale(.78);
+  }
+}
+
+@media (max-width: 420px) {
+  .landing-visual > .landing-companion-wrap {
+    right: -7%;
+    bottom: 9%;
+    transform: scale(.64);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-companion,
+  .learning-companion__head-group,
+  .learning-companion__eye,
+  .learning-companion__tassel,
+  .learning-companion__antenna circle:first-of-type {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

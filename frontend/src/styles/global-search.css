@@ -1,0 +1,309 @@
+/* Global course search — aligned with the workspace topbar. */
+.global-search-wrap {
+  position: relative;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  flex: 0 1 420px;
+  width: min(420px, 100%);
+  min-width: 0;
+}
+
+
+.global-search-wrap>.global-search-mobile-trigger {
+  display: none;
+}
+
+.global-search-field {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  cursor: text;
+}
+
+.global-search-field>svg {
+  flex: 0 0 auto;
+  color: var(--color-text-soft);
+}
+
+.global-search-field input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 13px;
+}
+
+.global-search-field input::placeholder {
+  color: var(--color-text-soft);
+  opacity: 1;
+}
+
+.global-search-field:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+.global-search-field kbd {
+  flex: 0 0 auto;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.global-search-clear {
+  display: inline-grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--color-text-soft);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.global-search-dropdown {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  z-index: 90;
+  width: min(520px, 82vw);
+  max-height: min(460px, 65vh);
+  overflow: auto;
+  padding: 7px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: 0 20px 55px var(--color-shadow);
+}
+
+.global-search-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  color: var(--color-text);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.global-search-result:hover,
+.global-search-result.is-active {
+  background: var(--color-surface-2);
+}
+
+.global-search-result-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--color-secondary);
+  background: var(--color-card-glow);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.global-search-result-copy {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 3px;
+}
+
+.global-search-result-copy strong {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global-search-result-copy small {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global-search-result-meta {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.global-search-result-arrow {
+  flex: 0 0 auto;
+  color: var(--color-text-soft);
+}
+
+.global-search-hint,
+.global-search-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 13px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.global-search-empty {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 124px;
+  text-align: center;
+}
+
+.global-search-empty svg {
+  margin-bottom: 4px;
+  color: var(--color-text-soft);
+}
+
+.global-search-empty strong {
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.global-search-empty span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.global-search-footer {
+  padding: 9px 11px 5px;
+  color: var(--color-text-soft);
+  border-top: 1px solid var(--color-border);
+  font-size: 11px;
+}
+
+@media (max-width: 767px) {
+  .global-search-wrap {
+    flex: 0 0 auto;
+    width: 40px;
+    min-width: 40px;
+  }
+
+  .global-search-wrap>.global-search-mobile-trigger {
+    display: inline-grid;
+    width: 40px;
+    height: 40px;
+  }
+
+  .global-search-field {
+    display: none;
+  }
+
+  .global-search-wrap.is-mobile-open .global-search-field {
+    position: fixed;
+    top: 72px;
+    right: 12px;
+    left: 12px;
+    z-index: 100;
+    display: flex;
+    width: auto;
+    min-height: 48px;
+    background: var(--color-surface);
+    box-shadow: 0 12px 35px var(--color-shadow);
+  }
+
+  .global-search-wrap.is-mobile-open .global-search-field input {
+    display: block;
+    font-size: 14px;
+  }
+
+  .global-search-wrap.is-mobile-open .global-search-field kbd {
+    display: none;
+  }
+
+  .global-search-dropdown {
+    position: fixed;
+    top: 128px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: min(55vh, 420px);
+  }
+}
+
+
+/* Mobile search trigger polish and cascade protection. */
+.global-search-wrap>.global-search-mobile-trigger {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .global-search-wrap {
+    width: 42px;
+    min-width: 42px;
+    flex: 0 0 42px;
+  }
+
+  /* The desktop input must not leak into the compact mobile trigger. */
+  .global-search-wrap:not(.is-mobile-open)>.global-search-field {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .global-search-wrap>.global-search-mobile-trigger {
+    display: inline-grid !important;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    padding: 0;
+    place-items: center;
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-surface) 92%, var(--color-primary));
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-shadow) 55%, transparent);
+    line-height: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 160ms ease, border-color 160ms ease,
+      box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .global-search-wrap>.global-search-mobile-trigger svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+    stroke-width: 2;
+  }
+
+  .global-search-wrap>.global-search-mobile-trigger:active {
+    transform: scale(0.96);
+  }
+
+  .global-search-wrap>.global-search-mobile-trigger:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+  }
+
+  .global-search-wrap.is-mobile-open>.global-search-field {
+    display: flex !important;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}

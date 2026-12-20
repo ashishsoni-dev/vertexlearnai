@@ -1,0 +1,365 @@
+/* VertexLearn AI — Soft Pearl homepage light-theme refinement.
+   Scope: public homepage only. The Obsidian Coral dark theme and all other
+   routes keep their existing styles. */
+
+:root[data-theme="light"] .home-page {
+  --color-bg: #EEE9F0;
+  --color-bg-elevated: #F8F4F8;
+  --color-surface: #F8F4F8;
+  --color-surface-2: #EAE3EC;
+  --color-surface-3: #E1D8E5;
+  --color-border: #DED4E2;
+  --color-border-strong: #CDBFD3;
+  --color-text: #29232D;
+  --color-text-muted: #5F5665;
+  --color-text-soft: #786F7D;
+  --color-shadow: rgba(41, 31, 48, 0.085);
+  --color-card-glow: rgba(185, 62, 73, 0.055);
+
+  color: #29232D;
+  background:
+    radial-gradient(ellipse at 78% 4%, rgba(182, 154, 251, 0.105), transparent 35%),
+    radial-gradient(ellipse at 9% 24%, rgba(241, 107, 101, 0.075), transparent 31%),
+    linear-gradient(180deg, #F1ECF2 0%, #EEE9F0 52%, #EBE5ED 100%) !important;
+}
+
+/* The public shell surrounds the homepage, so use :has() to tint only the
+   header and footer belonging to this route—not the other public pages. */
+:root[data-theme="light"] .public-layout:has(.home-page) {
+  background: #EEE9F0;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header {
+  background: rgba(247, 243, 247, 0.94) !important;
+  border-bottom: 1px solid #DED4E2 !important;
+  box-shadow: 0 4px 20px rgba(41, 31, 48, 0.035);
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .public-nav a,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .header-signin,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .public-search-button {
+  color: #39313E !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .public-nav a:hover,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .public-nav a.active,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .public-search-button:hover {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .header-signin,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .icon-button,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .public-menu-button {
+  color: #39313E !important;
+  background: #F8F4F8 !important;
+  border-color: #DED4E2 !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .header-signin:hover,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .icon-button:hover,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-header .public-menu-button:hover {
+  color: #6E4AC7 !important;
+  background: #F0EAF6 !important;
+  border-color: #CFC1E1 !important;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-mobile-nav {
+  background: #F8F4F8;
+  border-color: #DED4E2;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-footer {
+  color: #5F5665 !important;
+  border-top-color: #D8CEDD;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-footer small {
+  color: #786F7D !important;
+}
+
+/* Hero copy stays crisp while the background becomes less stark. */
+:root[data-theme="light"] .home-page .landing-hero::before {
+  background: radial-gradient(ellipse, rgba(185, 62, 73, 0.075), transparent 70%) !important;
+}
+
+:root[data-theme="light"] .home-page .landing-kicker {
+  color: #8F2938 !important;
+  background: linear-gradient(105deg, #FBEAEC 0%, #F3EDF8 100%) !important;
+  border-color: #E8CBD5 !important;
+  box-shadow: 0 6px 18px rgba(169, 54, 69, 0.075) !important;
+}
+
+:root[data-theme="light"] .home-page .landing-kicker svg {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] .home-page .landing-copy h1,
+:root[data-theme="light"] .home-page .landing-section-heading h2,
+:root[data-theme="light"] .home-page .learning-benefit-card h3,
+:root[data-theme="light"] .home-page .featured-learning-body h3 {
+  color: #29232D !important;
+}
+
+:root[data-theme="light"] .home-page .landing-copy h1 span,
+:root[data-theme="light"] .home-page .landing-section-heading h2 span {
+  background: linear-gradient(100deg, #B83F56 0%, #C05A78 48%, #7655C5 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[data-theme="light"] .home-page .landing-description,
+:root[data-theme="light"] .home-page .landing-section-heading > p,
+:root[data-theme="light"] .home-page .learning-benefit-card p,
+:root[data-theme="light"] .home-page .featured-learning-body p {
+  color: #5F5665 !important;
+}
+
+:root[data-theme="light"] .home-page .landing-secondary {
+  color: #39313E !important;
+  background: #F8F4F8 !important;
+  border-color: #D6CBDC !important;
+  box-shadow: 0 3px 10px rgba(41, 31, 48, 0.035);
+}
+
+:root[data-theme="light"] .home-page .landing-secondary:hover {
+  color: #6543B5 !important;
+  background: #F0EAF6 !important;
+  border-color: #C8B8DB !important;
+}
+
+:root[data-theme="light"] .home-page .landing-promises li {
+  color: #5F5665 !important;
+}
+
+:root[data-theme="light"] .home-page .landing-promises li + li {
+  border-left-color: #D7CDDC;
+}
+
+:root[data-theme="light"] .home-page .landing-promises svg {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg, #C74750, #A93645) !important;
+}
+
+/* Keep the laptop and mascot artwork intact; soften only the ambient field. */
+:root[data-theme="light"] .home-page .visual-aura-one {
+  background: radial-gradient(circle, rgba(185, 62, 73, 0.20), transparent 68%) !important;
+}
+
+:root[data-theme="light"] .home-page .visual-aura-two {
+  background: radial-gradient(circle, rgba(110, 74, 199, 0.17), transparent 66%) !important;
+}
+
+:root[data-theme="light"] .home-page .visual-orbit-one {
+  border-color: rgba(185, 62, 73, 0.34) !important;
+  filter: drop-shadow(0 0 8px rgba(185, 62, 73, 0.18)) !important;
+}
+
+:root[data-theme="light"] .home-page .visual-orbit-two {
+  border-color: rgba(110, 74, 199, 0.32) !important;
+  filter: drop-shadow(0 0 8px rgba(110, 74, 199, 0.17)) !important;
+}
+
+:root[data-theme="light"] .home-page .visual-caption {
+  color: #29232D !important;
+  background: rgba(250, 247, 250, 0.96) !important;
+  border: 1px solid #DED4E2;
+  box-shadow: 0 10px 28px rgba(41, 31, 48, 0.10) !important;
+}
+
+:root[data-theme="light"] .home-page .visual-caption small {
+  color: #655C6B !important;
+}
+
+/* Softly tinted capability strip adds a visual pause between sections. */
+:root[data-theme="light"] .home-page .value-strip {
+  background: linear-gradient(105deg, #E8E0E9 0%, #E5DDE9 54%, #EDE4EA 100%) !important;
+  border-color: #D7CBDD !important;
+  box-shadow: 0 9px 24px rgba(41, 31, 48, 0.055), inset 0 1px rgba(255, 255, 255, 0.68) !important;
+}
+
+:root[data-theme="light"] .home-page .value-item + .value-item {
+  border-left-color: #D4C8D9;
+}
+
+:root[data-theme="light"] .home-page .value-item strong {
+  color: #332B38 !important;
+}
+
+:root[data-theme="light"] .home-page .value-item small {
+  color: #655C6B !important;
+}
+
+:root[data-theme="light"] .home-page .value-icon {
+  color: #B83F56 !important;
+  filter: none !important;
+}
+
+:root[data-theme="light"] .home-page .value-item:nth-child(2) .value-icon {
+  color: #7655C5 !important;
+}
+
+:root[data-theme="light"] .home-page .value-item:nth-child(3) .value-icon {
+  color: #986000 !important;
+}
+
+:root[data-theme="light"] .home-page .value-item:nth-child(4) .value-icon {
+  color: #B83F56 !important;
+}
+
+/* Course category cards: warm pearl surfaces against the darker canvas. */
+:root[data-theme="light"] .home-page .learning-path-card {
+  color: #29232D !important;
+  background: linear-gradient(145deg, #FBF8FB 0%, #F5F0F6 100%) !important;
+  border-color: #DCD1E0 !important;
+  box-shadow: 0 8px 22px rgba(41, 31, 48, 0.065), inset 0 1px rgba(255, 255, 255, 0.92) !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-card:hover {
+  background: linear-gradient(145deg, #FFFCFF 0%, #F6EFF8 100%) !important;
+  border-color: #C8B5D8 !important;
+  box-shadow: 0 14px 30px rgba(67, 46, 83, 0.11) !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-card strong {
+  color: #332B38 !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-card small {
+  color: #655C6B !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-icon {
+  color: #B83F56 !important;
+  filter: none !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-card-2 .learning-path-icon,
+:root[data-theme="light"] .home-page .learning-path-card-4 .learning-path-icon {
+  color: #7655C5 !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-card-3 .learning-path-icon,
+:root[data-theme="light"] .home-page .learning-path-card-5 .learning-path-icon,
+:root[data-theme="light"] .home-page .learning-path-more .learning-path-icon {
+  color: #986000 !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-more {
+  background: linear-gradient(145deg, #E7DEE9 0%, #F1EAF2 100%) !important;
+  border-color: #D4C7DA !important;
+}
+
+:root[data-theme="light"] .home-page .learning-path-more:hover {
+  background: linear-gradient(145deg, #EDE3F0 0%, #F7EFF7 100%) !important;
+}
+
+/* Feature cards are just brighter than the canvas, not stark white. */
+:root[data-theme="light"] .home-page .learning-benefit-card,
+:root[data-theme="light"] .home-page .featured-learning-card {
+  color: #29232D !important;
+  background: linear-gradient(145deg, #FAF7FA 0%, #F5F0F6 100%) !important;
+  border-color: #DCD1E0 !important;
+  box-shadow: 0 8px 23px rgba(41, 31, 48, 0.065), inset 0 1px rgba(255, 255, 255, 0.88) !important;
+}
+
+:root[data-theme="light"] .home-page .learning-benefit-card:hover,
+:root[data-theme="light"] .home-page .featured-learning-card:hover {
+  border-color: #C8B5D8 !important;
+  box-shadow: 0 14px 30px rgba(67, 46, 83, 0.105) !important;
+}
+
+:root[data-theme="light"] .home-page .benefit-icon {
+  color: #B83F56 !important;
+  background: linear-gradient(145deg, #FBECEF, #F5E6EB) !important;
+  border-color: #EAD0D8 !important;
+}
+
+:root[data-theme="light"] .home-page .learning-benefit-card:nth-child(2) .benefit-icon {
+  color: #7655C5 !important;
+  background: linear-gradient(145deg, #F1ECFA, #EAE3F6) !important;
+  border-color: #D9CDEA !important;
+}
+
+:root[data-theme="light"] .home-page .learning-benefit-card:nth-child(3) .benefit-icon {
+  color: #986000 !important;
+  background: linear-gradient(145deg, #F8F0E1, #F2E7D1) !important;
+  border-color: #E8D7B5 !important;
+}
+
+:root[data-theme="light"] .home-page .learning-benefit-card:nth-child(4) .benefit-icon {
+  color: #B83F56 !important;
+  background: linear-gradient(145deg, #FBECEF, #F5E6EB) !important;
+  border-color: #EAD0D8 !important;
+}
+
+:root[data-theme="light"] .home-page .featured-learning-art {
+  background: linear-gradient(135deg, #F5E5EA 0%, #EBDDE7 100%) !important;
+}
+
+:root[data-theme="light"] .home-page .featured-learning-art-2 {
+  background: linear-gradient(135deg, #EDE6F7 0%, #E2D9EF 100%) !important;
+}
+
+:root[data-theme="light"] .home-page .featured-learning-art svg {
+  color: #B83F56 !important;
+  filter: none !important;
+}
+
+:root[data-theme="light"] .home-page .featured-learning-art-2 svg {
+  color: #7655C5 !important;
+}
+
+:root[data-theme="light"] .home-page .featured-learning-art > span {
+  color: #FFF9FC !important;
+  background: rgba(54, 43, 59, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+:root[data-theme="light"] .home-page .featured-learning-meta,
+:root[data-theme="light"] .home-page .featured-learning-footer {
+  color: #786F7D !important;
+}
+
+:root[data-theme="light"] .home-page .featured-learning-footer span:last-child,
+:root[data-theme="light"] .home-page .landing-text-link {
+  color: #7655C5 !important;
+}
+
+:root[data-theme="light"] .home-page .landing-section-kicker {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] .home-page .demo-content-note {
+  color: #786F7D !important;
+}
+
+/* Let the ambient brand colour remain visible without washing out the page. */
+:root[data-theme="light"] .home-page::before {
+  background: radial-gradient(circle, rgba(185, 62, 73, 0.065), rgba(185, 62, 73, 0.018) 42%, transparent 70%) !important;
+  opacity: 0.24;
+}
+
+:root[data-theme="light"] .home-page::after {
+  background: radial-gradient(circle, rgba(110, 74, 199, 0.065), rgba(110, 74, 199, 0.018) 44%, transparent 70%) !important;
+  opacity: 0.25;
+}
+
+/* Mobile menu follows the same soft surface and remains readable. */
+:root[data-theme="light"] .public-layout:has(.home-page) .public-mobile-nav a {
+  color: #39313E;
+}
+
+:root[data-theme="light"] .public-layout:has(.home-page) .public-mobile-nav a:hover,
+:root[data-theme="light"] .public-layout:has(.home-page) .public-mobile-nav a.active {
+  color: #A93645;
+  background: #F0EAF6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .home-page .learning-path-card,
+  :root[data-theme="light"] .home-page .learning-benefit-card,
+  :root[data-theme="light"] .home-page .featured-learning-card {
+    transition: none !important;
+  }
+}

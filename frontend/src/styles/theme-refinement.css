@@ -1,0 +1,1272 @@
+/* VertexLearn AI — Design System 2.0: Obsidian Coral
+   The final colour layer for the existing frontend. Layout, page structure,
+   routes, component behaviour and the restored homepage hero motion are kept. */
+
+/* --------------------------------------------------------------------------
+   Global canvas, typography and controls
+---------------------------------------------------------------------------- */
+:root:not([data-theme="light"]) body {
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(182, 154, 251, 0.035), transparent 31%),
+    radial-gradient(ellipse at 8% 22%, rgba(241, 107, 101, 0.025), transparent 30%),
+    var(--color-bg) !important;
+}
+
+:root[data-theme="light"] body {
+  color: var(--color-text);
+  background: var(--color-bg) !important;
+}
+
+:root:not([data-theme="light"]) .public-header,
+:root:not([data-theme="light"]) .workspace-sidebar,
+:root:not([data-theme="light"]) .workspace-topbar {
+  background: rgba(16, 14, 18, 0.96) !important;
+  border-color: #302A36 !important;
+}
+
+:root[data-theme="light"] .public-header,
+:root[data-theme="light"] .workspace-sidebar,
+:root[data-theme="light"] .workspace-topbar {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-color: #DDD7E1 !important;
+}
+
+.brand-symbol,
+.avatar-placeholder {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg, #B93E49 0%, #6E4AC7 100%) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  box-shadow: 0 5px 18px rgba(185, 62, 73, 0.18) !important;
+}
+
+.brand-wordmark span {
+  color: var(--color-secondary) !important;
+}
+
+.button-primary,
+.landing-primary,
+.header-cta,
+.operations-primary-button,
+.lc-button-primary,
+.course-builder-button--primary {
+  color: #FFFFFF !important;
+  background: linear-gradient(105deg, #C74750 0%, #A93645 100%) !important;
+  border-color: rgba(241, 107, 101, 0.38) !important;
+  box-shadow: 0 8px 22px rgba(185, 62, 73, 0.20) !important;
+}
+
+.button-primary:hover,
+.landing-primary:hover,
+.header-cta:hover,
+.operations-primary-button:hover,
+.lc-button-primary:hover,
+.course-builder-button--primary:hover:not(:disabled) {
+  color: #FFFFFF !important;
+  background: linear-gradient(105deg, #D75B64 0%, #B93E49 100%) !important;
+  box-shadow: 0 10px 25px rgba(185, 62, 73, 0.26) !important;
+}
+
+.button-secondary,
+.landing-secondary,
+.header-signin,
+.icon-button {
+  color: var(--color-text) !important;
+  background: var(--color-surface-2) !important;
+  border-color: var(--color-border) !important;
+}
+
+.button-secondary:hover,
+.landing-secondary:hover,
+.header-signin:hover,
+.icon-button:hover,
+.button-ghost:hover {
+  border-color: var(--color-secondary) !important;
+  background: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface)) !important;
+}
+
+:root[data-theme="light"] .button-secondary,
+:root[data-theme="light"] .landing-secondary,
+:root[data-theme="light"] .header-signin,
+:root[data-theme="light"] .icon-button {
+  color: #352F39 !important;
+  background: #FFFFFF !important;
+  border-color: #DDD7E1 !important;
+}
+
+:root[data-theme="light"] .button-secondary:hover,
+:root[data-theme="light"] .landing-secondary:hover,
+:root[data-theme="light"] .header-signin:hover,
+:root[data-theme="light"] .icon-button:hover {
+  color: #6E4AC7 !important;
+  background: #F1ECF8 !important;
+  border-color: #B6A5DC !important;
+}
+
+:root:not([data-theme="light"]) .public-nav a:hover,
+:root:not([data-theme="light"]) .public-nav a.active,
+:root:not([data-theme="light"]) .public-search-button:hover {
+  color: #F6C4C1 !important;
+}
+
+.public-nav a::after {
+  background: linear-gradient(90deg, #F16B65, #B69AFB) !important;
+}
+
+:root[data-theme="light"] .public-nav a:hover,
+:root[data-theme="light"] .public-nav a.active,
+:root[data-theme="light"] .public-search-button:hover {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] .topbar-search,
+:root[data-theme="light"] .catalog-search,
+:root[data-theme="light"] .catalog-select-wrap,
+:root[data-theme="light"] .auth-input-shell {
+  color: #201B23 !important;
+  background-color: #FFFFFF !important;
+  border-color: #CFC6D4 !important;
+}
+
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder,
+:root[data-theme="light"] .catalog-search input::placeholder {
+  color: #6F6675 !important;
+  opacity: 1;
+}
+
+:root[data-theme="light"] .muted-text,
+:root[data-theme="light"] [class*="description"],
+:root[data-theme="light"] [class*="subtitle"],
+:root[data-theme="light"] [class*="helper-text"],
+:root[data-theme="light"] [class*="footnote"],
+:root[data-theme="light"] [class*="disclaimer"],
+:root[data-theme="light"] [class*="result-count"],
+:root[data-theme="light"] [class*="-meta"],
+:root[data-theme="light"] [class*="-caption"] {
+  color: #514957 !important;
+}
+
+:root[data-theme="light"] [class*="view-link"],
+:root[data-theme="light"] [class*="text-link"],
+:root[data-theme="light"] [class*="hero-link"],
+:root[data-theme="light"] [class*="inline-link"],
+:root[data-theme="light"] [class*="return-link"],
+:root[data-theme="light"] [class*="footer-link"] {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] [class*="-card"] h1,
+:root[data-theme="light"] [class*="-card"] h2,
+:root[data-theme="light"] [class*="-card"] h3,
+:root[data-theme="light"] [class*="-card"] h4,
+:root[data-theme="light"] [class*="-panel"] h1,
+:root[data-theme="light"] [class*="-panel"] h2,
+:root[data-theme="light"] [class*="-panel"] h3,
+:root[data-theme="light"] [class*="-panel"] h4 {
+  color: #201B23 !important;
+}
+
+:root[data-theme="light"] [class*="-card"] p,
+:root[data-theme="light"] [class*="-card"] small,
+:root[data-theme="light"] [class*="-panel"] p,
+:root[data-theme="light"] [class*="-panel"] small {
+  color: #514957;
+}
+
+:root:not([data-theme="light"]) .stage-notice {
+  color: #C9C0CA !important;
+  background: rgba(110, 74, 199, 0.10) !important;
+  border-color: rgba(182, 154, 251, 0.24) !important;
+}
+
+:root[data-theme="light"] .stage-notice {
+  color: #514957 !important;
+  background: #F1ECF8 !important;
+  border-color: #D8CFDF !important;
+}
+
+.stage-notice svg {
+  color: var(--color-secondary) !important;
+}
+
+.eyebrow,
+[class*="-eyebrow"],
+[class*="-kicker"],
+[class*="section-label"] {
+  color: var(--color-primary-soft) !important;
+}
+
+:root[data-theme="light"] .eyebrow,
+:root[data-theme="light"] [class*="-eyebrow"],
+:root[data-theme="light"] [class*="-kicker"],
+:root[data-theme="light"] [class*="section-label"] {
+  color: #A93645 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Neutral surfaces across Student, Instructor and Admin workspaces
+---------------------------------------------------------------------------- */
+:root:not([data-theme="light"]) .hero-card,
+:root:not([data-theme="light"]) .feature-card,
+:root:not([data-theme="light"]) .featured-course-card,
+:root:not([data-theme="light"]) .learning-path-card,
+:root:not([data-theme="light"]) .learning-benefit-card,
+:root:not([data-theme="light"]) .featured-learning-card,
+:root:not([data-theme="light"]) .catalog-course-card,
+:root:not([data-theme="light"]) .auth-card,
+:root:not([data-theme="light"]) .student-dashboard-panel,
+:root:not([data-theme="light"]) .student-metric-card,
+:root:not([data-theme="light"]) .student-course-card,
+:root:not([data-theme="light"]) .student-recommended-course,
+:root:not([data-theme="light"]) .student-ai-tutor-card,
+:root:not([data-theme="light"]) .student-streak-card,
+:root:not([data-theme="light"]) .assessment-panel,
+:root:not([data-theme="light"]) .assessment-task-card,
+:root:not([data-theme="light"]) .assessment-help-card,
+:root:not([data-theme="light"]) .quiz-start-card,
+:root:not([data-theme="light"]) .quiz-question-panel,
+:root:not([data-theme="light"]) .quiz-completed-panel,
+:root:not([data-theme="light"]) .learning-center-stat-card,
+:root:not([data-theme="light"]) .lc-panel,
+:root:not([data-theme="light"]) .lc-activity-panel,
+:root:not([data-theme="light"]) .lc-preview-panel,
+:root:not([data-theme="light"]) .learning-bookmark-card,
+:root:not([data-theme="light"]) .lc-certificate-card,
+:root:not([data-theme="light"]) .lc-badge-card,
+:root:not([data-theme="light"]) .course-builder-side-card,
+:root:not([data-theme="light"]) .course-list-panel,
+:root:not([data-theme="light"]) .course-management-card,
+:root:not([data-theme="light"]) .course-builder-panel,
+:root:not([data-theme="light"]) .course-module-card,
+:root:not([data-theme="light"]) .course-review-preview-card,
+:root:not([data-theme="light"]) .course-builder-help-card,
+:root:not([data-theme="light"]) .course-player-video-card,
+:root:not([data-theme="light"]) .course-player-curriculum-panel,
+:root:not([data-theme="light"]) .course-player-resource-card,
+:root:not([data-theme="light"]) .course-player-state-card,
+:root:not([data-theme="light"]) .admin-metric-card,
+:root:not([data-theme="light"]) .admin-panel,
+:root:not([data-theme="light"]) .admin-moderation-panel,
+:root:not([data-theme="light"]) .admin-report-card,
+:root:not([data-theme="light"]) .notification-panel,
+:root:not([data-theme="light"]) .ai-tutor-side-card,
+:root:not([data-theme="light"]) .ai-chat-panel,
+:root:not([data-theme="light"]) .ai-chat-history-panel,
+:root:not([data-theme="light"]) .operations-summary-card,
+:root:not([data-theme="light"]) .operations-panel,
+:root:not([data-theme="light"]) .operations-submission-card {
+  color: var(--color-text);
+  background: #1B1820 !important;
+  border-color: #3A3440 !important;
+  box-shadow: 0 9px 25px rgba(0, 0, 0, 0.19) !important;
+}
+
+:root[data-theme="light"] .hero-card,
+:root[data-theme="light"] .feature-card,
+:root[data-theme="light"] .featured-course-card,
+:root[data-theme="light"] .learning-path-card,
+:root[data-theme="light"] .learning-benefit-card,
+:root[data-theme="light"] .featured-learning-card,
+:root[data-theme="light"] .catalog-course-card,
+:root[data-theme="light"] .auth-card,
+:root[data-theme="light"] .student-dashboard-panel,
+:root[data-theme="light"] .student-metric-card,
+:root[data-theme="light"] .student-course-card,
+:root[data-theme="light"] .student-recommended-course,
+:root[data-theme="light"] .student-ai-tutor-card,
+:root[data-theme="light"] .student-streak-card,
+:root[data-theme="light"] .assessment-panel,
+:root[data-theme="light"] .assessment-task-card,
+:root[data-theme="light"] .assessment-help-card,
+:root[data-theme="light"] .quiz-start-card,
+:root[data-theme="light"] .quiz-question-panel,
+:root[data-theme="light"] .quiz-completed-panel,
+:root[data-theme="light"] .learning-center-stat-card,
+:root[data-theme="light"] .lc-panel,
+:root[data-theme="light"] .lc-activity-panel,
+:root[data-theme="light"] .lc-preview-panel,
+:root[data-theme="light"] .learning-bookmark-card,
+:root[data-theme="light"] .lc-certificate-card,
+:root[data-theme="light"] .lc-badge-card,
+:root[data-theme="light"] .course-builder-side-card,
+:root[data-theme="light"] .course-list-panel,
+:root[data-theme="light"] .course-management-card,
+:root[data-theme="light"] .course-builder-panel,
+:root[data-theme="light"] .course-module-card,
+:root[data-theme="light"] .course-review-preview-card,
+:root[data-theme="light"] .course-builder-help-card,
+:root[data-theme="light"] .course-player-video-card,
+:root[data-theme="light"] .course-player-curriculum-panel,
+:root[data-theme="light"] .course-player-resource-card,
+:root[data-theme="light"] .course-player-state-card,
+:root[data-theme="light"] .admin-metric-card,
+:root[data-theme="light"] .admin-panel,
+:root[data-theme="light"] .admin-moderation-panel,
+:root[data-theme="light"] .admin-report-card,
+:root[data-theme="light"] .notification-panel,
+:root[data-theme="light"] .ai-tutor-side-card,
+:root[data-theme="light"] .ai-chat-panel,
+:root[data-theme="light"] .ai-chat-history-panel,
+:root[data-theme="light"] .operations-summary-card,
+:root[data-theme="light"] .operations-panel,
+:root[data-theme="light"] .operations-submission-card {
+  color: #201B23 !important;
+  background: #FFFFFF !important;
+  border-color: #DDD7E1 !important;
+  box-shadow: 0 8px 22px rgba(34, 20, 35, 0.065) !important;
+}
+
+:root:not([data-theme="light"]) .learning-path-card:hover,
+:root:not([data-theme="light"]) .learning-benefit-card:hover,
+:root:not([data-theme="light"]) .featured-learning-card:hover,
+:root:not([data-theme="light"]) .catalog-course-card:hover {
+  border-color: rgba(241, 107, 101, 0.48) !important;
+  box-shadow: 0 13px 30px rgba(0, 0, 0, 0.24), 0 0 15px rgba(241, 107, 101, 0.075) !important;
+}
+
+:root[data-theme="light"] .learning-path-card:hover,
+:root[data-theme="light"] .learning-benefit-card:hover,
+:root[data-theme="light"] .featured-learning-card:hover,
+:root[data-theme="light"] .catalog-course-card:hover {
+  border-color: rgba(169, 54, 69, 0.42) !important;
+  box-shadow: 0 11px 25px rgba(34, 20, 35, 0.10) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Workspace accents, named legacy colour classes and status semantics
+---------------------------------------------------------------------------- */
+:root:not([data-theme="light"]) .sidebar-link.active {
+  color: #FFF6F7 !important;
+  background: rgba(241, 107, 101, 0.10) !important;
+  border-color: rgba(241, 107, 101, 0.25) !important;
+}
+
+:root[data-theme="light"] .sidebar-link.active {
+  color: #8F2938 !important;
+  background: #F8EDEF !important;
+  border-color: #E8C7CD !important;
+}
+
+:root:not([data-theme="light"]) [class*="-violet"],
+:root:not([data-theme="light"]) [class*="-purple"] {
+  --local-accent: #F16B65;
+}
+
+:root[data-theme="light"] [class*="-violet"],
+:root[data-theme="light"] [class*="-purple"] {
+  --local-accent: #A93645;
+}
+
+:root:not([data-theme="light"]) .instructor-metric-card--violet .instructor-metric-icon,
+:root:not([data-theme="light"]) .instructor-quick-action--violet > span,
+:root:not([data-theme="light"]) .instructor-course-symbol--violet,
+:root:not([data-theme="light"]) .operations-summary-icon--violet,
+:root:not([data-theme="light"]) .operations-metric-icon--violet,
+:root:not([data-theme="light"]) .course-overview-icon--violet,
+:root:not([data-theme="light"]) .lc-stat-icon-violet,
+:root:not([data-theme="light"]) .student-metric-icon--progress {
+  color: #B69AFB !important;
+}
+
+:root[data-theme="light"] .instructor-metric-card--violet .instructor-metric-icon,
+:root[data-theme="light"] .instructor-quick-action--violet > span,
+:root[data-theme="light"] .instructor-course-symbol--violet,
+:root[data-theme="light"] .operations-summary-icon--violet,
+:root[data-theme="light"] .operations-metric-icon--violet,
+:root[data-theme="light"] .course-overview-icon--violet,
+:root[data-theme="light"] .lc-stat-icon-violet,
+:root[data-theme="light"] .student-metric-icon--progress {
+  color: #6E4AC7 !important;
+}
+
+:root:not([data-theme="light"]) .ai-tutor-hero,
+:root:not([data-theme="light"]) .ai-chat-panel,
+:root:not([data-theme="light"]) .ai-chat-history-panel,
+:root:not([data-theme="light"]) .ai-tutor-side-card {
+  --ai-tutor-accent: #B69AFB;
+}
+
+:root[data-theme="light"] .ai-tutor-hero,
+:root[data-theme="light"] .ai-chat-panel,
+:root[data-theme="light"] .ai-chat-history-panel,
+:root[data-theme="light"] .ai-tutor-side-card {
+  --ai-tutor-accent: #6E4AC7;
+}
+
+/* Real success states remain green; warning/pending states use warm gold. */
+:root:not([data-theme="light"]) .status-submitted,
+:root:not([data-theme="light"]) .status-reviewed,
+:root:not([data-theme="light"]) .status-completed,
+:root:not([data-theme="light"]) .result-success,
+:root:not([data-theme="light"]) .feedback-success,
+:root:not([data-theme="light"]) .assessment-submitted-state,
+:root:not([data-theme="light"]) .quiz-result-success-icon,
+:root:not([data-theme="light"]) .review-correct,
+:root:not([data-theme="light"]) .course-status-pill--published,
+:root:not([data-theme="light"]) .operations-status-pill--success,
+:root:not([data-theme="light"]) .lc-badge-state.is-earned {
+  color: #34D399 !important;
+}
+
+:root[data-theme="light"] .status-submitted,
+:root[data-theme="light"] .status-reviewed,
+:root[data-theme="light"] .status-completed,
+:root[data-theme="light"] .result-success,
+:root[data-theme="light"] .feedback-success,
+:root[data-theme="light"] .assessment-submitted-state,
+:root[data-theme="light"] .quiz-result-success-icon,
+:root[data-theme="light"] .review-correct,
+:root[data-theme="light"] .course-status-pill--published,
+:root[data-theme="light"] .operations-status-pill--success,
+:root[data-theme="light"] .lc-badge-state.is-earned {
+  color: #087F5B !important;
+}
+
+:root:not([data-theme="light"]) .status-in-progress,
+:root:not([data-theme="light"]) .operations-pending-pill,
+:root:not([data-theme="light"]) .demo-label {
+  color: #F4C56A !important;
+}
+
+:root[data-theme="light"] .status-in-progress,
+:root[data-theme="light"] .operations-pending-pill,
+:root[data-theme="light"] .demo-label {
+  color: #8F5A00 !important;
+  background: #FFF6E5 !important;
+  border-color: #EBD29C !important;
+}
+
+/* --------------------------------------------------------------------------
+   Homepage: the approved restored layout, recoloured for Obsidian Coral
+---------------------------------------------------------------------------- */
+:root:not([data-theme="light"]) .home-page {
+  background:
+    radial-gradient(ellipse at 78% 3%, rgba(182, 154, 251, 0.055), transparent 34%),
+    radial-gradient(ellipse at 8% 34%, rgba(241, 107, 101, 0.045), transparent 30%),
+    #100E12 !important;
+}
+
+:root[data-theme="light"] .home-page {
+  background:
+    radial-gradient(ellipse at 80% 2%, rgba(110, 74, 199, 0.035), transparent 33%),
+    radial-gradient(ellipse at 5% 32%, rgba(185, 62, 73, 0.025), transparent 28%),
+    #F7F6F8 !important;
+}
+
+.landing-hero {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.landing-hero::before {
+  background: radial-gradient(ellipse, rgba(241, 107, 101, 0.10), transparent 70%) !important;
+}
+
+:root[data-theme="light"] .landing-hero::before {
+  background: radial-gradient(ellipse, rgba(185, 62, 73, 0.055), transparent 70%) !important;
+}
+
+.landing-kicker {
+  color: #FFF4F3 !important;
+  background: linear-gradient(105deg, rgba(185, 62, 73, 0.92), rgba(110, 74, 199, 0.88)) !important;
+  border-color: rgba(237, 174, 190, 0.42) !important;
+  box-shadow: 0 7px 24px rgba(185, 62, 73, 0.17) !important;
+}
+
+.landing-kicker svg {
+  color: #FFE2DF !important;
+}
+
+:root[data-theme="light"] .landing-kicker {
+  color: #8F2938 !important;
+  background: #FCEDEF !important;
+  border-color: #ECCAD0 !important;
+  box-shadow: 0 5px 18px rgba(169, 54, 69, 0.08) !important;
+}
+
+:root[data-theme="light"] .landing-kicker svg {
+  color: #A93645 !important;
+}
+
+.landing-copy h1 span,
+.landing-section-heading h2 span {
+  color: #F16B65 !important;
+  background: linear-gradient(100deg, #F16B65 0%, #D97986 48%, #B69AFB 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[data-theme="light"] .landing-copy h1,
+:root[data-theme="light"] .landing-section-heading h2 {
+  color: #201B23 !important;
+}
+
+:root[data-theme="light"] .landing-copy h1 span,
+:root[data-theme="light"] .landing-section-heading h2 span {
+  color: #A93645 !important;
+  background: linear-gradient(100deg, #A93645 0%, #B94E69 48%, #6E4AC7 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[data-theme="light"] .landing-description,
+:root[data-theme="light"] .landing-section-heading > p,
+:root[data-theme="light"] .learning-benefit-card p,
+:root[data-theme="light"] .featured-learning-body p {
+  color: #514957 !important;
+}
+
+.landing-primary,
+.landing-secondary {
+  min-height: 52px;
+}
+
+.landing-secondary {
+  color: var(--color-text) !important;
+  background: rgba(27, 24, 32, 0.72) !important;
+  border-color: #514657 !important;
+}
+
+.landing-secondary:hover {
+  color: #FFFFFF !important;
+  background: rgba(110, 74, 199, 0.18) !important;
+  border-color: #8D76CC !important;
+}
+
+:root[data-theme="light"] .landing-secondary {
+  color: #352F39 !important;
+  background: #FFFFFF !important;
+  border-color: #CFC6D4 !important;
+}
+
+:root[data-theme="light"] .landing-secondary:hover {
+  color: #6E4AC7 !important;
+  background: #F1ECF8 !important;
+  border-color: #B6A5DC !important;
+}
+
+.landing-promises li {
+  color: var(--color-text-muted) !important;
+}
+
+.landing-promises svg {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg, #D75B64, #A93645) !important;
+}
+
+:root[data-theme="light"] .landing-promises li {
+  color: #514957 !important;
+}
+
+:root[data-theme="light"] .landing-promises svg {
+  color: #FFFFFF !important;
+  background: #A93645 !important;
+}
+
+/* Illustration glow, orbit and laptop accents. */
+.visual-aura-one {
+  background: radial-gradient(circle, rgba(241, 107, 101, 0.22), transparent 68%) !important;
+}
+
+.visual-aura-two {
+  background: radial-gradient(circle, rgba(182, 154, 251, 0.18), transparent 66%) !important;
+}
+
+.visual-orbit-one {
+  border-color: rgba(241, 107, 101, 0.42) !important;
+  filter: drop-shadow(0 0 9px rgba(241, 107, 101, 0.28)) !important;
+}
+
+.visual-orbit-two {
+  border-color: rgba(182, 154, 251, 0.38) !important;
+  filter: drop-shadow(0 0 9px rgba(182, 154, 251, 0.26)) !important;
+}
+
+.device-screen {
+  background: linear-gradient(145deg, #302638 0%, #211B28 48%, #15131B 100%) !important;
+  border-color: rgba(182, 154, 251, 0.68) !important;
+  box-shadow: 0 0 0 2px rgba(182, 154, 251, 0.12), 0 17px 48px rgba(0, 0, 0, 0.48), 0 0 38px rgba(185, 62, 73, 0.16) !important;
+}
+
+.device-topbar {
+  background: rgba(182, 154, 251, 0.15) !important;
+}
+
+.device-top-line {
+  background: rgba(226, 215, 248, 0.58) !important;
+}
+
+.device-top-dot {
+  background: #F16B65 !important;
+  box-shadow: 0 0 9px rgba(241, 107, 101, 0.5) !important;
+}
+
+.device-sidebar {
+  background: rgba(182, 154, 251, 0.13) !important;
+}
+
+.device-sidebar > span {
+  color: #C9B9EF !important;
+  background: rgba(182, 154, 251, 0.075) !important;
+}
+
+.device-sidebar .device-side-active {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #C74750, #8F3F69) !important;
+  box-shadow: 0 0 14px rgba(241, 107, 101, 0.28) !important;
+}
+
+.device-lesson-heading strong,
+.device-screen-meta strong {
+  color: #F8F5F8 !important;
+}
+
+.device-lesson-heading > div span,
+.device-screen-meta > span,
+.device-screen-footer {
+  color: #C0B4C7 !important;
+}
+
+.device-lesson-heading > b {
+  color: #F8D7D3 !important;
+  background: rgba(241, 107, 101, 0.14) !important;
+  border-color: rgba(241, 107, 101, 0.32) !important;
+}
+
+.device-video-tile {
+  background: radial-gradient(ellipse at 52% 45%, rgba(182, 154, 251, 0.24), transparent 40%), linear-gradient(125deg, #211B28 0%, #302438 48%, #19151F 100%) !important;
+  border-color: rgba(182, 154, 251, 0.45) !important;
+  box-shadow: inset 0 0 24px rgba(7, 5, 12, 0.38), 0 0 18px rgba(182, 154, 251, 0.12) !important;
+}
+
+.device-video-tile::before {
+  color: rgba(240, 230, 248, 0.82) !important;
+}
+
+.device-code-mark {
+  color: #E8DDFB !important;
+  background: linear-gradient(145deg, rgba(182, 154, 251, 0.25), rgba(69, 47, 77, 0.38)) !important;
+  border-color: rgba(199, 177, 239, 0.42) !important;
+  box-shadow: 0 0 22px rgba(182, 154, 251, 0.22), inset 0 1px rgba(255, 255, 255, 0.13) !important;
+  text-shadow: 0 0 12px rgba(198, 169, 255, 0.58) !important;
+}
+
+.device-code-lines i {
+  background: linear-gradient(90deg, #F16B65, rgba(182, 154, 251, 0.82)) !important;
+  box-shadow: 0 0 8px rgba(182, 154, 251, 0.19) !important;
+}
+
+.device-api-panel {
+  background: rgba(15, 12, 20, 0.68) !important;
+  border-color: rgba(182, 154, 251, 0.3) !important;
+}
+
+.device-api-panel span {
+  color: #D5C5F2 !important;
+}
+
+.device-api-panel b {
+  color: #86D6B1 !important;
+}
+
+.device-api-panel i {
+  background: #B69AFB !important;
+}
+
+.device-api-panel i:nth-of-type(2) {
+  background: #F16B65 !important;
+}
+
+.device-api-panel i:nth-of-type(3) {
+  background: #F4C56A !important;
+}
+
+.device-video-play {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg, #F16B65, #B93E49 68%, #87394F) !important;
+  border-color: rgba(255, 226, 224, 0.82) !important;
+  box-shadow: 0 0 0 6px rgba(241, 107, 101, 0.13), 0 0 23px rgba(241, 107, 101, 0.42), inset 0 1px rgba(255, 255, 255, 0.35) !important;
+}
+
+.device-video-duration {
+  color: #F8F5F8 !important;
+  background: rgba(11, 9, 14, 0.78) !important;
+}
+
+.device-video-shine {
+  background: linear-gradient(90deg, transparent, rgba(226, 215, 248, 0.18), transparent) !important;
+}
+
+.device-screen-progress {
+  background: rgba(211, 198, 220, 0.18) !important;
+}
+
+.device-screen-progress span {
+  background: linear-gradient(90deg, #F16B65, #B69AFB) !important;
+  box-shadow: 0 0 9px rgba(182, 154, 251, 0.35) !important;
+}
+
+.device-base {
+  background: linear-gradient(180deg, #D9D0E5 0%, #8C789F 35%, #433748 100%) !important;
+  border-color: rgba(230, 220, 240, 0.84) !important;
+  box-shadow: 0 8px 17px rgba(8, 6, 12, 0.55), 0 0 24px rgba(182, 154, 251, 0.22) !important;
+}
+
+.device-base span {
+  background: rgba(66, 50, 75, 0.78) !important;
+}
+
+/* Mascot remains silver/white; only its cap, eyes and small identifiers shift. */
+.companion-cap {
+  background: linear-gradient(90deg, #87394F, #C74750 50%, #6E4AC7) !important;
+  border-color: #D6A4BC !important;
+}
+
+.companion-cap::before {
+  background: linear-gradient(140deg, #B69AFB, #563D75) !important;
+  border-color: #C8B3ED !important;
+}
+
+.companion-cap span {
+  background: #F4C56A !important;
+}
+
+.companion-antenna {
+  background: #C7B4EF !important;
+}
+
+.companion-antenna::after {
+  background: #B69AFB !important;
+  box-shadow: 0 0 10px rgba(182, 154, 251, 0.72) !important;
+}
+
+.companion-eye {
+  background: #8C6BD8 !important;
+  box-shadow: 0 0 12px rgba(182, 154, 251, 0.7) !important;
+}
+
+.companion-body span {
+  color: #8B3C58 !important;
+  background: linear-gradient(145deg, #FFFFFF, #F2EAF0) !important;
+  border-color: #D9C5D7 !important;
+}
+
+.companion-head,
+.companion-body {
+  box-shadow: inset 0 -8px 13px rgba(81, 67, 94, 0.16), 0 0 22px rgba(182, 154, 251, 0.16) !important;
+}
+
+.visual-float {
+  color: #F8F5F8 !important;
+  background: linear-gradient(145deg, rgba(185, 62, 73, 0.96), rgba(70, 48, 77, 0.98)) !important;
+  border-color: rgba(221, 185, 218, 0.72) !important;
+  box-shadow: 0 10px 27px rgba(15, 8, 20, 0.42), inset 0 0 16px rgba(182, 154, 251, 0.16), 0 0 18px rgba(185, 62, 73, 0.19) !important;
+}
+
+.visual-float-layers {
+  background: linear-gradient(145deg, rgba(110, 74, 199, 0.96), rgba(48, 36, 62, 0.98)) !important;
+}
+
+.visual-float-book {
+  background: linear-gradient(145deg, rgba(143, 90, 0, 0.96), rgba(63, 45, 35, 0.98)) !important;
+}
+
+.visual-caption {
+  color: #F8F5F8 !important;
+  background: rgba(24, 20, 29, 0.94) !important;
+  border-color: rgba(182, 154, 251, 0.42) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 18px rgba(182, 154, 251, 0.10) !important;
+}
+
+.visual-caption .caption-sparkle {
+  color: #F4C56A !important;
+}
+
+:root[data-theme="light"] .visual-caption {
+  color: #201B23 !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: #D8CFDF !important;
+  box-shadow: 0 10px 25px rgba(34, 20, 35, 0.12) !important;
+}
+
+:root[data-theme="light"] .visual-caption small {
+  color: #514957 !important;
+}
+
+/* Calm neutral surfaces across homepage sections. */
+.value-strip {
+  background: linear-gradient(105deg, #211D27, #1A171F 52%, #211D27) !important;
+  border-color: #3A3440 !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18) !important;
+}
+
+.value-icon,
+.learning-path-icon,
+.benefit-icon {
+  color: #F16B65 !important;
+  filter: drop-shadow(0 0 8px rgba(241, 107, 101, 0.22)) !important;
+}
+
+.value-item:nth-child(2) .value-icon,
+.learning-path-card-2 .learning-path-icon,
+.learning-path-card-4 .learning-path-icon,
+.learning-benefit-card:nth-child(2) .benefit-icon {
+  color: #B69AFB !important;
+  filter: drop-shadow(0 0 8px rgba(182, 154, 251, 0.18)) !important;
+}
+
+.value-item:nth-child(3) .value-icon,
+.learning-path-card-3 .learning-path-icon,
+.learning-path-card-5 .learning-path-icon,
+.learning-path-more .learning-path-icon {
+  color: #F4C56A !important;
+  filter: none !important;
+}
+
+:root[data-theme="light"] .value-strip {
+  background: #F0EDF2 !important;
+  border-color: #DDD7E1 !important;
+  box-shadow: 0 7px 20px rgba(34, 20, 35, 0.045) !important;
+}
+
+:root[data-theme="light"] .value-icon,
+:root[data-theme="light"] .learning-path-icon,
+:root[data-theme="light"] .benefit-icon {
+  color: #A93645 !important;
+  filter: none !important;
+}
+
+:root[data-theme="light"] .value-item:nth-child(2) .value-icon,
+:root[data-theme="light"] .learning-path-card-2 .learning-path-icon,
+:root[data-theme="light"] .learning-path-card-4 .learning-path-icon,
+:root[data-theme="light"] .learning-benefit-card:nth-child(2) .benefit-icon {
+  color: #6E4AC7 !important;
+}
+
+:root[data-theme="light"] .value-item:nth-child(3) .value-icon,
+:root[data-theme="light"] .learning-path-card-3 .learning-path-icon,
+:root[data-theme="light"] .learning-path-card-5 .learning-path-icon,
+:root[data-theme="light"] .learning-path-more .learning-path-icon {
+  color: #8F5A00 !important;
+}
+
+:root[data-theme="light"] .learning-path-card,
+:root[data-theme="light"] .learning-benefit-card,
+:root[data-theme="light"] .featured-learning-card {
+  color: #201B23 !important;
+  background: #FFFFFF !important;
+  border-color: #DDD7E1 !important;
+  box-shadow: 0 8px 22px rgba(34, 20, 35, 0.065) !important;
+}
+
+:root:not([data-theme="light"]) .learning-path-card,
+:root:not([data-theme="light"]) .learning-benefit-card,
+:root:not([data-theme="light"]) .featured-learning-card {
+  background: #1B1820 !important;
+  border-color: #38313F !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16) !important;
+}
+
+.learning-path-more {
+  background: linear-gradient(145deg, #29212D, #1B1820) !important;
+}
+
+:root[data-theme="light"] .learning-path-more {
+  background: #F4F0F7 !important;
+}
+
+:root[data-theme="light"] .featured-learning-art {
+  background: linear-gradient(135deg, #F8EDEF, #F2E8ED) !important;
+}
+
+:root[data-theme="light"] .featured-learning-art-2 {
+  background: linear-gradient(135deg, #F1ECF8, #EAE4F3) !important;
+}
+
+:root:not([data-theme="light"]) .featured-learning-art {
+  background: linear-gradient(135deg, #4A2933, #241B25) !important;
+}
+
+:root:not([data-theme="light"]) .featured-learning-art-2 {
+  background: linear-gradient(135deg, #332A49, #1F1B29) !important;
+}
+
+.featured-learning-art svg {
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 0 10px rgba(241, 107, 101, 0.32)) !important;
+}
+
+.featured-learning-art-2 svg {
+  filter: drop-shadow(0 0 10px rgba(182, 154, 251, 0.26)) !important;
+}
+
+:root[data-theme="light"] .featured-learning-art svg {
+  color: #A93645 !important;
+  filter: none !important;
+}
+
+:root[data-theme="light"] .featured-learning-art-2 svg {
+  color: #6E4AC7 !important;
+}
+
+.landing-section-kicker,
+.eyebrow,
+.landing-text-link,
+.featured-learning-footer a {
+  color: #F16B65 !important;
+}
+
+:root[data-theme="light"] .landing-section-kicker,
+:root[data-theme="light"] .eyebrow,
+:root[data-theme="light"] .landing-text-link,
+:root[data-theme="light"] .featured-learning-footer a {
+  color: #A93645 !important;
+}
+
+:root[data-theme="light"] .demo-content-note,
+:root[data-theme="light"] .public-footer,
+:root[data-theme="light"] .public-footer small {
+  color: #6F6675 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Animated colour treatment: motion remains gentle; only the colour changes.
+---------------------------------------------------------------------------- */
+@keyframes visual-aura-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 0.78; transform: scale(1.04); }
+}
+
+@keyframes orbit-glow {
+  0%, 100% { opacity: 0.56; filter: drop-shadow(0 0 7px rgba(241, 107, 101, 0.22)); }
+  50% { opacity: 0.82; filter: drop-shadow(0 0 10px rgba(182, 154, 251, 0.28)); }
+}
+
+@keyframes landing-play-pulse {
+  0%, 100% {
+    scale: 1;
+    box-shadow: 0 0 0 6px rgba(241, 107, 101, 0.12), 0 0 22px rgba(241, 107, 101, 0.42), inset 0 1px rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    scale: 1.07;
+    box-shadow: 0 0 0 10px rgba(182, 154, 251, 0.10), 0 0 30px rgba(182, 154, 251, 0.48), inset 0 1px rgba(255, 255, 255, 0.35);
+  }
+}
+
+@keyframes landing-code-glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(182, 154, 251, 0.20), inset 0 1px rgba(255, 255, 255, 0.13); }
+  50% { box-shadow: 0 0 25px rgba(241, 107, 101, 0.34), inset 0 1px rgba(255, 255, 255, 0.13); }
+}
+
+@keyframes ambient-light-one {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(105px, 82px, 0) scale(1.12); }
+}
+
+@keyframes ambient-light-two {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-95px, -72px, 0) scale(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page::before,
+  .home-page::after,
+  .visual-aura,
+  .visual-orbit,
+  .device-video-play,
+  .device-code-mark,
+  .device-video-shine,
+  .visual-float,
+  .learning-device {
+    animation: none !important;
+  }
+}
+
+
+/* Final cross-page colour cleanup: remove remaining Emerald-era accents. */
+:root:not([data-theme="light"]) .sidebar-link.active svg {
+  color: #F16B65 !important;
+}
+
+:root[data-theme="light"] .sidebar-link.active svg {
+  color: #A93645 !important;
+}
+
+/* Course artwork used outside the homepage follows the same coral/violet family. */
+:root:not([data-theme="light"]) .course-art-1 {
+  background: radial-gradient(circle at 82% 18%, rgba(182, 154, 251, 0.30), transparent 29%), linear-gradient(130deg, #4A2933, #211B28) !important;
+}
+
+:root:not([data-theme="light"]) .course-art-2 {
+  background: radial-gradient(circle at 80% 15%, rgba(241, 107, 101, 0.22), transparent 29%), linear-gradient(130deg, #332A49, #211B28) !important;
+}
+
+:root[data-theme="light"] .course-art-1 {
+  background: radial-gradient(circle at 82% 18%, rgba(182, 154, 251, 0.25), transparent 29%), linear-gradient(130deg, #F8EDEF, #F1ECF8) !important;
+}
+
+:root[data-theme="light"] .course-art-2 {
+  background: radial-gradient(circle at 80% 15%, rgba(241, 107, 101, 0.13), transparent 29%), linear-gradient(130deg, #F2E8ED, #F1ECF8) !important;
+}
+
+/* Keep public navigation, links and course actions on the approved brand colours. */
+:root:not([data-theme="light"]) .course-card-footer span:last-child,
+:root:not([data-theme="light"]) .featured-course-card a,
+:root:not([data-theme="light"]) .landing-text-link {
+  color: #F6C4C1 !important;
+}
+
+:root[data-theme="light"] .course-card-footer span:last-child,
+:root[data-theme="light"] .featured-course-card a,
+:root[data-theme="light"] .landing-text-link {
+  color: #A93645 !important;
+}
+
+:root:not([data-theme="light"]) .public-nav a.active,
+:root:not([data-theme="light"]) .public-nav a:hover {
+  color: #F6C4C1 !important;
+}
+
+:root[data-theme="light"] .public-nav a.active,
+:root[data-theme="light"] .public-nav a:hover {
+  color: #A93645 !important;
+}
+
+/* The illustration keeps its original silver body; only its animated accents are recoloured. */
+.companion-smile {
+  background: #F4C56A !important;
+  box-shadow: 0 0 6px rgba(244, 197, 106, 0.28) !important;
+}
+
+.visual-float-code {
+  background: linear-gradient(145deg, rgba(110, 74, 199, 0.96), rgba(48, 36, 62, 0.98)) !important;
+  border-color: rgba(182, 154, 251, 0.48) !important;
+}
+
+.visual-float-play {
+  background: linear-gradient(145deg, rgba(185, 62, 73, 0.96), rgba(135, 57, 79, 0.98)) !important;
+  border-color: rgba(241, 107, 101, 0.48) !important;
+}
+
+:root[data-theme="light"] .visual-float,
+:root[data-theme="light"] .visual-float-code,
+:root[data-theme="light"] .visual-float-play,
+:root[data-theme="light"] .visual-float-layers,
+:root[data-theme="light"] .visual-float-book {
+  color: #FFFFFF !important;
+}
+
+/* Mascot body accents neutralized to match the selected coral/violet identity. */
+
+/* Ambient homepage motion: replace the old blue/purple haze with restrained
+   coral and violet light while preserving the existing slow movement. */
+.home-page::before {
+  background: radial-gradient(circle,
+    rgba(241, 107, 101, 0.14),
+    rgba(185, 62, 73, 0.045) 40%,
+    transparent 70%) !important;
+}
+
+.home-page::after {
+  background: radial-gradient(circle,
+    rgba(182, 154, 251, 0.13),
+    rgba(110, 74, 199, 0.04) 43%,
+    transparent 70%) !important;
+}
+
+:root[data-theme="light"] .home-page::before {
+  background: radial-gradient(circle,
+    rgba(185, 62, 73, 0.07),
+    rgba(185, 62, 73, 0.025) 40%,
+    transparent 70%) !important;
+}
+
+:root[data-theme="light"] .home-page::after {
+  background: radial-gradient(circle,
+    rgba(110, 74, 199, 0.065),
+    rgba(110, 74, 199, 0.02) 43%,
+    transparent 70%) !important;
+}
+
+.device-mini-brand {
+  color: #F6EEF8 !important;
+}
+
+:root[data-theme="light"] .device-mini-brand {
+  color: #F6EEF8 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Obsidian Coral — homepage AI companion refinement (DARK THEME ONLY)
+   Refines the existing CSS mascot without changing its markup or layout.
+---------------------------------------------------------------------------- */
+:root:not([data-theme="light"]) .home-page .landing-visual .ai-companion {
+  animation: obsidian-companion-hover 5.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+  transform-origin: 50% 78%;
+  filter:
+    drop-shadow(0 17px 18px rgba(0, 0, 0, 0.46))
+    drop-shadow(0 0 18px rgba(182, 154, 251, 0.18)) !important;
+  will-change: translate, rotate;
+}
+
+/* A polished graphite-glass face with a restrained violet rim. */
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-head {
+  background:
+    radial-gradient(ellipse at 42% 12%, rgba(255, 255, 255, 0.20), transparent 38%),
+    linear-gradient(150deg, #514A5D 0%, #302A39 52%, #191720 100%) !important;
+  border: 2px solid rgba(210, 187, 226, 0.92) !important;
+  border-radius: 43% 43% 36% 36% !important;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.20),
+    inset 0 -13px 17px rgba(0, 0, 0, 0.38),
+    0 0 0 3px rgba(182, 154, 251, 0.08),
+    0 0 24px rgba(182, 154, 251, 0.24) !important;
+  animation: obsidian-companion-head-idle 5.8s ease-in-out infinite;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-head::before,
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-head::after {
+  background: linear-gradient(90deg, #5A4B68, #B69AFB 48%, #59445F) !important;
+  border: 1px solid rgba(229, 203, 240, 0.78) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.28), 0 0 12px rgba(182, 154, 251, 0.20) !important;
+}
+
+/* Expressive violet eyes with a tiny glass highlight and natural blinking. */
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-eye {
+  position: relative;
+  width: 12px !important;
+  height: 18px !important;
+  margin-top: -4px !important;
+  background: radial-gradient(ellipse at 35% 26%, #F6EFFF 0 12%, #D3B8FF 27%, #A477F0 65%, #7448B2 100%) !important;
+  border-radius: 60% 60% 48% 48% !important;
+  box-shadow: 0 0 8px rgba(182, 154, 251, 0.78), 0 0 17px rgba(182, 154, 251, 0.42) !important;
+  transform-origin: center;
+  animation: obsidian-companion-blink 6.4s ease-in-out infinite,
+    obsidian-companion-eye-glow 2.9s ease-in-out infinite alternate !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-eye-right {
+  animation-delay: 0.14s, 0.35s !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-eye::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 3px;
+  height: 4px;
+  content: "";
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.55);
+}
+
+/* Warm gold/coral expression: small detail, not a dominant accent. */
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-smile {
+  width: 19px !important;
+  height: 8px !important;
+  background: linear-gradient(90deg, #F4C56A, #F16B65) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 7px rgba(244, 197, 106, 0.42) !important;
+}
+
+/* Keep the graduation cap recognisably coral and violet. */
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-cap {
+  background: linear-gradient(90deg, #87394F 0%, #F16B65 52%, #7546A5 100%) !important;
+  border: 1px solid rgba(255, 205, 214, 0.86) !important;
+  box-shadow: 0 4px 13px rgba(0, 0, 0, 0.28), 0 0 13px rgba(241, 107, 101, 0.20) !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-cap::before {
+  background: linear-gradient(140deg, #C7A5F4, #7653A8 72%, #45304F) !important;
+  border: 1px solid rgba(225, 205, 248, 0.86) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.26), 0 4px 9px rgba(0, 0, 0, 0.24) !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-cap span {
+  background: #F4C56A !important;
+  box-shadow: 0 0 7px rgba(244, 197, 106, 0.56) !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-antenna {
+  background: #D7B8F4 !important;
+  box-shadow: 0 0 5px rgba(182, 154, 251, 0.34) !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-antenna::after {
+  background: #F16B65 !important;
+  box-shadow: 0 0 7px rgba(241, 107, 101, 0.82), 0 0 14px rgba(241, 107, 101, 0.40) !important;
+  animation: obsidian-companion-antenna-pulse 2.2s ease-in-out infinite;
+}
+
+/* Pearl-titanium body and arms balance the darker glass face. */
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-body {
+  background:
+    radial-gradient(ellipse at 38% 8%, rgba(255, 255, 255, 0.24), transparent 43%),
+    linear-gradient(145deg, #C9C1D0 0%, #918999 52%, #5C5667 100%) !important;
+  border: 2px solid rgba(235, 220, 241, 0.86) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.32),
+    inset 0 -10px 15px rgba(39, 30, 48, 0.27),
+    0 0 17px rgba(182, 154, 251, 0.15) !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-body span {
+  color: #9C3F58 !important;
+  background: linear-gradient(145deg, #FFFFFF, #E8DFEA) !important;
+  border: 1px solid #D5C3DC !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.92), 0 2px 7px rgba(35, 22, 43, 0.20) !important;
+}
+
+:root:not([data-theme="light"]) .home-page .landing-visual .companion-arm {
+  background: linear-gradient(90deg, #625B6B 0%, #D4CAD9 48%, #82798D 100%) !important;
+  border: 1px solid rgba(223, 207, 234, 0.78) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.28), 0 3px 8px rgba(0, 0, 0, 0.22) !important;
+}
+
+@keyframes obsidian-companion-hover {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  48% { translate: 0 -9px; rotate: -0.7deg; }
+  54% { translate: 0 -9px; rotate: -0.7deg; }
+}
+
+@keyframes obsidian-companion-head-idle {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 0.9deg; }
+}
+
+@keyframes obsidian-companion-blink {
+  0%, 91%, 94%, 100% { scale: 1 1; }
+  92%, 93% { scale: 1 0.10; }
+}
+
+@keyframes obsidian-companion-eye-glow {
+  from { box-shadow: 0 0 7px rgba(182, 154, 251, 0.62), 0 0 14px rgba(182, 154, 251, 0.30); }
+  to { box-shadow: 0 0 10px rgba(216, 190, 255, 0.92), 0 0 20px rgba(182, 154, 251, 0.52); }
+}
+
+@keyframes obsidian-companion-antenna-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-theme="light"]) .home-page .landing-visual .ai-companion,
+  :root:not([data-theme="light"]) .home-page .landing-visual .companion-head,
+  :root:not([data-theme="light"]) .home-page .landing-visual .companion-eye,
+  :root:not([data-theme="light"]) .home-page .landing-visual .companion-antenna::after {
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+  }
+}

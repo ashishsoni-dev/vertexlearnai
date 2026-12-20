@@ -1,0 +1,1285 @@
+openapi: 3.1.0
+info:
+  title: VertexLearn AI Service
+  description: Private VertexLearn AI FastAPI service. These routes are for authenticated Express-to-FastAPI
+    calls only; never expose this API directly to browsers.
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      tags:
+      - health
+      summary: Liveness check
+      description: Confirm that the process can answer HTTP requests.
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Health Health Get
+  /ready:
+    get:
+      tags:
+      - health
+      summary: Readiness check
+      description: Report readiness only when internal authentication is configured.
+      operationId: ready_ready_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Ready Ready Get
+  /_internal/v1/ping:
+    get:
+      tags:
+      - internal
+      summary: Internal Ping
+      description: 'Verify the private Express-to-FastAPI authentication boundary.
+
+
+        Internal-only route; requires the server-to-server X-Internal-Service-Token header.'
+      operationId: internal_ping__internal_v1_ping_get
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                title: Response Internal Ping  Internal V1 Ping Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+  /_internal/v1/ai/chat/sessions:
+    post:
+      tags:
+      - ai-tutor
+      summary: Start Chat Session
+      operationId: start_chat_session__internal_v1_ai_chat_sessions_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartChatSessionRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartChatSessionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/chat/sessions/{session_id}/messages:
+    post:
+      tags:
+      - ai-tutor
+      summary: Send Chat Message
+      operationId: send_chat_message__internal_v1_ai_chat_sessions__session_id__messages_post
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Session Id
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendChatMessageRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessageResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/chat/sessions/{session_id}/mode:
+    put:
+      tags:
+      - ai-tutor
+      summary: Set Chat Mode
+      operationId: set_chat_mode__internal_v1_ai_chat_sessions__session_id__mode_put
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Session Id
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetChatModeRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModeUpdateResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/learning-tools/lectures/summary:
+    post:
+      tags:
+      - ai-learning-tools
+      summary: Summarize Lecture
+      operationId: summarize_lecture__internal_v1_ai_learning_tools_lectures_summary_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LectureSummaryRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LectureSummaryResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/learning-tools/lectures/quiz-drafts:
+    post:
+      tags:
+      - ai-learning-tools
+      summary: Generate Quiz Draft
+      operationId: generate_quiz_draft__internal_v1_ai_learning_tools_lectures_quiz_drafts_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateQuizDraftRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizDraftResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/learning-tools/modules/flashcards:
+    post:
+      tags:
+      - ai-learning-tools
+      summary: Generate Flashcards
+      operationId: generate_flashcards__internal_v1_ai_learning_tools_modules_flashcards_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateFlashcardsRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlashcardResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/learning-tools/study-plans:
+    post:
+      tags:
+      - ai-learning-tools
+      summary: Generate Study Plan
+      operationId: generate_study_plan__internal_v1_ai_learning_tools_study_plans_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudyPlanRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudyPlanResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/adaptation/module-mastery:
+    post:
+      tags:
+      - ai-adaptation
+      summary: Get Module Mastery
+      operationId: get_module_mastery__internal_v1_ai_adaptation_module_mastery_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModuleMasteryRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModuleMasteryResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/adaptation/embedding-recommendations:
+    post:
+      tags:
+      - ai-adaptation
+      summary: Get Embedding Recommendations
+      operationId: get_embedding_recommendations__internal_v1_ai_adaptation_embedding_recommendations_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmbeddingRecommendationsRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmbeddingRecommendationsResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+  /_internal/v1/ai/ingestion/lectures/transcriptions:
+    post:
+      tags:
+      - ai-transcription
+      summary: Transcribe Lecture Audio
+      operationId: transcribe_lecture_audio__internal_v1_ai_ingestion_lectures_transcriptions_post
+      parameters:
+      - name: X-Internal-Service-Token
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Internal-Service-Token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LectureTranscriptionRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LectureTranscriptionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - InternalServiceToken: []
+      description: Internal-only route; requires the server-to-server X-Internal-Service-Token header.
+components:
+  schemas:
+    ChatMessageResponse:
+      properties:
+        reply:
+          type: string
+          minLength: 1
+          title: Reply
+        sources:
+          items:
+            $ref: '#/components/schemas/CitationSource'
+          type: array
+          title: Sources
+        mode:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          title: Mode
+        no_context:
+          type: boolean
+          title: No Context
+          default: false
+        recommended_mode:
+          anyOf:
+          - type: string
+            enum:
+            - beginner
+            - intermediate
+            - advanced
+          - type: 'null'
+          title: Recommended Mode
+      additionalProperties: false
+      type: object
+      required:
+      - reply
+      - sources
+      - mode
+      title: ChatMessageResponse
+    CitationSource:
+      properties:
+        chunk_id:
+          type: string
+          format: uuid
+          title: Chunk Id
+        lecture_id:
+          type: string
+          format: uuid
+          title: Lecture Id
+        lecture_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Lecture Title
+        timestamp_seconds:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Timestamp Seconds
+        page_number:
+          anyOf:
+          - type: integer
+            minimum: 1.0
+          - type: 'null'
+          title: Page Number
+      additionalProperties: false
+      type: object
+      required:
+      - chunk_id
+      - lecture_id
+      - lecture_title
+      title: CitationSource
+    EmbeddingRecommendationsRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        top_k:
+          type: integer
+          maximum: 5.0
+          minimum: 1.0
+          title: Top K
+          default: 3
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      title: EmbeddingRecommendationsRequest
+    EmbeddingRecommendationsResponse:
+      properties:
+        status:
+          type: string
+          enum:
+          - recommended
+          - not_assessed
+          - source_embeddings_missing
+          - no_candidates
+          title: Status
+        source_course_id:
+          type: string
+          format: uuid
+          title: Source Course Id
+        source_module_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Source Module Id
+        source_module_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Module Title
+        source_mastery_percent:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Source Mastery Percent
+        recommendations:
+          items:
+            $ref: '#/components/schemas/SimilarModuleRecommendation'
+          type: array
+          maxItems: 5
+          title: Recommendations
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - source_course_id
+      title: EmbeddingRecommendationsResponse
+    Flashcard:
+      properties:
+        question:
+          type: string
+          maxLength: 1000
+          minLength: 1
+          title: Question
+        answer:
+          type: string
+          maxLength: 3000
+          minLength: 1
+          title: Answer
+      additionalProperties: false
+      type: object
+      required:
+      - question
+      - answer
+      title: Flashcard
+    FlashcardResponse:
+      properties:
+        module_id:
+          type: string
+          format: uuid
+          title: Module Id
+        generation_id:
+          type: string
+          format: uuid
+          title: Generation Id
+        cards:
+          items:
+            $ref: '#/components/schemas/Flashcard'
+          type: array
+          maxItems: 30
+          minItems: 1
+          title: Cards
+        reused_existing_generation:
+          type: boolean
+          title: Reused Existing Generation
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - module_id
+      - generation_id
+      - cards
+      title: FlashcardResponse
+    GenerateFlashcardsRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        card_count:
+          type: integer
+          maximum: 30.0
+          minimum: 1.0
+          title: Card Count
+          default: 10
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      title: GenerateFlashcardsRequest
+    GenerateQuizDraftRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        question_count:
+          type: integer
+          maximum: 10.0
+          minimum: 5.0
+          title: Question Count
+          default: 5
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      title: GenerateQuizDraftRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    InternalRequestContext:
+      properties:
+        tenant_id:
+          type: string
+          format: uuid
+          title: Tenant Id
+        user_id:
+          type: string
+          format: uuid
+          title: User Id
+        role:
+          type: string
+          enum:
+          - student
+          - instructor
+          - admin
+          title: Role
+        course_id:
+          type: string
+          format: uuid
+          title: Course Id
+        module_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Module Id
+        lecture_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Lecture Id
+        request_id:
+          anyOf:
+          - type: string
+            maxLength: 64
+            minLength: 1
+            pattern: ^[A-Za-z0-9._-]+$
+          - type: 'null'
+          title: Request Id
+      additionalProperties: false
+      type: object
+      required:
+      - tenant_id
+      - user_id
+      - role
+      - course_id
+      title: InternalRequestContext
+      description: 'Authorization context asserted by the trusted Express backend.
+
+
+        The browser must never construct this object. Express creates it only after
+
+        authentication, tenant membership, enrollment, or course-ownership checks.'
+    LearningSourceCitation:
+      properties:
+        chunk_id:
+          type: string
+          format: uuid
+          title: Chunk Id
+        lecture_id:
+          type: string
+          format: uuid
+          title: Lecture Id
+        lecture_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Lecture Title
+        timestamp_seconds:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Timestamp Seconds
+        page_number:
+          anyOf:
+          - type: integer
+            minimum: 1.0
+          - type: 'null'
+          title: Page Number
+      additionalProperties: false
+      type: object
+      required:
+      - chunk_id
+      - lecture_id
+      - lecture_title
+      title: LearningSourceCitation
+    LectureSummaryRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      title: LectureSummaryRequest
+    LectureSummaryResponse:
+      properties:
+        status:
+          type: string
+          enum:
+          - completed
+          - no_context
+          title: Status
+        lecture_id:
+          type: string
+          format: uuid
+          title: Lecture Id
+        lecture_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Lecture Title
+        key_points:
+          items:
+            type: string
+          type: array
+          maxItems: 12
+          title: Key Points
+        citations:
+          items:
+            $ref: '#/components/schemas/LearningSourceCitation'
+          type: array
+          maxItems: 20
+          title: Citations
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - lecture_id
+      - lecture_title
+      title: LectureSummaryResponse
+    LectureTranscriptionRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        audio_wav_base64:
+          type: string
+          maxLength: 69905068
+          minLength: 16
+          title: Audio Wav Base64
+        source_classification:
+          type: string
+          enum:
+          - synthetic
+          - public
+          - licensed
+          title: Source Classification
+        gemini_free_data_boundary_verified:
+          type: boolean
+          const: true
+          title: Gemini Free Data Boundary Verified
+        source_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Source Title
+        source_reference:
+          anyOf:
+          - type: string
+            maxLength: 1000
+          - type: 'null'
+          title: Source Reference
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      - audio_wav_base64
+      - source_classification
+      - gemini_free_data_boundary_verified
+      - source_title
+      title: LectureTranscriptionRequest
+      description: Internal-only transcription request; context must be asserted by Express.
+    LectureTranscriptionResponse:
+      properties:
+        tenant_id:
+          type: string
+          format: uuid
+          title: Tenant Id
+        course_id:
+          type: string
+          format: uuid
+          title: Course Id
+        module_id:
+          type: string
+          format: uuid
+          title: Module Id
+        lecture_id:
+          type: string
+          format: uuid
+          title: Lecture Id
+        source_title:
+          type: string
+          title: Source Title
+        source_classification:
+          type: string
+          enum:
+          - synthetic
+          - public
+          - licensed
+          title: Source Classification
+        source_reference:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Reference
+        source_sha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+          title: Source Sha256
+        audio_duration_seconds:
+          type: integer
+          maximum: 3600.0
+          minimum: 1.0
+          title: Audio Duration Seconds
+        transcript:
+          type: string
+          maxLength: 500000
+          minLength: 1
+          title: Transcript
+        model_id:
+          type: string
+          const: gemini-3.5-transcribe
+          title: Model Id
+          default: gemini-3.5-transcribe
+        provider_input_tokens:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Provider Input Tokens
+      additionalProperties: false
+      type: object
+      required:
+      - tenant_id
+      - course_id
+      - module_id
+      - lecture_id
+      - source_title
+      - source_classification
+      - source_sha256
+      - audio_duration_seconds
+      - transcript
+      title: LectureTranscriptionResponse
+    ModeUpdateResponse:
+      properties:
+        mode:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          title: Mode
+      additionalProperties: false
+      type: object
+      required:
+      - mode
+      title: ModeUpdateResponse
+    ModuleMasteryRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      title: ModuleMasteryRequest
+    ModuleMasteryResponse:
+      properties:
+        course_id:
+          type: string
+          format: uuid
+          title: Course Id
+        module_id:
+          type: string
+          format: uuid
+          title: Module Id
+        module_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Module Title
+        assessment_status:
+          type: string
+          enum:
+          - assessed
+          - not_assessed
+          title: Assessment Status
+        eligible_answer_count:
+          type: integer
+          minimum: 0.0
+          title: Eligible Answer Count
+        correct_answer_count:
+          type: integer
+          minimum: 0.0
+          title: Correct Answer Count
+        mastery_percent:
+          anyOf:
+          - type: number
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Mastery Percent
+        recommended_explanation_mode:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          title: Recommended Explanation Mode
+        recommended_quiz_difficulty:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          title: Recommended Quiz Difficulty
+      additionalProperties: false
+      type: object
+      required:
+      - course_id
+      - module_id
+      - module_title
+      - assessment_status
+      - eligible_answer_count
+      - correct_answer_count
+      - recommended_explanation_mode
+      - recommended_quiz_difficulty
+      title: ModuleMasteryResponse
+    QuizDraftQuestion:
+      properties:
+        question:
+          type: string
+          maxLength: 1000
+          minLength: 1
+          title: Question
+        options:
+          items:
+            type: string
+          type: array
+          maxItems: 6
+          minItems: 2
+          title: Options
+        correct_option_indices:
+          items:
+            type: integer
+          type: array
+          minItems: 1
+          title: Correct Option Indices
+        explanation:
+          type: string
+          maxLength: 2000
+          title: Explanation
+          default: ''
+      additionalProperties: false
+      type: object
+      required:
+      - question
+      - options
+      - correct_option_indices
+      title: QuizDraftQuestion
+    QuizDraftResponse:
+      properties:
+        quiz_id:
+          type: string
+          format: uuid
+          title: Quiz Id
+        status:
+          type: string
+          const: review_required
+          title: Status
+          default: review_required
+        is_published:
+          type: boolean
+          const: false
+          title: Is Published
+          default: false
+        questions:
+          items:
+            $ref: '#/components/schemas/QuizDraftQuestion'
+          type: array
+          maxItems: 10
+          minItems: 5
+          title: Questions
+      additionalProperties: false
+      type: object
+      required:
+      - quiz_id
+      - questions
+      title: QuizDraftResponse
+    QuizScoreHistory:
+      properties:
+        module_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Module Title
+        quiz_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Quiz Title
+        score_percentage:
+          type: number
+          maximum: 100.0
+          minimum: 0.0
+          title: Score Percentage
+        assessed_at:
+          type: string
+          format: date-time
+          title: Assessed At
+      additionalProperties: false
+      type: object
+      required:
+      - module_title
+      - quiz_title
+      - score_percentage
+      - assessed_at
+      title: QuizScoreHistory
+    SendChatMessageRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        message:
+          type: string
+          maxLength: 4000
+          minLength: 1
+          title: Message
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      - message
+      title: SendChatMessageRequest
+    SetChatModeRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        mode:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          title: Mode
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      - mode
+      title: SetChatModeRequest
+    SimilarModuleRecommendation:
+      properties:
+        course_id:
+          type: string
+          format: uuid
+          title: Course Id
+        course_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Course Title
+        module_id:
+          type: string
+          format: uuid
+          title: Module Id
+        module_title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Module Title
+        similarity:
+          type: number
+          maximum: 1.0
+          minimum: -1.0
+          title: Similarity
+      additionalProperties: false
+      type: object
+      required:
+      - course_id
+      - course_title
+      - module_id
+      - module_title
+      - similarity
+      title: SimilarModuleRecommendation
+    StartChatSessionRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        mode:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          title: Mode
+          default: intermediate
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      title: StartChatSessionRequest
+    StartChatSessionResponse:
+      properties:
+        session_id:
+          type: string
+          format: uuid
+          title: Session Id
+        mode:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          title: Mode
+      additionalProperties: false
+      type: object
+      required:
+      - session_id
+      - mode
+      title: StartChatSessionResponse
+    StudyPlanRequest:
+      properties:
+        context:
+          $ref: '#/components/schemas/InternalRequestContext'
+        quiz_history:
+          items:
+            $ref: '#/components/schemas/QuizScoreHistory'
+          type: array
+          maxItems: 50
+          minItems: 1
+          title: Quiz History
+        history_data_classification:
+          type: string
+          const: synthetic
+          title: History Data Classification
+      additionalProperties: false
+      type: object
+      required:
+      - context
+      - quiz_history
+      - history_data_classification
+      title: StudyPlanRequest
+    StudyPlanResponse:
+      properties:
+        plan_id:
+          type: string
+          format: uuid
+          title: Plan Id
+        course_id:
+          type: string
+          format: uuid
+          title: Course Id
+        plan:
+          additionalProperties: true
+          type: object
+          title: Plan
+        history_data_classification:
+          type: string
+          const: synthetic
+          title: History Data Classification
+          default: synthetic
+      additionalProperties: false
+      type: object
+      required:
+      - plan_id
+      - course_id
+      - plan
+      title: StudyPlanResponse
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    InternalServiceToken:
+      type: apiKey
+      in: header
+      name: X-Internal-Service-Token
+servers:
+- url: http://127.0.0.1:8100
+  description: Local internal AI service only

@@ -1,0 +1,73 @@
+import type { DemoCourse } from '../types';
+import { demoCourses } from './demoData.ts';
+
+const additionalCourses: DemoCourse[] = [
+  {
+    id: 'ai-machine-learning-basics',
+    title: 'AI & Machine Learning Basics',
+    category: 'Artificial Intelligence',
+    difficulty: 'Intermediate',
+    description: 'Understand core machine-learning ideas and build small, practical AI experiments.',
+    progress: 0,
+    lessons: 28,
+    duration: '12h 15m',
+    instructor: 'Rhea Kapoor',
+    rating: 4.5,
+    pricingTier: 'Free demo',
+  },
+  {
+    id: 'ui-ux-design-mastery',
+    title: 'UI/UX Design Mastery',
+    category: 'Design',
+    difficulty: 'Intermediate',
+    description: 'Learn user research, wireframing and visual design for clear digital experiences.',
+    progress: 0,
+    lessons: 30,
+    duration: '16h 00m',
+    instructor: 'Sara Malik',
+    rating: 4.9,
+    pricingTier: 'Free demo',
+  },
+  {
+    id: 'node-express-backend',
+    title: 'Node.js & Express.js',
+    category: 'Development',
+    difficulty: 'Intermediate',
+    description: 'Build backend APIs, handle requests and structure a practical server application.',
+    progress: 0,
+    lessons: 28,
+    duration: '13h 10m',
+    instructor: 'Arjun Rao',
+    rating: 4.4,
+    pricingTier: 'Paid tier — unavailable in P1',
+  },
+  {
+    id: 'mongodb-complete-guide',
+    title: 'MongoDB Complete Guide',
+    category: 'Data & Analytics',
+    difficulty: 'Intermediate',
+    description: 'Learn document databases, CRUD operations, indexing and data modelling.',
+    progress: 0,
+    lessons: 24,
+    duration: '10h 20m',
+    instructor: 'Nina Patel',
+    rating: 4.6,
+    pricingTier: 'Free demo',
+  },
+  {
+    id: 'career-readiness-developers',
+    title: 'Career Readiness for Developers',
+    category: 'Business & Career',
+    difficulty: 'Beginner',
+    description: 'Prepare a portfolio, explain your projects and build confidence for interviews.',
+    progress: 0,
+    lessons: 20,
+    duration: '8h 30m',
+    instructor: 'Maya Chen',
+    rating: 4.2,
+    pricingTier: 'Free demo',
+  },
+];
+
+// These are fictional examples for the Phase 1 local demonstration.
+export const catalogCourses: DemoCourse[] = [...demoCourses, ...additionalCourses];

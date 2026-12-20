@@ -1,0 +1,540 @@
+/* VertexLearn AI — Login page design v1
+   Dark-mode-only refinement. Keeps the existing registration flow and layout. */
+
+:root:not([data-theme="light"]) .auth-page--login::before {
+  background: rgba(199, 71, 80, 0.12);
+}
+
+:root:not([data-theme="light"]) .auth-page--login::after {
+  background: rgba(182, 154, 251, 0.10);
+}
+
+/* Left showcase: replace the previous forest-green treatment with Obsidian Coral. */
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase {
+  background:
+    radial-gradient(ellipse at 83% 78%, rgba(182, 154, 251, 0.18), transparent 42%),
+    radial-gradient(ellipse at 7% 14%, rgba(199, 71, 80, 0.20), transparent 46%),
+    linear-gradient(145deg, #211820 0%, #17141B 58%, #1D1720 100%);
+  border-color: rgba(182, 154, 251, 0.24);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.32),
+    0 0 34px rgba(199, 71, 80, 0.07),
+    inset 0 1px rgba(255, 255, 255, 0.065);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase::before {
+  border-color: rgba(182, 154, 251, 0.22);
+  box-shadow: 0 0 48px rgba(182, 154, 251, 0.11);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase::after {
+  background: linear-gradient(90deg, transparent, #F16B65, #B69AFB, transparent);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-badge {
+  color: #F8F5F8;
+  background: rgba(182, 154, 251, 0.11);
+  border-color: rgba(182, 154, 251, 0.22);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-badge svg,
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-points svg {
+  color: #F16B65;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-eyebrow {
+  color: #F6C4C1;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-eyebrow span {
+  background: #F16B65;
+  box-shadow: 0 0 13px rgba(241, 107, 101, 0.75);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-copy h2,
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-copy h2 span {
+  color: #F8F5F8;
+  text-shadow: none;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-copy h2 span {
+  background: linear-gradient(105deg, #F16B65 0%, #D889A8 52%, #B69AFB 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-description {
+  color: #C9C0CA;
+  text-shadow: none;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-points {
+  color: #F1ECF2;
+  text-shadow: none;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-footer {
+  color: #AFA5B4;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-showcase-footer-icon {
+  color: #F6C4C1;
+  background: rgba(199, 71, 80, 0.16);
+  border-color: rgba(241, 107, 101, 0.22);
+}
+
+/* Laptop illustration: coral and violet accents instead of old green/blue. */
+:root:not([data-theme="light"]) .auth-page--login .auth-art-orbit {
+  border-color: rgba(241, 107, 101, 0.28);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-art-orbit--two {
+  border-color: rgba(182, 154, 251, 0.26);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-laptop-screen {
+  background: linear-gradient(145deg, #2B2230, #17141B 76%);
+  border-color: rgba(182, 154, 251, 0.68);
+  box-shadow:
+    0 0 0 2px rgba(182, 154, 251, 0.14),
+    0 0 32px rgba(199, 71, 80, 0.24),
+    inset 0 0 22px rgba(182, 154, 251, 0.10);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-toolbar i {
+  background: #53415C;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-toolbar b,
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-progress i {
+  background: #F16B65;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-sidebar i {
+  background: rgba(182, 154, 251, 0.28);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-sidebar i:first-child {
+  background: linear-gradient(110deg, #C74750, #6E4AC7);
+  box-shadow: 0 0 13px rgba(241, 107, 101, 0.28);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-line {
+  background: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-line--long {
+  background: #F16B65;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-video {
+  background: linear-gradient(135deg, #342330, #211B28);
+  border-color: rgba(182, 154, 251, 0.32);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-video span {
+  background: linear-gradient(145deg, #F16B65, #B93E49);
+  box-shadow: 0 0 25px rgba(241, 107, 101, 0.56);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-screen-progress b {
+  background: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-laptop-base {
+  background: linear-gradient(180deg, #8D5365, #443044 75%);
+  box-shadow: 0 0 18px rgba(182, 154, 251, 0.26);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-art-float {
+  color: #F8F5F8;
+  background: rgba(25, 21, 31, 0.94);
+  border-color: rgba(182, 154, 251, 0.34);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 18px rgba(182, 154, 251, 0.12);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-art-float svg {
+  color: #F4C56A;
+}
+
+/* Reuse the shared mascot rather than the older simplified auth-only robot. */
+.auth-page--login .auth-artwork--learning {
+  right: -1%;
+  bottom: 19px;
+  width: 67%;
+  height: 248px;
+  opacity: 0.96;
+}
+
+.auth-page--login .auth-laptop {
+  left: 0;
+  top: 42%;
+  width: 77%;
+  height: 54%;
+}
+
+.auth-page--login .auth-login-companion-wrap {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: -5%;
+  width: 164px;
+  display: grid;
+  place-items: end center;
+  pointer-events: none;
+  filter: drop-shadow(0 15px 18px rgba(0, 0, 0, 0.43));
+}
+
+.auth-page--login .auth-login-companion-glow {
+  position: absolute;
+  width: 82%;
+  height: 54%;
+  right: 8%;
+  bottom: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(182, 154, 251, 0.25), rgba(241, 107, 101, 0.10) 48%, transparent 72%);
+  filter: blur(15px);
+}
+
+.auth-page--login .auth-login-companion {
+  position: relative;
+  z-index: 1;
+  width: 164px;
+  height: auto;
+}
+
+.auth-page--login .auth-art-float--top {
+  top: 2%;
+  right: 1%;
+}
+
+/* Right card and form: neutral charcoal surfaces with coral actions. */
+:root:not([data-theme="light"]) .auth-page--login .auth-card {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(182, 154, 251, 0.10), transparent 43%),
+    linear-gradient(155deg, #1D1921 0%, #17141B 100%);
+  border-color: rgba(81, 70, 87, 0.78);
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.38),
+    0 0 30px rgba(199, 71, 80, 0.055),
+    inset 0 1px rgba(255, 255, 255, 0.05);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-back {
+  color: #C9C0CA;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-back:hover {
+  color: #FFFFFF;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-demo-pill {
+  color: #F8F5F8;
+  background: rgba(182, 154, 251, 0.10);
+  border-color: rgba(182, 154, 251, 0.22);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-demo-pill svg {
+  color: #F4C56A;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-card-icon {
+  color: #F8F5F8;
+  background: linear-gradient(145deg, rgba(199, 71, 80, 0.24), rgba(110, 74, 199, 0.18));
+  border-color: rgba(182, 154, 251, 0.32);
+  box-shadow: 0 0 20px rgba(182, 154, 251, 0.10);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-card-heading .eyebrow {
+  color: #F16B65;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-card-heading h1 {
+  color: #F8F5F8;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-card-heading > p:last-child {
+  color: #C9C0CA;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-demo-note {
+  color: #D6CDEA;
+  background: rgba(110, 74, 199, 0.11);
+  border-color: rgba(182, 154, 251, 0.22);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-demo-note svg {
+  color: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-field-label {
+  color: #F2EDF3;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-input-shell {
+  background: linear-gradient(145deg, #25202A, #1D1921);
+  border-color: #403746;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-input-shell:focus-within {
+  background: #25202A;
+  border-color: #D16B78;
+  box-shadow: 0 0 0 3px rgba(241, 107, 101, 0.15), 0 0 20px rgba(182, 154, 251, 0.10);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-input-icon {
+  color: #C8B1F2;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-input-shell input,
+:root:not([data-theme="light"]) .auth-page--login .auth-form .auth-input-shell input:not([type="checkbox"]) {
+  color: #F8F5F8;
+  caret-color: #F16B65;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-input-shell input::placeholder {
+  color: #A49AA7;
+  opacity: 1;
+}
+
+/* Keep Chrome's saved-field fill inside the same charcoal control. */
+:root:not([data-theme="light"]) .auth-page--login .auth-input-shell input:-webkit-autofill,
+:root:not([data-theme="light"]) .auth-page--login .auth-input-shell input:-webkit-autofill:hover,
+:root:not([data-theme="light"]) .auth-page--login .auth-input-shell input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F8F5F8;
+  caret-color: #F16B65;
+  -webkit-box-shadow: 0 0 0 1000px #25202A inset;
+  box-shadow: 0 0 0 1000px #25202A inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-password-toggle {
+  color: #C9C0CA;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-password-toggle:hover {
+  color: #FFFFFF;
+  background: rgba(182, 154, 251, 0.13);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-check-row {
+  padding: 10px 11px;
+  color: #C9C0CA;
+  background: rgba(182, 154, 251, 0.055);
+  border: 1px solid rgba(182, 154, 251, 0.15);
+  border-radius: 11px;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-check-row input {
+  accent-color: #C74750;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-submit {
+  color: #FFFFFF !important;
+  background: linear-gradient(105deg, #C74750 0%, #A93645 100%) !important;
+  border: 1px solid rgba(241, 107, 101, 0.42) !important;
+  box-shadow: 0 10px 28px rgba(185, 62, 73, 0.26), inset 0 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-submit:hover {
+  background: linear-gradient(105deg, #D75B64 0%, #B93E49 100%) !important;
+  box-shadow: 0 14px 32px rgba(185, 62, 73, 0.34), inset 0 1px rgba(255, 255, 255, 0.18) !important;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-bottom-text {
+  color: #AFA5B4;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-bottom-text a {
+  color: #F6C4C1;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-bottom-text a:hover {
+  color: #FFFFFF;
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-form-feedback--success {
+  color: #A8F2D2;
+  background: rgba(52, 211, 153, 0.09);
+  border-color: rgba(52, 211, 153, 0.24);
+}
+
+:root:not([data-theme="light"]) .auth-page--login .auth-form-feedback--error {
+  color: #FFC2CD;
+  background: rgba(251, 113, 133, 0.10);
+  border-color: rgba(251, 113, 133, 0.24);
+}
+
+/* Smaller screens: keep the copy and form readable, with the companion contained. */
+@media (max-width: 900px) {
+  .auth-page--login .auth-artwork--learning {
+    right: -1%;
+    bottom: 13px;
+    width: 62%;
+    height: 205px;
+    opacity: 0.92;
+  }
+
+  .auth-page--login .auth-laptop {
+    top: 47%;
+    height: 45%;
+  }
+
+  .auth-page--login .auth-login-companion-wrap {
+    right: -1%;
+    bottom: -5%;
+    transform: scale(0.84);
+    transform-origin: bottom right;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-page--login .auth-showcase {
+    background:
+      radial-gradient(ellipse at 88% 82%, rgba(182, 154, 251, 0.15), transparent 40%),
+      radial-gradient(ellipse at 8% 12%, rgba(199, 71, 80, 0.16), transparent 44%),
+      linear-gradient(145deg, #211820 0%, #17141B 62%, #1D1720 100%);
+  }
+
+  .auth-page--login .auth-artwork--learning {
+    right: -4%;
+    bottom: 5px;
+    width: 57%;
+    height: 150px;
+    opacity: 0.72;
+  }
+
+  .auth-page--login .auth-laptop {
+    top: 50%;
+    height: 38%;
+  }
+
+  .auth-page--login .auth-login-companion-wrap {
+    right: -4%;
+    bottom: -8%;
+    transform: scale(0.64);
+    transform-origin: bottom right;
+  }
+
+  .auth-page--login .auth-showcase-copy h2 span {
+    background: linear-gradient(105deg, #F16B65 0%, #D889A8 52%, #B69AFB 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page--login .auth-login-companion-wrap,
+  .auth-page--login .auth-laptop,
+  .auth-page--login .auth-art-float--top {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Login laptop refinement: stable lift animation and matching Obsidian Coral accents. */
+.auth-page--login .auth-laptop {
+  top: 22%;
+  height: 56%;
+  z-index: 2;
+  transform-origin: 50% 70%;
+  will-change: transform;
+}
+
+.auth-page--login .auth-laptop-screen {
+  background: linear-gradient(145deg, #302331 0%, #1B1721 76%);
+  border-color: rgba(182, 154, 251, 0.72);
+  box-shadow:
+    0 0 0 2px rgba(182, 154, 251, 0.13),
+    0 0 30px rgba(199, 71, 80, 0.18),
+    inset 0 0 20px rgba(182, 154, 251, 0.09);
+}
+
+.auth-page--login .auth-screen-sidebar i:first-child {
+  background: linear-gradient(110deg, #C74750, #6E4AC7);
+  box-shadow: 0 0 12px rgba(241, 107, 101, 0.24);
+}
+
+.auth-page--login .auth-screen-line {
+  background: #B69AFB;
+}
+
+.auth-page--login .auth-screen-line--long,
+.auth-page--login .auth-screen-progress i {
+  background: #F16B65;
+}
+
+.auth-page--login .auth-screen-progress b {
+  background: #B69AFB;
+}
+
+.auth-page--login .auth-screen-video {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(182, 154, 251, 0.16), transparent 38%),
+    linear-gradient(135deg, #342330, #211B28);
+  border-color: rgba(182, 154, 251, 0.32);
+}
+
+.auth-page--login .auth-screen-video span {
+  background: linear-gradient(145deg, #F16B65, #B93E49);
+  box-shadow: 0 0 22px rgba(241, 107, 101, 0.48);
+  animation: auth-login-play-pulse 3.2s ease-in-out infinite;
+}
+
+.auth-page--login .auth-laptop-base {
+  background: linear-gradient(180deg, #A35E73, #493245 78%);
+  box-shadow: 0 0 18px rgba(182, 154, 251, 0.20);
+}
+
+@keyframes auth-login-laptop-float {
+  0%, 100% {
+    transform: perspective(800px) rotateY(-7deg) rotateX(2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(800px) rotateY(-7deg) rotateX(2deg) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes auth-login-play-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(241, 107, 101, 0.42);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px rgba(182, 154, 251, 0.60);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-page--login .auth-laptop {
+    animation: auth-login-laptop-float 7s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-page--login .auth-laptop {
+    top: 27%;
+    height: 52%;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-page--login .auth-laptop {
+    top: 31%;
+    height: 47%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page--login .auth-laptop,
+  .auth-page--login .auth-screen-video span {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

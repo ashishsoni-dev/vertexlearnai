@@ -1,0 +1,98 @@
+/* Student-facing instructor grading and feedback */
+.assignment-grade-review {
+  display: grid;
+  grid-template-columns: minmax(118px, 0.34fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+  background: color-mix(in srgb, var(--color-surface-2) 82%, transparent);
+  border: 1px solid color-mix(in srgb, #19B978 38%, var(--color-border));
+  border-radius: 12px;
+}
+
+.assignment-grade-score,
+.assignment-grade-feedback {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.assignment-grade-score>span,
+.assignment-grade-feedback>span {
+  color: var(--color-text-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.assignment-grade-score strong {
+  color: #34D399;
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.assignment-grade-score strong small {
+  margin-left: 3px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.assignment-grade-feedback p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.assignment-grade-pending {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  color: var(--color-text-soft);
+  background: color-mix(in srgb, var(--color-surface-2) 85%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.assignment-grade-pending svg {
+  flex: 0 0 auto;
+  color: #e4ad55;
+}
+
+.grading-recent-feedback {
+  display: grid;
+  gap: 3px;
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.grading-recent-feedback strong {
+  color: #34D399;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.grading-recent-feedback span {
+  color: var(--color-text-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .assignment-grade-review {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .assignment-grade-score strong {
+    font-size: 25px;
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "vertexlearn-ai-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "tsx --test tests/*.test.ts && node --test tests/*.test.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/db/seed.ts",
+    "db:check": "drizzle-kit check",
+    "test:db": "tsx --test tests/integration/*.test.ts && npm run test:supertest",
+    "db:seed:admin": "tsx src/db/seed-admin.ts",
+    "worker:dev": "tsx src/jobs/worker-main.ts",
+    "worker": "node dist/jobs/worker-main.js",
+    "db:seed:load-fixture": "tsx src/db/seed-load-test-catalog.ts",
+    "db:seed:p4-e2e": "tsx src/db/seed-p4-e2e.ts",
+    "test:supertest": "tsx --test tests/integration/supertest-api.test.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "bullmq": "5.81.5",
+    "cors": "2.8.6",
+    "dotenv": "18.0.10",
+    "drizzle-orm": "0.45.4",
+    "express": "5.3.0",
+    "helmet": "8.3.0",
+    "jose": "6.2.18",
+    "nodemailer": "10.6.1",
+    "pdf-lib": "1.17.1",
+    "pg": "8.23.1",
+    "redis": "5.12.4",
+    "winston": "3.19.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.15.0",
+    "supertest": "7.3.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0"
+  },
+  "overrides": {
+    "esbuild": "0.28.2"
+  }
+}

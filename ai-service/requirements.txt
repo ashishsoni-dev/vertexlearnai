@@ -1,0 +1,11 @@
+fastapi==0.128.2
+pydantic==2.13.5
+pydantic-settings==2.14.1
+uvicorn==0.48.0
+pypdf==7.2.0
+python-pptx==1.0.2
+httpx==0.28.1
+tzdata==2026.6
+SQLAlchemy[asyncio]==2.1.9
+asyncpg==0.32.0
+pgvector==0.5.1

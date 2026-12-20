@@ -1,0 +1,61 @@
+/*
+ * Student Dashboard — Soft Pearl course-card accent cleanup.
+ * This is intentionally limited to light mode and the Student Dashboard.
+ * Dark mode and other workspaces keep their existing styling.
+ */
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-art {
+  color: #6E4AC7 !important;
+  background: linear-gradient(135deg, #EFE9F7 0%, #E9E3F2 58%, #F3EAF1 100%) !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-art--violet {
+  color: #6E4AC7 !important;
+  background: linear-gradient(135deg, #EEE7F8 0%, #E7E1F1 72%, #F0EAF4 100%) !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-art--cyan {
+  color: #8A55C9 !important;
+  background: linear-gradient(135deg, #F1E9F6 0%, #EAE3F2 66%, #F4E8EE 100%) !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-art-glow {
+  background: radial-gradient(
+    ellipse,
+    rgba(110, 74, 199, 0.25) 0%,
+    rgba(184, 63, 86, 0.09) 42%,
+    transparent 74%
+  ) !important;
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-art--violet .student-course-art-glow {
+  background: radial-gradient(ellipse, rgba(110, 74, 199, 0.27) 0%, rgba(182, 154, 251, 0.13) 48%, transparent 74%) !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-art--cyan .student-course-art-glow {
+  background: radial-gradient(ellipse, rgba(184, 63, 86, 0.16) 0%, rgba(110, 74, 199, 0.16) 48%, transparent 74%) !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-art > svg {
+  filter: drop-shadow(0 5px 12px rgba(110, 74, 199, 0.18));
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-card:hover {
+  border-color: rgba(110, 74, 199, 0.28) !important;
+  box-shadow: 0 12px 28px rgba(54, 37, 61, 0.09), 0 0 20px rgba(110, 74, 199, 0.06) !important;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-card-footer a {
+  color: #6E4AC7 !important;
+  background: rgba(110, 74, 199, 0.10) !important;
+  border-color: rgba(110, 74, 199, 0.23) !important;
+  box-shadow: 0 2px 7px rgba(110, 74, 199, 0.08);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .student-dashboard .student-course-card-footer a:hover {
+  color: #963348 !important;
+  background: rgba(184, 63, 86, 0.11) !important;
+  border-color: rgba(184, 63, 86, 0.25) !important;
+}

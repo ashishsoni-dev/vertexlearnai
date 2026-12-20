@@ -1,0 +1,83 @@
+/* VertexLearn AI — Student My Courses: Obsidian Coral dark-mode refinement.
+   Layout and course interactions remain controlled by student-my-courses.css. */
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-hero {
+  background:
+    radial-gradient(ellipse at 82% 42%, rgba(182, 154, 251, .16), transparent 42%),
+    radial-gradient(ellipse at 68% 100%, rgba(241, 107, 101, .10), transparent 48%),
+    linear-gradient(112deg, #1B1820, #17141B 58%, #1B1820);
+  border-color: rgba(182, 154, 251, .22);
+  box-shadow: inset 0 1px rgba(255,255,255,.045), 0 16px 34px rgba(0,0,0,.18);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-eyebrow,
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-heading > div > span {
+  color: #F16B65;
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-hero-art {
+  color: #F8F5F8;
+  background: linear-gradient(145deg, rgba(199,71,80,.24), rgba(182,154,251,.20));
+  border-color: rgba(182,154,251,.32);
+  box-shadow: 0 0 38px rgba(182,154,251,.14), inset 0 1px rgba(255,255,255,.12);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-summary article,
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-course-card {
+  background: #1B1820;
+  border-color: #3A3440;
+  box-shadow: 0 10px 24px rgba(0,0,0,.14);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-filters button.active {
+  color: #fff;
+  background: linear-gradient(110deg, #C74750, #8056B7);
+  box-shadow: 0 5px 16px rgba(199,71,80,.22);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-search:focus-within {
+  border-color: rgba(182,154,251,.72);
+  box-shadow: 0 0 0 3px rgba(182,154,251,.12);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-course-art {
+  color: #F8F5F8;
+  background:
+    radial-gradient(circle at 52% 48%, rgba(182,154,251,.22), transparent 43%),
+    linear-gradient(115deg, #30202B, #27202F 58%, #211C27);
+  border-bottom: 1px solid rgba(182,154,251,.16);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-course-art span {
+  color: #F0DCE5;
+  background: rgba(16,14,18,.68);
+  border-color: rgba(241,107,101,.26);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-course-meta span {
+  color: #F18A91;
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-course-progress span {
+  background: linear-gradient(90deg, #C74750, #B69AFB);
+  box-shadow: 0 0 12px rgba(182,154,251,.18);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-course-details svg {
+  color: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-course-footer a,
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-explore,
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-empty a {
+  color: #C4A9FF;
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-empty > span {
+  color: #F8F5F8;
+  background: linear-gradient(145deg, rgba(199,71,80,.24), rgba(182,154,251,.2));
+  border: 1px solid rgba(182,154,251,.26);
+}
+
+:root:not([data-theme="light"]) .student-my-courses-page .student-my-courses-state button {
+  border-color: rgba(182,154,251,.32);
+}

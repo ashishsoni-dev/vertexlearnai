@@ -1,0 +1,41 @@
+/* VertexLearn AI — homepage hero restoration
+   Layout and mascot motion only. Does not alter the selected colour theme. */
+
+/* Restore the open hero that blends into the homepage instead of a boxed banner. */
+:root:not([data-theme="light"]) .landing-hero,
+:root[data-theme="light"] .landing-hero {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Calm the mascot: gentle vertical drift, no arm waving or rotation wobble.
+   Use the individual translate property so responsive scale transforms remain intact. */
+.ai-companion {
+  animation: vertex-hero-companion-drift 6.8s ease-in-out infinite;
+}
+
+.companion-arm-right {
+  animation: none !important;
+}
+
+@keyframes vertex-hero-companion-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ai-companion,
+  .companion-arm-right {
+    animation: none !important;
+    translate: none !important;
+  }
+}

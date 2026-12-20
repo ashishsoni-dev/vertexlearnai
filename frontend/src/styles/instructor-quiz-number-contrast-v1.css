@@ -1,0 +1,26 @@
+/*
+ * VertexLearn AI — Instructor AI Quiz Review number contrast fix
+ * Light theme only. Scoped to the Instructor Operations workspace.
+ * Load after instructor-workspace-readable-contrast-v2.css.
+ */
+:root[data-theme="light"]
+  .workspace-layout[data-workspace-role="instructor"]
+  .instructor-operations-page
+  .operations-ai-question > span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  border: 1px solid rgba(92, 54, 151, 0.2);
+  border-radius: 8px;
+  color: #ffffff;
+  background: linear-gradient(140deg, #c34860 0%, #7651c7 100%);
+  box-shadow: 0 3px 9px rgba(105, 68, 151, 0.18);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 1px rgba(35, 20, 48, 0.18);
+}

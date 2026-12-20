@@ -1,0 +1,10 @@
+# Allow-list only the files required to build the API and worker.
+# Everything else (including all local secrets, .env files and developer config) is excluded.
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/
+!src/**
+!docker/
+!docker/worker-healthcheck.mjs

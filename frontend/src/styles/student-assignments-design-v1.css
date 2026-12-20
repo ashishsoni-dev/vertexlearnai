@@ -1,0 +1,209 @@
+/* VertexLearn AI — Assignments & Quizzes: Obsidian Coral dark-mode refinement.
+   Existing task, upload, quiz and review behaviour is unchanged. */
+:root:not([data-theme="light"]) .assessments-page .assessments-hero,
+:root:not([data-theme="light"]) .quiz-page .assessments-hero {
+  background:
+    radial-gradient(ellipse at 78% 44%, rgba(182,154,251,.18), transparent 42%),
+    radial-gradient(ellipse at 10% 4%, rgba(241,107,101,.16), transparent 42%),
+    linear-gradient(112deg, #1B1820, #19151D 58%, #211922);
+  border-color: rgba(182,154,251,.24);
+}
+
+:root:not([data-theme="light"]) .assessments-hero-icon {
+  color: #FFF8FA;
+  background: linear-gradient(145deg, rgba(199,71,80,.36), rgba(110,74,199,.34));
+  border-color: rgba(241,107,101,.34);
+  box-shadow: 0 0 24px rgba(199,71,80,.18);
+}
+
+:root:not([data-theme="light"]) .assessments-eyebrow,
+:root:not([data-theme="light"]) .assessment-panel-eyebrow {
+  color: #F16B65;
+}
+
+:root:not([data-theme="light"]) .assessments-hero h1 span {
+  color: #F16B65;
+  background: linear-gradient(95deg, #F16B65 0%, #D98AB5 52%, #B69AFB 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root:not([data-theme="light"]) .assessments-hero-copy > div > p:last-child {
+  color: #C9C0CA;
+}
+
+:root:not([data-theme="light"]) .assessments-demo-chip {
+  color: #F8F5F8;
+  background: rgba(27,24,32,.78);
+  border-color: rgba(182,154,251,.25);
+}
+
+:root:not([data-theme="light"]) .assessments-art-orbit {
+  border-color: rgba(241,107,101,.48);
+  filter: drop-shadow(0 0 12px rgba(199,71,80,.24));
+}
+
+:root:not([data-theme="light"]) .assessments-art-orbit-two {
+  border-color: rgba(182,154,251,.42);
+}
+
+:root:not([data-theme="light"]) .assessments-art-paper {
+  background: linear-gradient(145deg, #493044, #292231 78%);
+  border-color: rgba(241,107,101,.42);
+  box-shadow: 0 0 25px rgba(199,71,80,.23);
+}
+
+:root:not([data-theme="light"]) .assessments-art-paper::before,
+:root:not([data-theme="light"]) .assessments-art-paper::after {
+  color: #F6C9D3;
+  border-color: rgba(241,107,101,.68);
+}
+
+:root:not([data-theme="light"]) .assessments-art-paper i {
+  background: linear-gradient(90deg, #F16B65, #B69AFB);
+}
+
+:root:not([data-theme="light"]) .assessments-art-book {
+  background: linear-gradient(90deg, #713D5B, #C74750 52%, #713D5B);
+  border-color: rgba(241,107,101,.45);
+  box-shadow: 0 7px 13px rgba(0,0,0,.28), inset 0 -4px rgba(199,71,80,.2);
+}
+
+:root:not([data-theme="light"]) .assessments-art-book-two {
+  background: linear-gradient(90deg, #594077, #9B7BE0 55%, #594077);
+  border-color: rgba(182,154,251,.4);
+}
+
+:root:not([data-theme="light"]) .assessments-art-pencil {
+  background: linear-gradient(90deg, #F4C56A, #D98AB5, #F16B65);
+  border-color: rgba(255,255,255,.35);
+  box-shadow: 0 0 16px rgba(244,197,106,.25);
+}
+
+:root:not([data-theme="light"]) .assessment-tabs,
+:root:not([data-theme="light"]) .assessment-panel,
+:root:not([data-theme="light"]) .assessment-task-card,
+:root:not([data-theme="light"]) .assessment-submission-modal,
+:root:not([data-theme="light"]) .quiz-question-panel,
+:root:not([data-theme="light"]) .quiz-info-panel {
+  background: #1B1820;
+  border-color: #3A3440;
+}
+
+:root:not([data-theme="light"]) .assessment-panel {
+  box-shadow: 0 10px 28px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.025);
+}
+
+:root:not([data-theme="light"]) .assessment-tab.is-active,
+:root:not([data-theme="light"]) .assessment-primary-button,
+:root:not([data-theme="light"]) .assessment-submit-button,
+:root:not([data-theme="light"]) .quiz-start-button,
+:root:not([data-theme="light"]) .quiz-submit-side-button,
+:root:not([data-theme="light"]) .quiz-not-found .assessment-primary-button {
+  color: #FFFFFF;
+  background: linear-gradient(110deg, #C74750, #8056B7);
+  border-color: rgba(241,107,101,.42);
+  box-shadow: 0 6px 18px rgba(199,71,80,.22), inset 0 1px rgba(255,255,255,.13);
+}
+
+:root:not([data-theme="light"]) .assessment-primary-button:hover:not(:disabled),
+:root:not([data-theme="light"]) .assessment-submit-button:hover:not(:disabled),
+:root:not([data-theme="light"]) .quiz-start-button:hover:not(:disabled),
+:root:not([data-theme="light"]) .quiz-submit-side-button:hover:not(:disabled) {
+  background: linear-gradient(110deg, #D65A63, #9169C8);
+  box-shadow: 0 9px 22px rgba(199,71,80,.28);
+}
+
+:root:not([data-theme="light"]) .assessment-count-pill {
+  color: #F8F5F8;
+  background: rgba(110,74,199,.22);
+  border-color: rgba(182,154,251,.32);
+}
+
+:root:not([data-theme="light"]) .assessment-task-card:hover {
+  border-color: rgba(182,154,251,.42);
+  box-shadow: 0 9px 23px rgba(0,0,0,.16), 0 0 15px rgba(182,154,251,.08);
+}
+
+:root:not([data-theme="light"]) .assessment-task-icon.is-assignment {
+  color: #FFDADF;
+  background: linear-gradient(145deg, rgba(199,71,80,.34), rgba(110,74,199,.22));
+  border-color: rgba(241,107,101,.34);
+}
+
+:root:not([data-theme="light"]) .assessment-task-icon.is-quiz {
+  color: #D8C8FF;
+  background: linear-gradient(145deg, rgba(110,74,199,.32), rgba(50,38,68,.55));
+  border-color: rgba(182,154,251,.34);
+}
+
+:root:not([data-theme="light"]) .assessment-panel-icon,
+:root:not([data-theme="light"]) .assessment-help-icon,
+:root:not([data-theme="light"]) .assessment-upload-icon {
+  color: #D8C8FF;
+  background: rgba(110,74,199,.20);
+  border-color: rgba(182,154,251,.28);
+}
+
+:root:not([data-theme="light"]) .quiz-progress-ring,
+:root:not([data-theme="light"]) .quiz-question-progress span,
+:root:not([data-theme="light"]) .quiz-map-number.is-current,
+:root:not([data-theme="light"]) .quiz-map-number.is-answered:not(.is-current) {
+  border-color: rgba(182,154,251,.44);
+}
+
+:root:not([data-theme="light"]) .quiz-up-next,
+:root:not([data-theme="light"]) .assessment-help-card {
+  background: linear-gradient(145deg, rgba(110,74,199,.18), rgba(27,24,32,.94));
+  border-color: rgba(182,154,251,.25);
+}
+
+:root:not([data-theme="light"]) .quiz-up-next-label,
+:root:not([data-theme="light"]) .quiz-start-card .assessment-panel-eyebrow,
+:root:not([data-theme="light"]) .quiz-question-type {
+  color: #D8C8FF;
+}
+
+:root:not([data-theme="light"]) .assessment-upload-zone {
+  background: rgba(110,74,199,.08);
+  border-color: rgba(182,154,251,.32);
+}
+
+:root:not([data-theme="light"]) .assessment-upload-zone:hover,
+:root:not([data-theme="light"]) .assessment-upload-zone:focus-within {
+  background: rgba(110,74,199,.14);
+  border-color: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .quiz-answer-option.is-selected,
+:root:not([data-theme="light"]) .quiz-map-number.is-current {
+  background: rgba(199,71,80,.18);
+  border-color: rgba(241,107,101,.52);
+  box-shadow: 0 0 0 2px rgba(199,71,80,.10);
+}
+
+:root:not([data-theme="light"]) .quiz-option-marker.is-checkbox,
+:root:not([data-theme="light"]) .quiz-answer-option.is-selected .quiz-option-marker {
+  border-color: #F16B65;
+  background: #C74750;
+}
+
+:root:not([data-theme="light"]) .quiz-question-progress span,
+:root:not([data-theme="light"]) .assessment-submit-button {
+  accent-color: #C74750;
+}
+
+:root:not([data-theme="light"]) .quiz-start-art,
+:root:not([data-theme="light"]) .quiz-result-hero {
+  background: radial-gradient(circle at 80% 12%, rgba(182,154,251,.20), transparent 40%), linear-gradient(135deg, #271C27, #1B1820 65%, #302033);
+  border-color: rgba(182,154,251,.28);
+}
+
+:root:not([data-theme="light"]) .quiz-result-hero h1,
+:root:not([data-theme="light"]) .quiz-completed-panel h1 {
+  color: #F8F5F8;
+}
+
+:root:not([data-theme="light"]) .quiz-question-map-panel .quiz-map-number.is-current {
+  color: #FFFFFF;
+}

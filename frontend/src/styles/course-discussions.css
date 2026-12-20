@@ -1,0 +1,383 @@
+.student-discussions-page {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 26px clamp(16px, 3vw, 34px) 48px;
+  color: var(--color-text);
+}
+
+.student-discussions-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 78% 15%, rgba(25, 185, 120, 0.23), transparent 42%),
+    linear-gradient(135deg, var(--color-surface), var(--color-bg-elevated));
+}
+
+.student-discussions-hero > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 22px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.student-discussions-hero > a:hover { color: var(--color-text); }
+.student-discussions-hero-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  color: #F4F7F5;
+  border: 1px solid rgba(57, 107, 85, 0.35);
+  border-radius: 13px;
+  background: rgba(25, 185, 120, 0.16);
+}
+.student-discussions-hero > p,
+.course-discussion-eyebrow {
+  margin: 0 0 7px;
+  color: var(--color-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+.student-discussions-hero h1 {
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font-size: clamp(23px, 3vw, 32px);
+  letter-spacing: -.04em;
+}
+.student-discussions-hero > span {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.course-discussion-board {
+  display: grid;
+  gap: 16px;
+  color: var(--color-text);
+}
+.course-discussion-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 1px;
+}
+.course-discussion-heading h2 {
+  margin: 0 0 5px;
+  color: var(--color-text);
+  font-size: 20px;
+  letter-spacing: -.025em;
+}
+.course-discussion-heading > div > span {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+.course-discussion-back-link {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.course-discussion-back-link:hover { border-color: var(--color-primary); }
+
+.course-discussion-create,
+.course-discussion-thread,
+.course-discussion-empty {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 10px 26px var(--color-shadow);
+}
+.course-discussion-create {
+  display: grid;
+  gap: 9px;
+  padding: 17px;
+}
+.course-discussion-form-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+  color: var(--color-text);
+  font-size: 14px;
+}
+.course-discussion-form-title svg { color: var(--color-secondary); }
+.course-discussion-create label,
+.course-discussion-reply-form label,
+.course-discussion-report-modal label {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.course-discussion-create input,
+.course-discussion-create textarea,
+.course-discussion-reply-form textarea,
+.course-discussion-report-modal select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--color-bg-elevated);
+  font: inherit;
+  font-size: 13px;
+}
+.course-discussion-create textarea,
+.course-discussion-reply-form textarea { resize: vertical; line-height: 1.55; }
+.course-discussion-create input::placeholder,
+.course-discussion-create textarea::placeholder,
+.course-discussion-reply-form textarea::placeholder { color: var(--color-text-soft); }
+.course-discussion-create input:focus,
+.course-discussion-create textarea:focus,
+.course-discussion-reply-form textarea:focus,
+.course-discussion-report-modal select:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 17%, transparent); }
+.course-discussion-create-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+.course-discussion-create-footer small {
+  max-width: 560px;
+  color: var(--color-text-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.course-discussion-create-footer button,
+.course-discussion-reply-form button[type="submit"],
+.course-discussion-modal-actions button[type="submit"] {
+  min-height: 37px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  color:#06251A;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #19B978, #19B978);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.course-discussion-create-footer button:disabled,
+.course-discussion-reply-form button:disabled { opacity: .45; cursor: not-allowed; }
+
+.course-discussion-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--color-success);
+  border: 1px solid color-mix(in srgb, var(--color-success) 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-success) 9%, var(--color-surface));
+  font-size: 12px;
+}
+.course-discussion-feedback button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  padding: 2px;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.course-discussion-thread-list { display: grid; gap: 12px; }
+.course-discussion-thread {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+.course-discussion-author-avatar,
+.course-discussion-reply-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #19B978, #3E73B9);
+  font-size: 11px;
+  font-weight: 800;
+}
+.course-discussion-author-avatar { width: 38px; height: 38px; }
+.course-discussion-thread-main { min-width: 0; }
+.course-discussion-thread-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+}
+.course-discussion-thread-meta strong { color: var(--color-text); font-size: 13px; }
+.course-discussion-thread-meta span { color: var(--color-text-soft); font-size: 11px; }
+.course-discussion-thread h3 {
+  margin: 7px 0 5px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.course-discussion-thread-message,
+.course-discussion-reply-main > p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.course-discussion-thread-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 11px;
+}
+.course-discussion-thread-actions button,
+.course-discussion-report-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  color: var(--color-secondary);
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.course-discussion-thread-actions .course-discussion-report-action,
+.course-discussion-report-action { color: var(--color-text-soft); }
+.course-discussion-thread-actions button:disabled,
+.course-discussion-report-action:disabled { color: var(--color-success); cursor: default; }
+.course-discussion-replies {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px 0 0 14px;
+  border-top: 1px solid var(--color-border);
+  border-left: 2px solid color-mix(in srgb, var(--color-primary) 42%, transparent);
+}
+.course-discussion-reply {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px;
+}
+.course-discussion-reply-avatar { width: 28px; height: 28px; font-size: 9px; }
+.course-discussion-reply-main > p { margin: 4px 0 5px; font-size: 12px; }
+.course-discussion-reply-main > .course-discussion-report-action { font-size: 10px; }
+.course-discussion-reply-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg-elevated);
+}
+.course-discussion-reply-form > div { display: flex; justify-content: flex-end; gap: 8px; }
+.course-discussion-cancel-button {
+  min-height: 36px;
+  padding: 7px 12px;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+.course-discussion-empty,
+.student-discussions-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 34px 20px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.course-discussion-empty svg,
+.student-discussions-empty-state > svg { color: var(--color-secondary); }
+.course-discussion-empty strong,
+.student-discussions-empty-state h1 { color: var(--color-text); font-size: 15px; }
+.course-discussion-empty span,
+.student-discussions-empty-state p { max-width: 420px; margin: 0; font-size: 13px; line-height: 1.55; }
+.student-discussions-empty-state a { margin-top: 8px; color: var(--color-secondary); font-size: 13px; }
+
+.course-discussion-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(7, 11, 9, 0.72);
+  backdrop-filter: blur(5px);
+}
+.course-discussion-report-modal {
+  width: min(100%, 460px);
+  padding: 20px;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: 0 24px 80px rgba(0,0,0,.4);
+}
+.course-discussion-report-heading { display: flex; justify-content: space-between; gap: 12px; }
+.course-discussion-report-heading span { color: var(--color-secondary); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.course-discussion-report-heading h3 { margin: 5px 0 0; font-size: 19px; }
+.course-discussion-report-heading > button { width: 32px; height: 32px; display: grid; place-items: center; color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: 8px; background: transparent; cursor: pointer; }
+.course-discussion-report-modal > p { color: var(--color-text-muted); font-size: 13px; line-height: 1.55; }
+.course-discussion-report-modal form { display: grid; gap: 9px; }
+.course-discussion-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+.course-discussion-board.is-compact { gap: 13px; }
+.course-discussion-board.is-compact .course-discussion-heading h2 { font-size: 17px; }
+.course-discussion-board.is-compact .course-discussion-heading > div > span { font-size: 11px; }
+.course-discussion-board.is-compact .course-discussion-create { padding: 13px; }
+.course-discussion-board.is-compact .course-discussion-thread { padding: 12px; }
+
+:root[data-theme="light"] .course-discussion-create,
+:root[data-theme="light"] .course-discussion-thread,
+:root[data-theme="light"] .course-discussion-report-modal,
+:root[data-theme="light"] .student-discussions-hero { background-color: #fff; }
+
+@media (max-width: 640px) {
+  .student-discussions-page { padding: 16px 12px 32px; }
+  .student-discussions-hero { padding: 19px 17px; }
+  .course-discussion-heading { align-items: flex-start; flex-direction: column; }
+  .course-discussion-create-footer { align-items: stretch; flex-direction: column; }
+  .course-discussion-create-footer button { width: 100%; }
+  .course-discussion-thread { grid-template-columns: 30px minmax(0, 1fr); gap: 9px; padding: 12px; }
+  .course-discussion-author-avatar { width: 30px; height: 30px; font-size: 9px; }
+  .course-discussion-thread h3 { font-size: 14px; }
+  .course-discussion-thread-message { font-size: 12px; }
+}
+
+.course-discussion-thread-detail { min-width: 0; margin-top: 10px; }
+.course-discussion-root-post { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; }
+.course-discussion-hidden-note { display: inline-block; margin-top: 6px; color: var(--color-text-soft); font-size: 11px; font-style: italic; }
+.course-discussion-load-more,
+.course-discussion-error button,
+.course-discussion-thread-detail [role="alert"] button { min-height: 34px; display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 7px 11px; color: var(--color-secondary); border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); font-size: 12px; font-weight: 700; cursor: pointer; }
+.course-discussion-load-more:disabled { opacity: .5; cursor: wait; }
+.course-discussion-error { padding: 12px; color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); font-size: 13px; }
+.course-discussion-error p { margin: 0; }

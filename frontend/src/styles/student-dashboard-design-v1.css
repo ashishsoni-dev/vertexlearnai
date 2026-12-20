@@ -1,0 +1,581 @@
+/* VertexLearn AI — Student Dashboard Design Update v1
+   Dark-mode refinement for Obsidian Coral. Existing layout and workflows remain intact.
+   Light mode intentionally remains unchanged in this pass. */
+
+:root:not([data-theme="light"]) .student-dashboard {
+  --student-coral: #F16B72;
+  --student-coral-strong: #C74750;
+  --student-violet: #B69AFB;
+  --student-violet-deep: #7659B5;
+  --student-gold: #F4C56A;
+  --student-surface: #1B1820;
+  --student-surface-raised: #24202A;
+  --student-border: #3A3440;
+  --student-border-soft: rgba(182, 154, 251, 0.20);
+}
+
+/* Welcome hero */
+:root:not([data-theme="light"]) .student-dashboard-welcome {
+  background:
+    radial-gradient(ellipse at 83% 42%, rgba(182, 154, 251, 0.17), transparent 43%),
+    radial-gradient(ellipse at 8% 8%, rgba(241, 107, 101, 0.12), transparent 43%),
+    linear-gradient(112deg, #17131B 0%, #151219 56%, #1C1720 100%);
+  border-color: rgba(182, 154, 251, 0.24);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.055),
+    0 18px 45px rgba(0, 0, 0, 0.24),
+    0 0 34px rgba(199, 71, 80, 0.055);
+}
+
+:root:not([data-theme="light"]) .student-dashboard-welcome::before {
+  border-color: rgba(182, 154, 251, 0.22);
+}
+
+:root:not([data-theme="light"]) .student-dashboard-welcome::after {
+  border-color: rgba(241, 107, 101, 0.18);
+}
+
+:root:not([data-theme="light"]) .student-dashboard-eyebrow,
+:root:not([data-theme="light"]) .student-section-eyebrow {
+  color: #F16B72;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-eyebrow span {
+  background: #F16B72;
+  box-shadow: 0 0 12px rgba(241, 107, 101, 0.72);
+}
+
+:root:not([data-theme="light"]) .student-dashboard-welcome h1 {
+  color: #F8F5F8;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-welcome h1 span {
+  color: #F2A0AA;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-welcome h2 {
+  color: #FFFFFF;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-welcome h2 span {
+  background: linear-gradient(95deg, #F16B72 0%, #D87891 48%, #B69AFB 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-welcome-copy > p:not(.student-dashboard-eyebrow) {
+  color: #C9C0CA;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-primary-action {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #C74750 0%, #A93645 100%);
+  border: 1px solid rgba(241, 107, 101, 0.42);
+  box-shadow: 0 8px 23px rgba(199, 71, 80, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-dashboard-primary-action:hover {
+  background: linear-gradient(105deg, #D85A66 0%, #B93E49 100%);
+  box-shadow: 0 12px 28px rgba(199, 71, 80, 0.32);
+}
+
+:root:not([data-theme="light"]) .student-dashboard-secondary-action {
+  color: #F8F5F8;
+  background: rgba(27, 24, 32, 0.78);
+  border-color: rgba(182, 154, 251, 0.28);
+}
+
+:root:not([data-theme="light"]) .student-dashboard-secondary-action:hover {
+  background: rgba(182, 154, 251, 0.12);
+  border-color: rgba(182, 154, 251, 0.48) !important;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-demo-label {
+  color: #F8F5F8;
+  background: rgba(22, 19, 27, 0.84);
+  border-color: rgba(182, 154, 251, 0.26);
+}
+
+/* Laptop artwork — coral/violet instead of legacy green/blue */
+:root:not([data-theme="light"]) .student-hero-orbit {
+  border-color: rgba(182, 154, 251, 0.32);
+}
+
+:root:not([data-theme="light"]) .student-hero-orbit--two {
+  border-color: rgba(241, 107, 101, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen {
+  background: linear-gradient(145deg, #7659B5 0%, #24202A 24%, #16141A 92%);
+  border-color: rgba(182, 154, 251, 0.62);
+  box-shadow:
+    0 0 0 2px rgba(182, 154, 251, 0.13),
+    0 0 34px rgba(182, 154, 251, 0.20),
+    0 14px 26px rgba(0, 0, 0, 0.36);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen::after {
+  background: linear-gradient(180deg, #8F6AC7, #4D3B66);
+  box-shadow: 0 5px 16px rgba(182, 154, 251, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-top {
+  color: #F8F5F8;
+  background: rgba(182, 154, 251, 0.16);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-top i {
+  background: rgba(182, 154, 251, 0.34);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-top b {
+  background: #F16B72;
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-sidebar i {
+  background: rgba(182, 154, 251, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-sidebar i:first-child {
+  background: #C74750;
+  box-shadow: 0 0 10px rgba(199, 71, 80, 0.38);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-heading strong,
+:root:not([data-theme="light"]) .student-hero-screen-meta strong {
+  color: #F8F5F8;
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-heading > div span,
+:root:not([data-theme="light"]) .student-hero-screen-meta > span,
+:root:not([data-theme="light"]) .student-hero-screen-footer {
+  color: #B7A9C8;
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-heading > b {
+  color: #F8F5F8;
+  background: rgba(182, 154, 251, 0.15);
+  border-color: rgba(182, 154, 251, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-hero-video {
+  background:
+    radial-gradient(ellipse at 52% 45%, rgba(182, 154, 251, 0.26), transparent 40%),
+    linear-gradient(125deg, #24202A 0%, #1B1820 55%, #211A25 100%);
+  border-color: rgba(182, 154, 251, 0.34);
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.38),
+    0 0 18px rgba(182, 154, 251, 0.12);
+}
+
+:root:not([data-theme="light"]) .student-hero-code-mark {
+  color: #FFFFFF;
+  background: linear-gradient(145deg, rgba(199, 71, 80, 0.38), rgba(110, 74, 199, 0.30));
+  border-color: rgba(182, 154, 251, 0.38);
+  box-shadow: 0 0 25px rgba(182, 154, 251, 0.20), inset 0 1px rgba(255, 255, 255, 0.13);
+  text-shadow: 0 0 14px rgba(182, 154, 251, 0.55);
+}
+
+:root:not([data-theme="light"]) .student-hero-code-lines i {
+  background: linear-gradient(90deg, #C74750, rgba(182, 154, 251, 0.84));
+  box-shadow: 0 0 8px rgba(182, 154, 251, 0.18);
+}
+
+:root:not([data-theme="light"]) .student-hero-code-panel {
+  background: rgba(22, 19, 27, 0.78);
+  border-color: rgba(182, 154, 251, 0.28);
+}
+
+:root:not([data-theme="light"]) .student-hero-code-panel span {
+  color: #D7C6FF;
+}
+
+:root:not([data-theme="light"]) .student-hero-code-panel i,
+:root:not([data-theme="light"]) .student-hero-code-panel b {
+  background: #F16B72;
+}
+
+:root:not([data-theme="light"]) .student-hero-code-panel i:nth-of-type(2) {
+  background: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .student-hero-code-panel b {
+  background: #F4C56A;
+}
+
+:root:not([data-theme="light"]) .student-hero-play {
+  background: linear-gradient(145deg, #C74750, #8F5A9D 72%, #7659B5);
+  border-color: rgba(241, 107, 101, 0.62);
+  box-shadow:
+    0 0 0 6px rgba(199, 71, 80, 0.12),
+    0 0 24px rgba(199, 71, 80, 0.48),
+    inset 0 1px rgba(255, 255, 255, 0.35);
+}
+
+:root:not([data-theme="light"]) .student-hero-video-duration {
+  color: #F8F5F8;
+  background: rgba(16, 14, 18, 0.82);
+}
+
+:root:not([data-theme="light"]) .student-hero-video-shine {
+  background: linear-gradient(90deg, transparent, rgba(241, 107, 101, 0.16), transparent);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-progress {
+  background: rgba(182, 154, 251, 0.17);
+}
+
+:root:not([data-theme="light"]) .student-hero-screen-progress span {
+  background: linear-gradient(90deg, #C74750, #F16B72 48%, #B69AFB);
+  box-shadow: 0 0 9px rgba(182, 154, 251, 0.32);
+}
+
+/* The reusable mascot replaces the old page-specific CSS robot. */
+:root:not([data-theme="light"]) .student-dashboard-companion-wrap {
+  width: clamp(112px, 10.8vw, 138px);
+  position: absolute;
+  z-index: 5;
+  right: 1.5%;
+  bottom: 3%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.38));
+  pointer-events: none;
+}
+
+:root:not([data-theme="light"]) .student-dashboard-companion-wrap .learning-companion {
+  width: 100%;
+  height: auto;
+}
+
+/* Metrics and panel surfaces */
+:root:not([data-theme="light"]) .student-metric-card,
+:root:not([data-theme="light"]) .student-dashboard-panel,
+:root:not([data-theme="light"]) .student-course-card,
+:root:not([data-theme="light"]) .student-recommended-course,
+:root:not([data-theme="light"]) .student-streak-card {
+  background: linear-gradient(145deg, #1B1820 0%, #201C25 100%) !important;
+  border-color: #3A3440;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+}
+
+:root:not([data-theme="light"]) .student-metric-card {
+  background: linear-gradient(145deg, #1B1820 0%, #211C26 100%) !important;
+}
+
+:root:not([data-theme="light"]) .student-metric-icon {
+  color: #FFECEF;
+  background: rgba(199, 71, 80, 0.16);
+  border-color: rgba(241, 107, 101, 0.28);
+  box-shadow: inset 0 0 17px rgba(199, 71, 80, 0.08);
+}
+
+:root:not([data-theme="light"]) .student-metric-icon--lessons {
+  color: #D7C6FF;
+  background: rgba(182, 154, 251, 0.14);
+  border-color: rgba(182, 154, 251, 0.30);
+}
+
+:root:not([data-theme="light"]) .student-metric-icon--progress {
+  color: #F4C56A;
+  background: rgba(244, 197, 106, 0.12);
+  border-color: rgba(244, 197, 106, 0.28);
+}
+
+:root:not([data-theme="light"]) .student-metric-icon--streak {
+  color: #F4C56A;
+  background: rgba(244, 197, 106, 0.12);
+  border-color: rgba(244, 197, 106, 0.28);
+}
+
+:root:not([data-theme="light"]) .student-section-eyebrow {
+  color: #F16B72;
+}
+
+:root:not([data-theme="light"]) .student-text-link {
+  color: #CBB7FF;
+}
+
+:root:not([data-theme="light"]) .student-text-link:hover {
+  color: #F2A0AA;
+}
+
+:root:not([data-theme="light"]) .student-panel-icon {
+  color: #D7C6FF;
+  background: rgba(182, 154, 251, 0.14);
+  border-color: rgba(182, 154, 251, 0.27);
+}
+
+/* Course cards */
+:root:not([data-theme="light"]) .student-course-card {
+  background: #1B1820;
+  border-color: #3A3440;
+}
+
+:root:not([data-theme="light"]) .student-course-card:hover {
+  border-color: rgba(182, 154, 251, 0.48) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24), 0 0 22px rgba(182, 154, 251, 0.08) !important;
+}
+
+:root:not([data-theme="light"]) .student-course-art {
+  color: #F2A0AA;
+  background: linear-gradient(135deg, #2B1D27 0%, #211A25 72%, #1A1820 100%);
+}
+
+:root:not([data-theme="light"]) .student-course-art--violet {
+  color: #CBB7FF;
+  background: linear-gradient(135deg, #282034 0%, #211B2C 70%, #1B1820 100%);
+}
+
+:root:not([data-theme="light"]) .student-course-art--cyan {
+  color: #F28B96;
+  background: linear-gradient(135deg, #30202A 0%, #241B25 72%, #1B1820 100%);
+}
+
+:root:not([data-theme="light"]) .student-course-art-glow {
+  background: radial-gradient(ellipse, rgba(241, 107, 101, 0.30), transparent 72%);
+}
+
+:root:not([data-theme="light"]) .student-course-art--violet .student-course-art-glow {
+  background: radial-gradient(ellipse, rgba(182, 154, 251, 0.34), transparent 72%);
+}
+
+:root:not([data-theme="light"]) .student-course-art--cyan .student-course-art-glow {
+  background: radial-gradient(ellipse, rgba(241, 107, 101, 0.30), transparent 72%);
+}
+
+:root:not([data-theme="light"]) .student-course-art-tag {
+  color: #F8F5F8;
+  background: rgba(16, 14, 18, 0.68);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+:root:not([data-theme="light"]) .student-course-percent {
+  color: #F8F5F8;
+}
+
+:root:not([data-theme="light"]) .student-progress-track {
+  background: rgba(182, 154, 251, 0.15);
+}
+
+:root:not([data-theme="light"]) .student-progress-track span {
+  background: linear-gradient(90deg, #C74750 0%, #F16B72 52%, #B69AFB 100%);
+  box-shadow: 0 0 12px rgba(182, 154, 251, 0.26);
+}
+
+:root:not([data-theme="light"]) .student-course-card-footer > span svg {
+  color: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .student-course-card-footer a {
+  color: #F8F5F8;
+  background: rgba(182, 154, 251, 0.14);
+  border-color: rgba(182, 154, 251, 0.28);
+}
+
+:root:not([data-theme="light"]) .student-course-card-footer a:hover {
+  background: rgba(182, 154, 251, 0.24);
+}
+
+/* Study progress, tasks and state feedback */
+:root:not([data-theme="light"]) .student-study-stats svg {
+  color: #B69AFB;
+}
+
+:root:not([data-theme="light"]) .student-task-icon {
+  color: #F2A0AA;
+  background: rgba(199, 71, 80, 0.14);
+  border-color: rgba(241, 107, 101, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-task-due--urgent {
+  color: #F2A0AA;
+  background: rgba(199, 71, 80, 0.12);
+  border-color: rgba(241, 107, 101, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-task-due--soon {
+  color: #F4C56A;
+  background: rgba(244, 197, 106, 0.10);
+  border-color: rgba(244, 197, 106, 0.22);
+}
+
+:root:not([data-theme="light"]) .student-task-due--normal {
+  color: #CBB7FF;
+  background: rgba(182, 154, 251, 0.11);
+  border-color: rgba(182, 154, 251, 0.22);
+}
+
+:root:not([data-theme="light"]) .student-task-item:hover .student-task-copy strong {
+  color: #F2A0AA;
+}
+
+:root:not([data-theme="light"]) .student-inline-state {
+  color: #C9C0CA;
+  background: #24202A;
+  border-color: #514657;
+}
+
+:root:not([data-theme="light"]) .student-inline-state a,
+:root:not([data-theme="light"]) .student-inline-state button {
+  color: #CBB7FF;
+}
+
+/* AI Tutor card: violet is reserved for AI, coral for the primary brand. */
+:root:not([data-theme="light"]) .student-ai-tutor-card {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(182, 154, 251, 0.19), transparent 46%),
+    radial-gradient(ellipse at 0% 100%, rgba(199, 71, 80, 0.10), transparent 48%),
+    linear-gradient(155deg, #1B1820, #17141C 88%) !important;
+  border-color: rgba(182, 154, 251, 0.28) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+:root:not([data-theme="light"]) .student-ai-tutor-card::after {
+  border-color: rgba(182, 154, 251, 0.20);
+  box-shadow: 0 0 0 20px rgba(182, 154, 251, 0.025), 0 0 0 42px rgba(241, 107, 101, 0.018);
+}
+
+:root:not([data-theme="light"]) .student-ai-icon {
+  color: #E7DCFF;
+  background: rgba(182, 154, 251, 0.16);
+  border-color: rgba(182, 154, 251, 0.30);
+  box-shadow: 0 0 20px rgba(182, 154, 251, 0.12);
+}
+
+:root:not([data-theme="light"]) .student-ai-status {
+  color: #D7C6FF;
+  background: rgba(182, 154, 251, 0.10);
+  border-color: rgba(182, 154, 251, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-ai-status i {
+  background: #B69AFB;
+  box-shadow: 0 0 8px rgba(182, 154, 251, 0.65);
+}
+
+:root:not([data-theme="light"]) .student-ai-tutor-card h2 {
+  color: #F8F5F8;
+}
+
+:root:not([data-theme="light"]) .student-ai-description {
+  color: #C9C0CA;
+}
+
+:root:not([data-theme="light"]) .student-ai-message {
+  background: rgba(16, 14, 18, 0.56);
+  border-color: rgba(182, 154, 251, 0.20);
+}
+
+:root:not([data-theme="light"]) .student-ai-message > span {
+  color: #E7DCFF;
+  background: rgba(182, 154, 251, 0.18);
+}
+
+:root:not([data-theme="light"]) .student-ai-message p {
+  color: #F8F5F8;
+}
+
+:root:not([data-theme="light"]) .student-ai-quick-actions a {
+  color: #F8F5F8;
+  background: rgba(182, 154, 251, 0.10);
+  border-color: rgba(182, 154, 251, 0.18);
+}
+
+:root:not([data-theme="light"]) .student-ai-quick-actions a svg {
+  color: #CBB7FF;
+}
+
+:root:not([data-theme="light"]) .student-ai-quick-actions a:hover {
+  background: rgba(182, 154, 251, 0.17);
+  border-color: rgba(182, 154, 251, 0.34);
+}
+
+:root:not([data-theme="light"]) .student-ai-main-action {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #7659B5 0%, #A24C80 52%, #C74750 100%);
+  border-color: rgba(182, 154, 251, 0.30);
+  box-shadow: 0 8px 21px rgba(118, 89, 181, 0.24);
+}
+
+:root:not([data-theme="light"]) .student-ai-main-action:hover {
+  filter: brightness(1.12);
+}
+
+:root:not([data-theme="light"]) .student-ai-disclaimer {
+  color: #C9C0CA;
+}
+
+:root:not([data-theme="light"]) .student-streak-card {
+  background: linear-gradient(115deg, rgba(244, 197, 106, 0.08), rgba(36, 32, 42, 0.82)) !important;
+  border-color: #3A3440;
+}
+
+:root:not([data-theme="light"]) .student-streak-icon {
+  color: #F4C56A;
+  background: rgba(244, 197, 106, 0.12);
+  border-color: rgba(244, 197, 106, 0.24);
+}
+
+/* Recommendations */
+:root:not([data-theme="light"]) .student-recommended-course {
+  background: linear-gradient(145deg, #211B27, #1B1820);
+  border-color: #3A3440;
+}
+
+:root:not([data-theme="light"]) .student-recommended-course:hover {
+  border-color: rgba(182, 154, 251, 0.48) !important;
+}
+
+:root:not([data-theme="light"]) .student-recommended-icon {
+  color: #E7DCFF;
+  background: rgba(182, 154, 251, 0.14);
+  border-color: rgba(182, 154, 251, 0.26);
+}
+
+:root:not([data-theme="light"]) .student-recommended-copy > span {
+  color: #CBB7FF;
+}
+
+:root:not([data-theme="light"]) .student-recommended-course > a {
+  color: #F8F5F8;
+  background: rgba(199, 71, 80, 0.15);
+  border-color: rgba(241, 107, 101, 0.26);
+}
+
+:root:not([data-theme="light"]) .student-recommended-course > a:hover {
+  background: rgba(199, 71, 80, 0.24);
+}
+
+
+@media (max-width: 900px) {
+  :root:not([data-theme="light"]) .student-dashboard-companion-wrap {
+    width: clamp(96px, 13vw, 122px);
+    right: 0.5%;
+    bottom: 2%;
+  }
+}
+
+@media (max-width: 767px) {
+  :root:not([data-theme="light"]) .student-dashboard-companion-wrap {
+    width: 82px;
+    right: 1%;
+    bottom: 2%;
+  }
+}
+
+@media (max-width: 420px) {
+  :root:not([data-theme="light"]) .student-dashboard-companion-wrap {
+    width: 70px;
+    right: 0;
+    bottom: 1%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-theme="light"]) .student-dashboard-companion-wrap .learning-companion {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,298 @@
+/* VertexLearn AI — Admin Workspace Design v1
+   Dark-mode-only Obsidian Coral refinement. Keeps all Admin page structure and behaviour intact. */
+
+:root:not([data-theme="light"]) .admin-page {
+  --admin-coral: #F16B65;
+  --admin-coral-strong: #C74750;
+  --admin-violet: #B69AFB;
+  --admin-gold: #F4C56A;
+  --admin-panel: #1B1820;
+  --admin-panel-raised: #24202A;
+  --admin-border: #3A3440;
+  color: var(--color-text);
+}
+
+/* Distinctive but restrained section hero. */
+:root:not([data-theme="light"]) .admin-hero {
+  border-color: #493844;
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(182, 154, 251, 0.17), transparent 34%),
+    radial-gradient(ellipse at 12% 100%, rgba(199, 71, 80, 0.12), transparent 45%),
+    linear-gradient(112deg, #211A22 0%, #1B1820 54%, #17151D 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+}
+
+:root:not([data-theme="light"]) .admin-hero::after {
+  background: linear-gradient(90deg, transparent, var(--admin-coral), var(--admin-violet), transparent);
+  opacity: .72;
+}
+
+:root:not([data-theme="light"]) .admin-eyebrow {
+  color: var(--admin-coral);
+}
+
+:root:not([data-theme="light"]) .admin-hero-art {
+  color: var(--admin-violet);
+  filter: drop-shadow(0 0 17px rgba(182, 154, 251, 0.27));
+}
+
+:root:not([data-theme="light"]) .admin-hero-art > svg:first-child {
+  border-color: rgba(182, 154, 251, 0.35);
+  background: linear-gradient(145deg, rgba(182, 154, 251, 0.18), rgba(199, 71, 80, 0.14));
+}
+
+:root:not([data-theme="light"]) .admin-orbit {
+  border-color: rgba(182, 154, 251, 0.44);
+  border-left-color: transparent;
+}
+
+:root:not([data-theme="light"]) .admin-orbit.orbit-two {
+  border-color: rgba(241, 107, 101, 0.38);
+  border-right-color: transparent;
+}
+
+:root:not([data-theme="light"]) .admin-art-spark {
+  color: var(--admin-coral);
+}
+
+/* Neutral charcoal surfaces replace the previous green-tinted panels. */
+:root:not([data-theme="light"]) .admin-metric-card,
+:root:not([data-theme="light"]) .admin-panel {
+  background: linear-gradient(145deg, #1D1A22 0%, #19171E 100%);
+  border-color: var(--admin-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+:root:not([data-theme="light"]) .admin-metric-card:hover,
+:root:not([data-theme="light"]) .admin-panel:hover {
+  border-color: rgba(182, 154, 251, 0.42);
+}
+
+:root:not([data-theme="light"]) .admin-demo-note {
+  color: #D4C9E8;
+  background: rgba(182, 154, 251, 0.09);
+  border-color: rgba(182, 154, 251, 0.24);
+}
+
+:root:not([data-theme="light"]) .admin-demo-note svg {
+  color: var(--admin-violet);
+}
+
+/* Metric and shortcut icon colours use the approved palette. */
+:root:not([data-theme="light"]) .admin-metric-icon,
+:root:not([data-theme="light"]) .admin-quick-icon,
+:root:not([data-theme="light"]) .admin-course-mark,
+:root:not([data-theme="light"]) .admin-report-type-icon {
+  color: var(--admin-violet);
+  border-color: rgba(182, 154, 251, 0.18);
+  background: rgba(182, 154, 251, 0.10);
+}
+
+:root:not([data-theme="light"]) .admin-metric-icon.cyan,
+:root:not([data-theme="light"]) .admin-quick-icon.cyan {
+  color: #C8B8FF;
+  background: rgba(182, 154, 251, 0.13);
+}
+
+:root:not([data-theme="light"]) .admin-metric-icon.pink,
+:root:not([data-theme="light"]) .admin-quick-icon.pink {
+  color: var(--admin-coral);
+  background: rgba(241, 107, 101, 0.12);
+  border-color: rgba(241, 107, 101, 0.22);
+}
+
+:root:not([data-theme="light"]) .admin-metric-icon.green {
+  color: var(--color-success);
+  background: rgba(52, 211, 153, 0.11);
+  border-color: rgba(52, 211, 153, 0.20);
+}
+
+:root:not([data-theme="light"]) .admin-metric-icon.amber {
+  color: var(--admin-gold);
+  background: rgba(244, 197, 106, 0.11);
+  border-color: rgba(244, 197, 106, 0.21);
+}
+
+:root:not([data-theme="light"]) .admin-quick-link {
+  background: #211D26;
+  border-color: var(--admin-border);
+}
+
+:root:not([data-theme="light"]) .admin-quick-link:hover {
+  border-color: rgba(241, 107, 101, 0.52);
+}
+
+:root:not([data-theme="light"]) .admin-text-link,
+:root:not([data-theme="light"]) .admin-report-summary svg,
+:root:not([data-theme="light"]) .admin-empty-state svg {
+  color: var(--admin-violet);
+}
+
+:root:not([data-theme="light"]) .admin-chart-legend .legend-violet {
+  background: var(--admin-coral);
+}
+
+:root:not([data-theme="light"]) .admin-chart-legend .legend-cyan {
+  background: var(--admin-violet);
+}
+
+/* Tables, review queues and moderation cards. */
+:root:not([data-theme="light"]) .admin-table-panel,
+:root:not([data-theme="light"]) .admin-approval-panel,
+:root:not([data-theme="light"]) .admin-moderation-panel {
+  background: linear-gradient(145deg, #1D1A22, #19171E);
+}
+
+:root:not([data-theme="light"]) .admin-table tbody tr:hover {
+  background: rgba(182, 154, 251, 0.045);
+}
+
+:root:not([data-theme="light"]) .admin-search,
+:root:not([data-theme="light"]) .admin-filter-label select,
+:root:not([data-theme="light"]) .admin-role-select,
+:root:not([data-theme="light"]) .admin-form-label textarea {
+  color: var(--color-text);
+  background: #15131A;
+  border-color: #49404D;
+}
+
+:root:not([data-theme="light"]) .admin-search:focus-within,
+:root:not([data-theme="light"]) .admin-filter-label select:focus-visible,
+:root:not([data-theme="light"]) .admin-role-select:focus-visible,
+:root:not([data-theme="light"]) .admin-form-label textarea:focus-visible {
+  border-color: var(--admin-violet);
+  box-shadow: 0 0 0 3px rgba(182, 154, 251, 0.14);
+}
+
+:root:not([data-theme="light"]) .admin-approval-card,
+:root:not([data-theme="light"]) .admin-report-card {
+  background: #211D26;
+  border-color: var(--admin-border);
+}
+
+:root:not([data-theme="light"]) .admin-approval-card:hover,
+:root:not([data-theme="light"]) .admin-report-card:hover {
+  border-color: rgba(182, 154, 251, 0.34);
+}
+
+:root:not([data-theme="light"]) .admin-approval-meta span,
+:root:not([data-theme="light"]) .admin-report-meta span,
+:root:not([data-theme="light"]) .admin-review-facts span,
+:root:not([data-theme="light"]) .admin-chart-period,
+:root:not([data-theme="light"]) .admin-result-count {
+  color: #C9C0CA;
+  background: rgba(182, 154, 251, 0.055);
+  border-color: #49404D;
+}
+
+/* Primary actions now use coral with white text; warning/success meanings remain intact. */
+:root:not([data-theme="light"]) .admin-button-primary {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #F16B65 0%, #C74750 100%);
+  border-color: rgba(241, 107, 101, 0.44);
+  box-shadow: 0 7px 18px rgba(199, 71, 80, 0.20);
+}
+
+:root:not([data-theme="light"]) .admin-button-primary:hover {
+  background: linear-gradient(105deg, #FF8179 0%, #D6535D 100%);
+}
+
+:root:not([data-theme="light"]) .admin-button-secondary {
+  color: var(--color-text);
+  background: #2A2530;
+  border-color: #49404D;
+}
+
+:root:not([data-theme="light"]) .admin-button-secondary:hover,
+:root:not([data-theme="light"]) .admin-button-ghost:hover {
+  border-color: rgba(182, 154, 251, 0.52);
+  background: rgba(182, 154, 251, 0.10);
+}
+
+:root:not([data-theme="light"]) .admin-button-ghost {
+  color: #D6CBE7;
+  background: transparent;
+  border-color: #49404D;
+}
+
+:root:not([data-theme="light"]) .admin-button-danger {
+  color: #FF9AA5;
+  background: rgba(251, 113, 133, 0.10);
+  border-color: rgba(251, 113, 133, 0.32);
+}
+
+:root:not([data-theme="light"]) .admin-status-success {
+  color: #6EE7B7;
+  background: rgba(52, 211, 153, 0.10);
+  border-color: rgba(52, 211, 153, 0.27);
+}
+
+:root:not([data-theme="light"]) .admin-status-warning {
+  color: var(--admin-gold);
+  background: rgba(244, 197, 106, 0.10);
+  border-color: rgba(244, 197, 106, 0.28);
+}
+
+:root:not([data-theme="light"]) .admin-status-danger {
+  color: #FF9AA5;
+  background: rgba(251, 113, 133, 0.10);
+  border-color: rgba(251, 113, 133, 0.28);
+}
+
+/* Progress, charts, dialogs and review details. */
+:root:not([data-theme="light"]) .admin-progress-track span {
+  background: linear-gradient(90deg, var(--admin-coral), var(--admin-violet));
+}
+
+:root:not([data-theme="light"]) .admin-avatar {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #C74750 0%, #8B5AB8 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+:root:not([data-theme="light"]) .admin-modal-backdrop {
+  background: rgba(5, 4, 8, 0.78);
+}
+
+:root:not([data-theme="light"]) .admin-modal {
+  background: #1B1820;
+  border-color: #4A3D4C;
+}
+
+:root:not([data-theme="light"]) .admin-detail-user,
+:root:not([data-theme="light"]) .admin-review-course,
+:root:not([data-theme="light"]) .admin-detail-grid div,
+:root:not([data-theme="light"]) .admin-icon-button {
+  background: #24202A;
+  border-color: #49404D;
+}
+
+:root:not([data-theme="light"]) .admin-report-quote {
+  border-left-color: var(--admin-violet);
+  background: #24202A;
+}
+
+:root:not([data-theme="light"]) .admin-warning-box {
+  color: var(--admin-gold);
+  background: rgba(244, 197, 106, 0.09);
+  border-color: rgba(244, 197, 106, 0.27);
+}
+
+:root:not([data-theme="light"]) .admin-review-comment {
+  background: rgba(182, 154, 251, 0.085);
+}
+
+:root:not([data-theme="light"]) .admin-page :focus-visible,
+:root:not([data-theme="light"]) .admin-modal :focus-visible {
+  outline-color: var(--admin-violet);
+  box-shadow: 0 0 0 3px rgba(182, 154, 251, 0.13);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-theme="light"]) .admin-quick-link,
+  :root:not([data-theme="light"]) .admin-button,
+  :root:not([data-theme="light"]) .admin-panel,
+  :root:not([data-theme="light"]) .admin-metric-card {
+    transition: none;
+  }
+}

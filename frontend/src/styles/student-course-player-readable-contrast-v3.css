@@ -1,0 +1,237 @@
+/* -------------------------------------------------------------------------- */
+/* Student course-player light-mode contrast pass (v3).                       */
+/* Keep the outer player surface light; keep the simulated laptop dark.       */
+/* Loaded after course-player.css and the earlier Student refinements.        */
+/* -------------------------------------------------------------------------- */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page {
+  color: #29232D;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-back-link,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-subtitle,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-header-progress small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-lesson-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-overview-copy,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-tab-content,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-footer-note,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-empty-message,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-resource-disclaimer {
+  color: #514858;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-eyebrow,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-lesson-heading > div > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-tab-heading > div > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-curriculum-heading > div > p {
+  color: #963348;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-header-progress,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-demo-note {
+  color: #403646;
+  background: linear-gradient(145deg, #FCFAFC 0%, #F1EAF4 100%);
+  border-color: #D7CCDE;
+  box-shadow: 0 8px 22px rgba(54, 37, 61, 0.06);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-demo-note svg {
+  color: #6E4AC7;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-header-progress-top span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-curriculum-progress > div:first-child span {
+  color: #514858;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-header-progress-top strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-curriculum-progress > div:first-child strong {
+  color: #963348;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-progress-track {
+  background: #DED5E4;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-progress-track > span {
+  background: linear-gradient(90deg, #B83F56, #7652B9);
+  box-shadow: 0 0 7px rgba(110, 74, 199, 0.18);
+}
+
+/* Light outer lesson stage, dark simulated device inside it. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-video-card {
+  color: #29232D;
+  background: linear-gradient(145deg, #F8F3F8 0%, #EFE8F2 100%);
+  border-color: #D8CDDF;
+  box-shadow: 0 14px 34px rgba(54, 37, 61, 0.10);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-video-topline > span:first-child {
+  color: #514858;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-video-topline > span:first-child svg {
+  color: #B83F56;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-preview-status {
+  color: #5E428D;
+  background: #F0EAF5;
+  border: 1px solid #D6C9E2;
+  border-radius: 999px;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-preview-status i {
+  background: #B83F56;
+  box-shadow: 0 0 7px rgba(184, 63, 86, 0.24);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-video-caption > span {
+  color: #70429A;
+  font-weight: 800;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-video-caption strong {
+  color: #29232D;
+  text-shadow: none;
+}
+
+/* Timeline, timestamps and playback controls. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-timeline-row {
+  color: #514858;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-timeline-row input[type="range"] {
+  background-color: #DED5E4;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-timeline-row input[type="range"]::-webkit-slider-thumb {
+  background: #FFFFFF;
+  border: 2px solid #7652B9;
+  box-shadow: 0 0 0 3px rgba(118, 82, 185, 0.13);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-timeline-row input[type="range"]::-moz-range-thumb {
+  background: #FFFFFF;
+  border: 2px solid #7652B9;
+  box-shadow: 0 0 0 3px rgba(118, 82, 185, 0.13);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-control-actions > button:not(.course-player-bookmark-button) {
+  color: #514858;
+  background: #F0EAF4;
+  border: 1px solid #D8CDDF;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-control-actions > button:not(.course-player-bookmark-button):hover {
+  color: #29232D;
+  background: #E8DFF0;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-simulated-state {
+  color: #514858;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-speed-select {
+  color: #29232D;
+  background: #FFFDFF;
+  border-color: #CFC2D8;
+  color-scheme: light;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-control-actions .course-player-bookmark-button {
+  color: #5E428D;
+  background: #F0EAF4;
+  border-color: #D6C9E2;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-control-actions .course-player-bookmark-button.is-active {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #B83F56, #7652B9);
+  border-color: #8D527E;
+}
+
+/* Lesson actions: enabled Next is emphatic; disabled Next remains readable. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-previous-button {
+  color: #514858;
+  background: #F7F2F8;
+  border-color: #DED4E4;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-previous-button:hover:not(:disabled) {
+  color: #29232D;
+  background: #EEE6F2;
+  border-color: #CFC2D8;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-previous-button:disabled {
+  color: #6A6070;
+  background: #F2EDF4;
+  border-color: #DED5E4;
+  opacity: 1;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-next-button:not(:disabled) {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #B83F56, #7652B9);
+  border-color: #92506F;
+  box-shadow: 0 7px 16px rgba(118, 82, 185, 0.18);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-next-button:hover:not(:disabled) {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #A9324B, #6842A8);
+  border-color: #7652B9;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-next-button:disabled {
+  color: #5A4F62;
+  background: #EDE5F1;
+  border-color: #D2C5DC;
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-complete-button {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, #B83F56, #963348);
+  border-color: #963348;
+  box-shadow: 0 7px 16px rgba(184, 63, 86, 0.18);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-complete-button:disabled,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-complete-button.is-complete {
+  color: #5E428D;
+  background: #EFE8F4;
+  border-color: #D3C5DE;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Body copy and secondary details throughout the lesson panels. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-resource-copy > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-resource-copy p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-note-item p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-announcement-card > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-announcement-meta time,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-timestamp,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-bookmark-item button:first-child,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-curriculum-footer {
+  color: #514858;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page .course-player-footer-note a {
+  color: #5E428D;
+  font-weight: 750;
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page :is(button, a, select, textarea, input):focus-visible {
+  outline: 3px solid rgba(110, 74, 199, 0.55);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="student"] .course-player-page * {
+    scroll-behavior: auto;
+  }
+}

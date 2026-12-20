@@ -1,0 +1,51 @@
+{
+  "test": "P4-7F local public course catalog load test",
+  "environment": "local isolated P4 test environment; no production/provider traffic",
+  "target": "http://127.0.0.1:4000",
+  "scenario": {
+    "peakVirtualUsers": 100,
+    "rampUpSeconds": 20,
+    "steadyStateSeconds": 60,
+    "rampDownSeconds": 10
+  },
+  "endpoint": "GET /api/v1/courses?page=1&limit=12&sort=newest",
+  "dataset": {
+    "minimumApprovedCoursesRequired": 120,
+    "approvedPublicCoursesObserved": 124,
+    "fixtureDatasetPreflight": "passed",
+    "preflightQuery": "GET /api/v1/courses?page=1&limit=11&sort=newest",
+    "measuredQueryPreflightUsesDifferentCacheKey": true
+  },
+  "requests": 7500,
+  "iterations": 7498,
+  "maxVirtualUsers": 100,
+  "latencyMs": {
+    "allHttpRequests": {
+      "p50": 5.5774,
+      "p95": 7.144609999999999,
+      "p99": 9.0489,
+      "average": 5.577101946666664,
+      "min": 2.6295,
+      "max": 31.9963
+    },
+    "measuredCatalogEndpoint": {
+      "p50": 5.5774,
+      "p95": 7.1446,
+      "p99": 9.015965999999992,
+      "average": 5.573989903974392,
+      "min": 2.6295,
+      "max": 31.9963
+    }
+  },
+  "httpFailureRatePercent": 0,
+  "checkPassRatePercent": 100,
+  "invalidCatalogResponses": 0,
+  "thresholds": {
+    "nonAiApiP95Under300ms": true,
+    "httpFailureRateUnder1Percent": true,
+    "checksPassAbove99Percent": true
+  },
+  "cacheProfile": "Repeated identical measured query; the first measured request may be cold and subsequent requests may be served from the warmed application cache. This is not a cold-cache benchmark.",
+  "durationMs": 90806.4594,
+  "note": "Local laptop measurements are environment-specific and are not production capacity certification. Endpoint latency is reported from catalog_duration_ms, not inferred from unrelated preflight/readiness requests."
+}

@@ -1,0 +1,99 @@
+name: VertexLearn AI CI
+
+# Hosted runner jobs are intentionally disabled by default.
+# Do not enable them until the account-level spending stop and the project's
+# 50% warning / 60% hard-stop safeguards have been verified.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vertexlearn-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend checks
+    if: ${{ vars.VERTEXLEARN_ENABLE_HOSTED_CI == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+
+  backend:
+    name: Backend checks
+    if: ${{ vars.VERTEXLEARN_ENABLE_HOSTED_CI == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+
+  ai-service:
+    name: AI service checks
+    if: ${{ vars.VERTEXLEARN_ENABLE_HOSTED_CI == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: ai-service
+    env:
+      AI_GEMINI_ENABLED: 'false'
+      AI_GEMINI_TUTOR_ENABLED: 'false'
+      AI_GEMINI_LEARNING_TOOLS_ENABLED: 'false'
+      AI_GEMINI_TRANSCRIPTION_ENABLED: 'false'
+      AI_APP_ENV: test
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Compile service modules
+        run: python -m compileall -q app
+      - name: Run unit and isolated tests
+        run: python -m pytest

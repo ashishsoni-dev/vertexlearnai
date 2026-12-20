@@ -1,0 +1,130 @@
+/* VertexLearn AI — Design System 2.0: Obsidian Coral
+   Option C: obsidian / charcoal foundations, coral brand, soft-violet AI accents,
+   and warm-gold highlights. Shared tokens for dark and light themes. */
+
+:root {
+  color-scheme: dark;
+
+  /* Dark neutral foundations */
+  --color-bg: #100E12;
+  --color-bg-elevated: #16141A;
+  --color-surface: #1B1820;
+  --color-surface-2: #24202A;
+  --color-surface-3: #302A36;
+  --color-border: #3A3440;
+  --color-border-strong: #514657;
+
+  /* Brand and supporting accents */
+  --color-primary: #C74750;
+  --color-primary-hover: #B13B47;
+  --color-primary-soft: #F16B65;
+  --color-secondary: #B69AFB;
+  --color-accent: #B69AFB;
+  --color-ai: #B69AFB;
+  --color-pink: #F16B65;
+  --color-gold: #F4C56A;
+
+  /* Feedback colours retain their meaning */
+  --color-success: #34D399;
+  --color-warning: #F4C56A;
+  --color-danger: #FB7185;
+  --color-info: #B69AFB;
+
+  /* Text hierarchy */
+  --color-text: #F8F5F8;
+  --color-text-muted: #C9C0CA;
+  --color-text-soft: #A49AA7;
+  --color-text-disabled: #766D7B;
+
+  /* Effects */
+  --color-shadow: rgba(0, 0, 0, 0.38);
+  --color-card-glow: rgba(241, 107, 101, 0.075);
+  --color-focus-ring: #D9C7FF;
+
+  /* Compatibility tokens used by existing feature styles */
+  --instructor-violet: #F16B65;
+  --instructor-cyan: #B69AFB;
+  --player-highlight: #F4C56A;
+  --course-accent: #F16B65;
+  --course-accent-strong: #C74750;
+  --course-accent-glow: rgba(241, 107, 101, 0.18);
+  --ai-tutor-accent: #B69AFB;
+
+  /* Charts */
+  --color-chart-1: #F16B65;
+  --color-chart-2: #B69AFB;
+  --color-chart-3: #F4C56A;
+  --color-chart-4: #60A5FA;
+  --color-chart-5: #34D399;
+  --color-chart-6: #D98AB5;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --content-width: 1440px;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --type-compact: 0.75rem;
+  --type-meta: 0.8125rem;
+  --type-body-compact: 0.875rem;
+  --type-control: 0.875rem;
+  --type-card-title: 0.9375rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Light neutral foundations */
+  --color-bg: #F7F6F8;
+  --color-bg-elevated: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F2F0F3;
+  --color-surface-3: #EAE6EC;
+  --color-border: #DDD7E1;
+  --color-border-strong: #C8BECE;
+
+  /* Darker accents preserve readability on light surfaces */
+  --color-primary: #B93E49;
+  --color-primary-hover: #922E3D;
+  --color-primary-soft: #A93645;
+  --color-secondary: #6E4AC7;
+  --color-accent: #6E4AC7;
+  --color-ai: #6E4AC7;
+  --color-pink: #A93645;
+  --color-gold: #8F5A00;
+
+  /* Feedback colours */
+  --color-success: #087F5B;
+  --color-warning: #8F5A00;
+  --color-danger: #B42332;
+  --color-info: #6E4AC7;
+
+  /* Readable neutral text */
+  --color-text: #201B23;
+  --color-text-muted: #514957;
+  --color-text-soft: #6F6675;
+  --color-text-disabled: #817985;
+
+  /* Subtle, neutral shadows and accents */
+  --color-shadow: rgba(34, 20, 35, 0.09);
+  --color-card-glow: rgba(185, 62, 73, 0.065);
+  --color-focus-ring: #6E4AC7;
+
+  /* Compatibility tokens */
+  --instructor-violet: #A93645;
+  --instructor-cyan: #6E4AC7;
+  --player-highlight: #8F5A00;
+  --course-accent: #A93645;
+  --course-accent-strong: #922E3D;
+  --course-accent-glow: rgba(169, 54, 69, 0.14);
+  --ai-tutor-accent: #6E4AC7;
+
+  /* Charts */
+  --color-chart-1: #B93E49;
+  --color-chart-2: #6E4AC7;
+  --color-chart-3: #8F5A00;
+  --color-chart-4: #3977D1;
+  --color-chart-5: #087F5B;
+  --color-chart-6: #A64D79;
+}

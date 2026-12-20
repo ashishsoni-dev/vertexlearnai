@@ -1,0 +1,27 @@
+/* Student course announcements — Phase 1 local demo */
+/* Course announcements — instructor updates visible inside the enrolled course */
+.course-player-announcements-content { display: grid; gap: 16px; }
+.course-player-announcement-list { display: grid; gap: 12px; }
+.course-player-announcement-card {
+  display: grid;
+  gap: 9px;
+  padding: 16px 17px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 7%, var(--color-surface)), var(--color-surface));
+}
+.course-player-announcement-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; }
+.course-player-announcement-meta span { color: var(--color-accent); font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+.course-player-announcement-meta time { color: var(--color-text-soft); font-size: 12px; }
+.course-player-announcement-card h4 { margin: 0; color: var(--color-text); font-size: 16px; line-height: 1.4; }
+.course-player-announcement-card > p { margin: 0; color: var(--color-text-muted); font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
+.course-player-announcement-course { justify-self: start; margin-top: 2px; padding: 5px 9px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-soft); font-size: 12px; }
+.course-player-announcements-empty { display: grid; justify-items: center; gap: 8px; padding: 30px 18px; border: 1px dashed var(--color-border); border-radius: 13px; color: var(--color-text-muted); text-align: center; }
+.course-player-announcements-empty > svg { color: var(--color-accent); }
+.course-player-announcements-empty strong { color: var(--color-text); font-size: 15px; }
+.course-player-announcements-empty p { margin: 0; color: var(--color-text-soft); font-size: 13px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .course-player-announcement-card { padding: 14px; }
+  .course-player-announcement-card h4 { font-size: 15px; }
+  .course-player-announcement-card > p { font-size: 13px; }
+}

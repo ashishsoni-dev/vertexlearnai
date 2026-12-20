@@ -1,0 +1,5076 @@
+openapi: 3.0.3
+info:
+  title: Vertexon Learning Technologies — LMS-AI API
+  version: 1.0.0
+  description: |
+    API contract for the Vertexon Learning Technologies — LMS-AI project, based on PRD v1.0 and the approved Phase 2 implementation.
+
+    The paths section lists operations currently registered by the Express application, including the Core LMS routes, health probes, and authenticated Phase 4 AI Tutor, AI Learning Tools and AI Adaptation proxy operations. Analytics routes continue to return 503 until GAP-09 metric definitions are approved. The private FastAPI contract remains server-to-server only and is not exposed through this public API specification. The PRD-listed leaderboard endpoint is tracked as GAP-13 because its ranking semantics are not defined.
+
+    Authentication endpoints are limited to 10 requests per minute per IP. Authenticated API endpoints are limited to 100 requests per minute per tenant-scoped user. Redis-backed rate limiting fails closed with 503 if Redis is unavailable and returns 429 with RateLimit and Retry-After headers when the limit is exceeded.
+servers:
+- url: /api/v1
+  description: API base path specified by the PRD; host is environment-dependent.
+tags:
+- name: Auth
+  description: Registration, login and token/session operations.
+- name: Courses
+  description: Public catalogue and instructor course authoring.
+- name: Enrollment & Progress
+  description: Student enrollment, lecture progress, notes and bookmarks.
+- name: Assignments & Quizzes
+  description: Assignment creation/submission/grading and quiz attempts.
+- name: Recommendations & Gamification
+  description: Rule-based recommendations, badges and learning streaks.
+- name: Certificates
+  description: Student-owned completion certificate records and PDF downloads.
+- name: Communication
+  description: Course announcements and persistent in-app notifications.
+- name: Admin
+  description: Administrative user, course and analytics operations.
+- name: Moderation
+  description: Authenticated content reporting and role-scoped review of reported discussion posts.
+- name: Health
+  description: Unauthenticated liveness and dependency-readiness probes.
+- name: AI Tutor
+  description: Authenticated course-scoped Tutor sessions, messages and explanation modes.
+- name: AI Learning Tools
+  description: Course-scoped lecture summaries and module flashcards, plus unpublished Instructor quiz drafts. Study-plan generation from real learner history remains blocked under FR-A4.
+- name: AI Adaptation
+  description: Explicit Student-triggered module mastery calculations and related free-course recommendations using finalized quiz evidence and existing indexed embeddings. No automatic mastery refresh is performed.
+security:
+- bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      summary: Register a student account
+      description: Creates an account in the default tenant and always assigns the student role. The request rejects
+        role, tenant and ownership fields. A short-lived access token is returned in JSON; the rotating refresh
+        token is sent only in an HttpOnly cookie. Supplied browser Origin values must match the exact CORS allowlist.
+      tags:
+      - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Account created and signed in.
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+              description: HttpOnly refresh cookie scoped to /api/v1/auth (SameSite=Lax locally; SameSite=None and
+                Secure in production).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '409':
+          description: An account with this email already exists.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      security: []
+  /auth/login:
+    post:
+      summary: Log in
+      description: Verifies the account credentials. Returns a short-lived access token in JSON and sets the refresh
+        token only in an HttpOnly cookie. Supplied browser Origin values must match the exact CORS allowlist. Credential
+        failures use the same response for unknown email addresses and incorrect passwords.
+      tags:
+      - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login succeeded.
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+              description: HttpOnly refresh cookie scoped to /api/v1/auth (SameSite=Lax locally; SameSite=None and
+                Secure in production).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          description: Invalid request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '401':
+          description: Credentials are invalid.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      security: []
+  /auth/refresh:
+    post:
+      summary: Rotate the refresh session
+      description: Reads the HttpOnly refresh cookie, revokes the presented token and issues a replacement. Reuse
+        of an already-rotated token revokes the active session family.
+      tags:
+      - Auth
+      responses:
+        '200':
+          description: Refresh succeeded and the refresh cookie was rotated.
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+              description: Replacement HttpOnly refresh cookie (SameSite=Lax locally; SameSite=None and Secure in
+                production).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '401':
+          description: Refresh session is missing, expired, revoked or reused.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      security:
+      - refreshCookie: []
+  /auth/logout:
+    post:
+      summary: Log out
+      description: Revokes the refresh session represented by the HttpOnly cookie and clears the cookie. The endpoint
+        is safe to call more than once.
+      tags:
+      - Auth
+      responses:
+        '204':
+          description: Logout completed.
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+              description: Expired refresh cookie.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      security:
+      - refreshCookie: []
+  /auth/me:
+    get:
+      summary: Get current user
+      description: Returns the current user and roles. The access token, active database session, account status
+        and current database roles are checked on each request.
+      tags:
+      - Auth
+      responses:
+        '200':
+          description: Current user profile.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - user
+                properties:
+                  user:
+                    $ref: '#/components/schemas/AuthUser'
+        '401':
+          description: Access token or active session is missing, expired or revoked.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      security:
+      - bearerAuth: []
+  /courses:
+    get:
+      summary: List approved courses
+      description: >
+        Public catalogue. Only approved courses in the default tenant are returned. Rating filters use enrolled-student
+        star ratings: min_rating filters by the average score and unrated=true selects courses with no submitted ratings.
+        The two parameters are mutually exclusive.
+      tags:
+      - Courses
+      security: []
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 120
+      - name: category
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 80
+      - name: difficulty
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+      - name: min_rating
+        in: query
+        required: false
+        description: Include courses whose average student rating is at least this value.
+        schema:
+          type: number
+          minimum: 1
+          maximum: 5
+          multipleOf: 0.5
+          example: 4.5
+      - name: unrated
+        in: query
+        required: false
+        description: When true, return only courses with no student ratings. Cannot be combined with min_rating.
+        schema:
+          type: boolean
+          default: false
+      - &id003
+        name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - &id004
+        name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 12
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - newest
+          - title_asc
+          - title_desc
+          default: newest
+      responses:
+        '200':
+          description: Paginated approved course catalogue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseListResponse'
+        '400':
+          description: Invalid filters or pagination.
+      operationId: listApprovedCourses
+    post:
+      summary: Create a course
+      description: Instructor only. New courses are created as pending and are not publicly visible until Admin
+        approval. Thumbnail upload is deferred under GAP-12.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseCreateRequest'
+      responses:
+        '201':
+          description: Course created in pending status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseMutationResponse'
+        '400':
+          description: Invalid course fields.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Instructor role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: createCourse
+  /courses/{id}:
+    parameters:
+    - &id001
+      name: id
+      in: path
+      required: true
+      schema: &id002
+        type: string
+        format: uuid
+    get:
+      summary: Get an approved course and curriculum
+      description: Public detail includes ordered modules and lecture metadata. Pending and rejected courses return
+        404 to public visitors.
+      tags:
+      - Courses
+      security: []
+      responses:
+        '200':
+          description: Approved course detail.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetailResponse'
+        '404':
+          description: Course not found or not approved.
+      operationId: getApprovedCourse
+    put:
+      summary: Update course metadata
+      description: Instructor owner or Admin. An Instructor editing an approved/rejected course moves it back to
+        pending review. Changes are audited.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseUpdateRequest'
+      responses:
+        '200':
+          description: Course updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseMutationResponse'
+        '400':
+          description: Invalid fields.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course-owning Instructor required.
+        '404':
+          description: Course not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: updateCourse
+  /courses/{id}/rating/me:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    get:
+      summary: Get the current student's course rating
+      description: >
+        Returns the signed-in student's current rating, or null when the enrolled student has not rated the approved course.
+      tags:
+      - Courses
+      responses:
+        '200':
+          description: Current student's rating state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyCourseRatingResponse'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role and course enrollment are required; Instructors and Admins cannot rate courses.
+        '404':
+          description: Course not found or not approved.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: getMyCourseRating
+  /courses/{id}/rating:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    put:
+      summary: Create or update the current student's course rating
+      description: >
+        One 1–5 star rating per enrolled Student and course. Repeating the request updates that Student's existing
+        rating. Text reviews are not collected.
+      tags:
+      - Courses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseRatingRequest'
+      responses:
+        '200':
+          description: Rating saved and current course aggregate returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseRatingMutationResponse'
+        '400':
+          description: Rating must be a whole number from 1 to 5.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role and course enrollment are required; Instructors and Admins cannot rate courses.
+        '404':
+          description: Course not found or not approved.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: upsertCourseRating
+  /courses/{id}/modules:
+    parameters:
+    - *id001
+    post:
+      summary: Create a module
+      description: Instructor owner or Admin. order_index must be unique within the course. Editing course content
+        as an Instructor returns an approved/rejected course to pending review.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModuleCreateRequest'
+      responses:
+        '201':
+          description: Module created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModuleCreateResponse'
+        '400':
+          description: Invalid fields or order.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course-owning Instructor required.
+        '409':
+          description: Order index is already used.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: createCourseModule
+  /modules/{id}/lectures:
+    parameters:
+    - &id005
+      name: id
+      in: path
+      required: true
+      schema: *id002
+    post:
+      summary: Create lecture metadata
+      description: Instructor course owner or Admin. This endpoint does not accept file uploads. Video/PDF/slide
+        uploads remain disabled until GAP-12 file limits and retention are approved.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LectureCreateRequest'
+      responses:
+        '201':
+          description: Lecture metadata created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LectureCreateResponse'
+        '400':
+          description: Invalid lecture metadata or order.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course-owning Instructor required.
+        '409':
+          description: Order index is already used.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: createModuleLecture
+  /courses/{id}/approve:
+    parameters:
+    - *id001
+    post:
+      summary: Approve or reject a course
+      description: Admin only. Course status, review history and audit log are updated in one database transaction.
+        The public catalogue cache is invalidated.
+      tags:
+      - Admin
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseApprovalRequest'
+      responses:
+        '200':
+          description: Course reviewed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseMutationResponse'
+        '400':
+          description: Invalid decision.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Admin role required.
+        '404':
+          description: Course not found.
+        '409':
+          description: Course is not awaiting review.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: reviewCourse
+  /courses/{id}/enroll:
+    post:
+      summary: Enroll in a course
+      description: >-
+        Enroll the authenticated Student in an approved free course. The operation is idempotent. GAP-02 is approved:
+        free-course enrollment is supported and paid-course enrollment returns `PAYMENT_REQUIRED`. No checkout,
+        payment processing or payment-write route exists; no payment is simulated.
+      tags:
+      - Enrollment & Progress
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '201':
+          description: Enrollment created.
+        '200':
+          description: The Student was already enrolled; the existing enrollment is returned.
+        '400':
+          description: Invalid course ID.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Approved course not found.
+        '409':
+          description: 'Paid-course enrollment remains unavailable under the approved GAP-02 decision; no checkout or payment verification API exists.'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /enrollments/me:
+    get:
+      summary: List my enrollments
+      description: Returns only the authenticated Student's enrollments, server-computed course progress, and per-lecture
+        resume positions.
+      tags:
+      - Enrollment & Progress
+      responses:
+        '200':
+          description: Student enrollments and progress.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - enrollments
+                properties:
+                  enrollments:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - id
+                      - enrolled_at
+                      - course
+                      - progress
+                      - lecture_progress
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        enrolled_at:
+                          type: string
+                          format: date-time
+                        course:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                            title:
+                              type: string
+                            description:
+                              type: string
+                              nullable: true
+                            category:
+                              type: string
+                              nullable: true
+                            difficulty:
+                              type: string
+                              nullable: true
+                            price:
+                              type: number
+                        progress:
+                          type: object
+                          properties:
+                            completed_lectures:
+                              type: integer
+                            total_lectures:
+                              type: integer
+                            percent:
+                              type: number
+                        lecture_progress:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              lecture_id:
+                                type: string
+                                format: uuid
+                              watched_seconds:
+                                type: integer
+                              completed:
+                                type: boolean
+                              last_watched_at:
+                                type: string
+                                format: date-time
+                                nullable: true
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /lectures/{id}/playback-token:
+    post:
+      summary: Issue a short-lived lecture playback token
+      description: >-
+        Authenticates the Student, verifies an enrollment record in the approved course, and issues a 180-second
+        lecture-scoped bearer token for the private HLS gateway. The media object key is never returned. Token
+        issuance remains disabled unless MEDIA_PLAYBACK_TOKEN_SECRET is configured; a lecture without a media
+        object key returns MEDIA_NOT_AVAILABLE. This endpoint does not upload or write media.
+      tags:
+      - Enrollment & Progress
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Short-lived playback token and gateway-relative manifest path.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [playback_token, token_type, expires_at, expires_in_seconds, gateway_path]
+                properties:
+                  playback_token:
+                    type: string
+                  token_type:
+                    type: string
+                    enum: [Bearer]
+                  expires_at:
+                    type: string
+                    format: date-time
+                  expires_in_seconds:
+                    type: integer
+                    enum: [180]
+                  gateway_path:
+                    type: string
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Lecture is not within an approved course enrolled by this Student.
+        '409':
+          description: Lecture media is not available.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          description: Playback token issuance is not configured.
+  /lectures/{id}/progress:
+    post:
+      summary: Update lecture progress
+      description: Saves the current playback position and/or completion state for one lecture in a course where
+        the Student is enrolled. Course percentages are calculated by the server and cannot be submitted by the
+        client. Watched seconds cannot exceed a known lecture duration.
+      tags:
+      - Enrollment & Progress
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                watched_seconds:
+                  type: integer
+                  minimum: 0
+                completed:
+                  type: boolean
+      responses:
+        '200':
+          description: Updated lecture progress, including the saved resume position.
+        '400':
+          description: Invalid progress or watched seconds exceed lecture duration.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Lecture is not in a course enrolled by this Student.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /notes/me:
+    get:
+      summary: List my lecture notes
+      description: Returns only the authenticated Student's notes, with their lecture, module and course labels
+        for the Learning Center.
+      tags:
+      - Enrollment & Progress
+      responses:
+        '200':
+          description: Student-owned notes.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /bookmarks/me:
+    get:
+      summary: List my lecture bookmarks
+      description: Returns only the authenticated Student's bookmarks, with their lecture, module and course labels
+        for the Learning Center.
+      tags:
+      - Enrollment & Progress
+      responses:
+        '200':
+          description: Student-owned bookmarks.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /lectures/{id}/notes:
+    get:
+      summary: List my notes for a lecture
+      tags:
+      - Enrollment & Progress
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Notes owned by the authenticated Student for this enrolled lecture.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Lecture is not in a course enrolled by this Student.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+    post:
+      summary: Add lecture note
+      description: Adds a timestamped note to an enrolled lecture. The timestamp cannot exceed a known lecture duration.
+      tags:
+      - Enrollment & Progress
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - timestamp_seconds
+              - content
+              properties:
+                timestamp_seconds:
+                  type: integer
+                  minimum: 0
+                content:
+                  type: string
+                  minLength: 1
+                  maxLength: 10000
+      responses:
+        '201':
+          description: Note created.
+        '400':
+          description: Invalid note or timestamp exceeds lecture duration.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Lecture is not in a course enrolled by this Student.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /lectures/{id}/bookmarks:
+    get:
+      summary: List my bookmarks for a lecture
+      tags:
+      - Enrollment & Progress
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Bookmarks owned by the authenticated Student for this enrolled lecture.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Lecture is not in a course enrolled by this Student.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+    post:
+      summary: Add lecture bookmark
+      description: Adds a timestamped bookmark to an enrolled lecture. Repeating the same timestamp returns the
+        existing bookmark.
+      tags:
+      - Enrollment & Progress
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - timestamp_seconds
+              properties:
+                timestamp_seconds:
+                  type: integer
+                  minimum: 0
+      responses:
+        '201':
+          description: Bookmark created.
+        '200':
+          description: Bookmark already existed.
+        '400':
+          description: Invalid timestamp or timestamp exceeds lecture duration.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Lecture is not in a course enrolled by this Student.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /assignments:
+    post:
+      operationId: createAssignment
+      summary: Create an assignment
+      description: Only the course-owning Instructor creates an assignment. File upload policy remains
+        disabled pending approval of file limits and retention.
+      tags:
+      - Assignments & Quizzes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignmentCreateRequest'
+      responses:
+        '201':
+          description: Assignment created.
+        '400':
+          description: Invalid assignment data.
+        '403':
+          description: Course-owning Instructor role and course ownership required.
+        '404':
+          description: Course not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /assignments/me:
+    get:
+      operationId: listMyAssignments
+      summary: List assignments for the current Student
+      description: Returns assignments belonging to courses in which the Student is enrolled.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/Page'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Student assignments and pagination.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /courses/{courseId}/assignments:
+    get:
+      operationId: listCourseAssignments
+      summary: List assignments for a course
+      description: Student must be enrolled; Instructor must own the course; Admin may access any course in the
+        tenant.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Course assignments.
+        '403':
+          description: Course ownership or enrollment required.
+        '404':
+          description: Course not found or unavailable.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /assignments/{id}:
+    get:
+      operationId: getAssignment
+      summary: Get assignment details
+      description: Student must be enrolled. Student response includes their latest submission summary, if present;
+        storage object keys are never returned.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Assignment details.
+        '403':
+          description: Permission denied.
+        '404':
+          description: Assignment not found or unavailable.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /assignments/{id}/submit:
+    post:
+      operationId: submitAssignment
+      summary: Submit an assignment file
+      description: Reserved for private file submission. The endpoint currently returns UPLOAD_POLICY_NOT_APPROVED
+        until approved file extensions, maximum size, storage controls and retention rules are defined. It does
+        not accept client-supplied object keys.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '409':
+          description: Uploads are disabled until the upload policy is approved.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '404':
+          description: Assignment not found or Student is not enrolled.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /assignments/{id}/submissions:
+    get:
+      operationId: listAssignmentSubmissions
+      summary: List assignment submissions for grading
+      description: Instructor must own the assignment course; Admin may access any course in the tenant. Private
+        storage object keys are omitted.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Submissions for the assignment.
+        '403':
+          description: Course-owning Instructor or authorized Admin required.
+        '404':
+          description: Assignment not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /submissions/{id}/grade:
+    put:
+      operationId: gradeAssignmentSubmission
+      summary: Grade an assignment submission
+      description: Instructor grades a submission for an owned course or Admin grades any tenant course. Grade is
+        between 0 and 999.99; feedback is optional.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignmentGradeRequest'
+      responses:
+        '200':
+          description: Submission graded.
+        '400':
+          description: Invalid grade or feedback.
+        '403':
+          description: Course-owning Instructor or Admin required by the PRD role matrix.
+        '404':
+          description: Submission not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /quizzes:
+    post:
+      operationId: createQuiz
+      summary: Create a manual quiz
+      description: Only the course-owning Instructor creates a manual quiz in a course module. MCQ has exactly one correct option; multi-select
+        uses exact-set scoring; non-empty short answers remain pending for Instructor review. Admin AI-quiz approval is a separate PRD capability for the later AI workflow.
+      tags:
+      - Assignments & Quizzes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizCreateRequest'
+      responses:
+        '201':
+          description: Quiz and questions created.
+        '400':
+          description: Invalid quiz or question configuration.
+        '403':
+          description: Course-owning Instructor required to create a manual quiz.
+        '404':
+          description: Module not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /courses/{courseId}/quizzes:
+    get:
+      operationId: listCourseQuizzes
+      summary: List quizzes for a course
+      description: Enrolled Students and Admins see published quizzes only. Course-owning Instructors can see all quizzes in their own courses.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - name: courseId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Course quizzes.
+        '403':
+          description: Course ownership or enrollment required.
+        '404':
+          description: Course not found or unavailable.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /quizzes/me/attempts:
+    get:
+      operationId: listMyQuizAttempts
+      summary: List current Student quiz attempts
+      tags:
+      - Assignments & Quizzes
+      responses:
+        '200':
+          description: Recent quiz attempts for the current Student.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Student role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /quizzes/{id}:
+    get:
+      operationId: getQuiz
+      summary: Get a quiz
+      description: Enrolled Students must be enrolled and can view published quizzes without answer keys. Course-owning Instructors can view their own quiz drafts and answer keys. Admins can inspect published quiz content without manual answer keys or unpublished drafts.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Quiz questions and options.
+        '403':
+          description: Course owner or enrollment required.
+        '404':
+          description: Quiz not found or unavailable.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /quizzes/{id}/attempt:
+    post:
+      operationId: startQuizAttempt
+      summary: Start a quiz attempt
+      description: Starts a persistent attempt for a Student enrolled in the quiz course. Only published quizzes
+        can be attempted.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '201':
+          description: Quiz attempt started.
+        '403':
+          description: Student role required.
+        '404':
+          description: Published quiz not found or Student is not enrolled.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /quizzes/{id}/reviews:
+    get:
+      operationId: listPendingQuizReviews
+      summary: List pending short-answer reviews
+      description: Only the course-owning Instructor sees pending written answers for that course.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Short answers waiting for manual grading.
+        '403':
+          description: Course-owning Instructor required to inspect pending short answers.
+        '404':
+          description: Quiz not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /attempts/{id}:
+    get:
+      operationId: getQuizAttempt
+      summary: Get a quiz attempt result
+      description: Student may access only their own attempt. The course-owning Instructor may inspect attempts for that course.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Attempt status, answers and awarded points.
+        '403':
+          description: Course-owning Instructor or attempt owner required.
+        '404':
+          description: Attempt not found or unavailable.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /attempts/{id}/submit:
+    post:
+      operationId: submitQuizAttempt
+      summary: Submit quiz answers
+      description: Objective questions are auto-graded on exact option-set matches. Non-empty short answers remain
+        pending until instructor review. Attempt submission is transactional and cannot be repeated.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizAttemptSubmitRequest'
+      responses:
+        '200':
+          description: Attempt submitted and objective answers graded.
+        '400':
+          description: Invalid question or answer option.
+        '403':
+          description: Student role required.
+        '404':
+          description: Attempt not found.
+        '409':
+          description: Attempt was already submitted.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /quiz-answers/{id}/review:
+    put:
+      operationId: reviewQuizAnswer
+      summary: Grade a short-answer response
+      description: Only the course-owning Instructor awards points between zero and the question's maximum. The PRD
+        does not define short-answer scoring; the current implementation uses pending manual review for non-empty answers.
+        The attempt is marked reviewed when all non-empty short answers have been reviewed.
+      tags:
+      - Assignments & Quizzes
+      parameters:
+      - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizReviewRequest'
+      responses:
+        '200':
+          description: Short answer graded and attempt score updated.
+        '400':
+          description: Awarded points exceed the question maximum.
+        '403':
+          description: Course-owning Instructor required to review a short answer.
+        '404':
+          description: Answer not found.
+        '409':
+          description: Answer is already reviewed or the attempt is not submitted.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /certificates/me:
+    get:
+      summary: List the current student's certificates
+      description: Returns only certificates issued to the authenticated student. Certificates are automatically issued when the learner completes all lecture learning units in an approved course, using the documented course-level completion interpretation.
+      tags:
+      - Certificates
+      responses:
+        '200':
+          description: Student-owned certificate records.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - certificates
+                - certificate_issuance_enabled
+                properties:
+                  certificate_issuance_enabled:
+                    type: boolean
+                    description: True; automatic certificate issuance is enabled under the PRD-aligned course-completion interpretation.
+                  certificates:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - id
+                      - verification_id
+                      - course_id
+                      - course_title
+                      - issued_at
+                      - download_url
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        verification_id:
+                          type: string
+                          format: uuid
+                          description: The certificate's unique UUID identifier.
+                        course_id:
+                          type: string
+                          format: uuid
+                        course_title:
+                          type: string
+                        issued_at:
+                          type: string
+                          format: date-time
+                        download_url:
+                          type: string
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /certificates/{id}/download:
+    get:
+      summary: Download a certificate PDF
+      description: Generates the PDF from the stored certificate record. Only the certificate owner can download
+        it; private object storage is not enabled in this phase.
+      tags:
+      - Certificates
+      parameters:
+      - name: id
+        in: path
+        required: true
+        description: Certificate UUID.
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Certificate PDF.
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Certificate does not exist or belongs to another user.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /recommendations/me:
+    get:
+      summary: Get rule-based course recommendations
+      description: Uses fully reviewed quiz attempts. It finds the learner's lowest average-scoring course, then
+        recommends up to three approved, free, not-yet-enrolled courses in the same category. Results are deterministic
+        and refreshed on each request.
+      tags:
+      - Recommendations & Gamification
+      responses:
+        '200':
+          description: Deterministic course recommendations and the source course performance.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - source_course
+                - recommendations
+                properties:
+                  source_course:
+                    type: object
+                    nullable: true
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                      title:
+                        type: string
+                      average_quiz_percent:
+                        type: number
+                        minimum: 0
+                        maximum: 100
+                  recommendations:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - id
+                      - course_id
+                      - course_title
+                      - reason
+                      - score
+                      - created_at
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        course_id:
+                          type: string
+                          format: uuid
+                        course_title:
+                          type: string
+                        reason:
+                          type: string
+                        score:
+                          type: number
+                          minimum: 0
+                          maximum: 100
+                          nullable: true
+                        created_at:
+                          type: string
+                          format: date-time
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /users/me/badges:
+    get:
+      summary: Get earned badges
+      description: Lists the current student's earned milestones. The catalog contains first course completion,
+        a seven-day learning streak and a perfect fully reviewed quiz.
+      tags:
+      - Recommendations & Gamification
+      responses:
+        '200':
+          description: Badges earned by the current student.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - badges
+                properties:
+                  badges:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - id
+                      - name
+                      - earned_at
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        name:
+                          type: string
+                        description:
+                          type: string
+                          nullable: true
+                        icon_object_key:
+                          type: string
+                          nullable: true
+                        earned_at:
+                          type: string
+                          format: date-time
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /users/me/streak:
+    get:
+      summary: Get the current and longest learning streak
+      description: A meaningful server-validated learning action counts once per UTC calendar day. The current streak
+        is zero after two or more inactive UTC dates; the longest streak is retained.
+      tags:
+      - Recommendations & Gamification
+      responses:
+        '200':
+          description: Current and longest streak summary.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - streak
+                properties:
+                  streak:
+                    type: object
+                    required:
+                    - current_streak
+                    - longest_streak
+                    - last_active_date
+                    - timezone
+                    properties:
+                      current_streak:
+                        type: integer
+                        minimum: 0
+                      longest_streak:
+                        type: integer
+                        minimum: 0
+                      last_active_date:
+                        type: string
+                        format: date
+                        nullable: true
+                      timezone:
+                        type: string
+                        enum:
+                        - UTC
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /admin/users:
+    get:
+      summary: List and search users
+      description: Returns users and role assignments in the authenticated Admin tenant only.
+      tags:
+      - Admin
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 120
+      - name: role
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - student
+          - instructor
+          - admin
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - active
+          - suspended
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Paginated users.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserListResponse'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Admin role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: listAdminUsers
+  /admin/users/{id}/role:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    put:
+      summary: Assign or revoke a user role
+      description: Admin only. Role changes are tenant-scoped and audited. A user must retain at least one role,
+        and the final active Admin role cannot be revoked.
+      tags:
+      - Admin
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminRoleUpdateRequest'
+      responses:
+        '200':
+          description: Role assignment updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminRoleUpdateResponse'
+        '400':
+          description: Invalid role action.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Admin role required.
+        '404':
+          description: User not found in this tenant.
+        '409':
+          description: Role removal would leave the user without a role or remove the final active Admin.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: updateAdminUserRole
+  /admin/users/{id}/suspend:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    put:
+      summary: Suspend or reactivate a user
+      description: Admin only. Suspension revokes active refresh sessions. The final active Admin cannot be suspended.
+        Reactivation does not restore revoked sessions.
+      tags:
+      - Admin
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUserStatusRequest'
+      responses:
+        '200':
+          description: User status updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserStatusResponse'
+        '400':
+          description: Invalid status.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Admin role required.
+        '404':
+          description: User not found in this tenant.
+        '409':
+          description: The final active Admin cannot be suspended.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: setAdminUserSuspension
+  /admin/courses/pending:
+    get:
+      summary: List courses awaiting approval
+      description: Tenant-scoped Admin queue.
+      tags:
+      - Admin
+      security:
+      - bearerAuth: []
+      parameters:
+      - *id003
+      - *id004
+      responses:
+        '200':
+          description: Pending courses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingCourseListResponse'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Admin role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: listPendingCourses
+  /admin/analytics/overview:
+    get:
+      summary: Get platform analytics overview
+      description: Admin-only endpoint reserved for approved platform metrics. It returns ANALYTICS_DEFINITION_PENDING
+        until GAP-09 formulas, reporting window, timezone and denominators are approved. No synthetic values are
+        returned.
+      tags:
+      - Admin
+      security:
+      - bearerAuth: []
+      responses:
+        '503':
+          description: Analytics definitions are pending (GAP-09), or Redis-backed request protection is unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Admin role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+      operationId: getAdminAnalyticsOverview
+  /instructor/courses:
+    get:
+      summary: List managed courses
+      description: Returns courses owned by the authenticated Instructor. Admin receives all courses in the current
+        tenant.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 120
+      - name: category
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 80
+      - name: difficulty
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+      - *id003
+      - *id004
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - newest
+          - title_asc
+          - title_desc
+          default: newest
+      responses:
+        '200':
+          description: Managed courses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagedCourseListResponse'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Instructor or Admin role required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: listManagedCourses
+  /instructor/courses/{id}:
+    parameters:
+    - *id001
+    get:
+      summary: Get a managed course and curriculum
+      description: Instructor owner or Admin can read a course including its pending/rejected status and lesson
+        metadata.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Managed course detail.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseDetailResponse'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course owner or Admin required.
+        '404':
+          description: Course not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: getManagedCourse
+  /modules/{id}:
+    parameters:
+    - *id005
+    patch:
+      summary: Update module metadata
+      description: Instructor course owner or Admin. Module ordering uses the dedicated reorder operation.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModuleUpdateRequest'
+      responses:
+        '200':
+          description: Module updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModuleUpdateResponse'
+        '400':
+          description: Invalid fields.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course-owning Instructor or Admin required to manage the module.
+        '404':
+          description: Module not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: updateCourseModule
+  /courses/{id}/modules/order:
+    parameters:
+    - *id001
+    put:
+      summary: Reorder all course modules
+      description: Provide every module ID in the new order exactly once. The update runs in a transaction.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderRequest'
+      responses:
+        '204':
+          description: Modules reordered.
+        '400':
+          description: IDs do not match the course modules.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course owner or Admin required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: reorderCourseModules
+  /lectures/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema: *id002
+    patch:
+      summary: Update lecture metadata
+      description: Instructor course owner or Admin. Private object keys are never accepted from the client. Lecture
+        ordering uses the dedicated reorder operation.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LectureUpdateRequest'
+      responses:
+        '200':
+          description: Lecture updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LectureUpdateResponse'
+        '400':
+          description: Invalid lecture metadata.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course owner or Admin required.
+        '404':
+          description: Lecture not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: updateCourseLecture
+  /modules/{id}/lectures/order:
+    parameters:
+    - *id005
+    put:
+      summary: Reorder all module lectures
+      description: Provide every lecture ID in the new order exactly once. The update runs in a transaction.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderRequest'
+      responses:
+        '204':
+          description: Lectures reordered.
+        '400':
+          description: IDs do not match the module lectures.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course owner or Admin required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+      operationId: reorderModuleLectures
+  /courses/{courseId}/announcements:
+    parameters:
+    - name: courseId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    get:
+      operationId: listCourseAnnouncements
+      summary: List announcements for an accessible course
+      description: Students must be enrolled in the approved course. Instructors can read their own course announcements
+        and Admins can read tenant courses.
+      tags:
+      - Communication
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Paginated course announcements.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnnouncementList'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access denied.
+        '404':
+          description: Course unavailable to this account.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+    post:
+      operationId: publishCourseAnnouncement
+      summary: Publish a course announcement
+      description: Only the course-owning Instructor can publish to an approved course, matching PRD FR-I6. Enrolled students receive
+        persistent in-app notifications in the same database transaction.
+      tags:
+      - Communication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnnouncementCreate'
+      responses:
+        '201':
+          description: Announcement published and enrolled students notified.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnnouncementCreateResponse'
+        '400':
+          description: Invalid announcement payload.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course-owning Instructor permission required.
+        '404':
+          description: Course not found.
+        '409':
+          description: Course is not approved for announcements.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /courses/{courseId}/discussions:
+    parameters:
+    - name: courseId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    get:
+      operationId: listCourseDiscussionThreads
+      summary: List discussion threads for an accessible course
+      description: Students must be enrolled in the approved course. The course instructor and tenant Admin can access their permitted courses.
+      tags:
+      - Communication
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Paginated discussion threads.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscussionThreadList'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access denied.
+        '404':
+          description: Course unavailable to this account.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+    post:
+      operationId: createCourseDiscussionThread
+      summary: Create a discussion thread with its initial post
+      description: The thread and initial root post are created in one transaction. Students must be enrolled in the approved course, and instructors may post only in their own course. Tenant Admins have read-only access; moderation is handled separately under GAP-04.
+      tags:
+      - Communication
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DiscussionThreadCreate'
+      responses:
+        '201':
+          description: Discussion thread and initial post created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscussionThreadCreateResponse'
+        '400':
+          description: Invalid discussion payload.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access denied.
+        '404':
+          description: Course unavailable to this account.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /courses/{courseId}/discussions/{threadId}:
+    parameters:
+    - name: courseId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: threadId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    get:
+      operationId: getCourseDiscussionThread
+      summary: Get one discussion thread and its chronological posts
+      description: Every post includes parent_post_id. Replies can reference a parent post only within the same tenant and discussion thread.
+      tags:
+      - Communication
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Thread details and a page of posts.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscussionThreadDetail'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access denied.
+        '404':
+          description: Course or thread unavailable to this account.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /courses/{courseId}/discussions/{threadId}/posts:
+    parameters:
+    - name: courseId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: threadId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    post:
+      operationId: createDiscussionReply
+      summary: Add a nested reply to a discussion post
+      description: parent_post_id is required and must identify a post in this same tenant and discussion thread. Students must be enrolled, and instructors may reply only in their own course. Admins have read-only access; the database enforces same-thread parentage.
+      tags:
+      - Communication
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DiscussionReplyCreate'
+      responses:
+        '201':
+          description: Reply created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscussionPostCreateResponse'
+        '400':
+          description: Invalid reply payload.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access denied.
+        '404':
+          description: Course, thread or parent post unavailable to this account.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /courses/{courseId}/discussions/{threadId}/posts/{postId}/reports:
+    parameters:
+    - name: courseId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: threadId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    - name: postId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    post:
+      operationId: reportDiscussionPost
+      summary: Report a post or reply in an accessible course discussion
+      description: Enrolled students in approved courses and the owning instructor may report a visible post or reply. Reports are tenant-scoped and start with pending status. Admins do not submit reports through this endpoint.
+      tags:
+      - Communication
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DiscussionPostReportCreate'
+      responses:
+        '201':
+          description: Report created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscussionPostReportCreateResponse'
+        '400':
+          description: Invalid report reason or resource identifier.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Only an enrolled Student or owning Instructor may report course content.
+        '404':
+          description: Course or post unavailable to this account.
+        '409':
+          description: The post has already been hidden by a moderator.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /admin/moderation/flagged-posts:
+    get:
+      operationId: listAdminFlaggedPosts
+      summary: List reported forum posts for tenant-wide Admin moderation
+      description: PRD endpoint for Admin moderation. Returns reports across the authenticated tenant; instructors use the role-scoped /moderation/reports endpoint to see their own courses only.
+      tags:
+      - Admin
+      - Moderation
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum: [pending, resolved, dismissed]
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Paginated tenant-wide moderation reports.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentReportList'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Admin access required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /moderation/reports:
+    get:
+      operationId: listModerationReports
+      summary: List reports for courses the moderator may manage
+      description: Instructors see reports for their own courses only. Admins see reports across the tenant. Results are private and paginated.
+      tags:
+      - Moderation
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum: [pending, resolved, dismissed]
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Paginated moderation reports.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentReportList'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Instructor or Admin access required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /moderation/reports/{reportId}:
+    parameters:
+    - name: reportId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    patch:
+      operationId: reviewContentReport
+      summary: Resolve or dismiss a pending content report
+      description: The owning Instructor may review reports for their own courses. Admins may review any report in the tenant. Resolving a report soft-hides its post or reply; dismissing leaves visible content unchanged. A report can be reviewed only once.
+      tags:
+      - Moderation
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerationReportReview'
+      responses:
+        '200':
+          description: Report review recorded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentReportReviewResponse'
+        '400':
+          description: Invalid review decision or resolution note.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Instructor may review only reports for their own courses.
+        '404':
+          description: Report not found in this tenant.
+        '409':
+          description: Report has already been reviewed.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /notifications/me:
+    get:
+      operationId: listMyNotifications
+      summary: List the current user's notifications
+      tags:
+      - Communication
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - all
+          - read
+          - unread
+          default: all
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Current user's non-dismissed notifications and unread count.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationList'
+        '401':
+          description: Authentication required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /notifications/{id}/read:
+    parameters:
+    - $ref: '#/components/parameters/ResourceId'
+    patch:
+      operationId: markNotificationRead
+      summary: Mark one notification as read
+      tags:
+      - Communication
+      responses:
+        '200':
+          description: Notification read state.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - id
+                - is_read
+                - read_at
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  is_read:
+                    type: boolean
+                    enum:
+                    - true
+                  read_at:
+                    type: string
+                    format: date-time
+                    nullable: true
+        '401':
+          description: Authentication required.
+        '404':
+          description: Notification not found for the current user.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /notifications/read-all:
+    post:
+      operationId: markAllNotificationsRead
+      summary: Mark all non-dismissed notifications as read
+      tags:
+      - Communication
+      responses:
+        '200':
+          description: Number of notifications updated.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - updated_count
+                - read_at
+                properties:
+                  updated_count:
+                    type: integer
+                    minimum: 0
+                  read_at:
+                    type: string
+                    format: date-time
+        '401':
+          description: Authentication required.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /notifications/{id}:
+    parameters:
+    - $ref: '#/components/parameters/ResourceId'
+    delete:
+      operationId: dismissNotification
+      summary: Dismiss one notification
+      description: Dismissal is a soft state change; the notification is retained for integrity and audit purposes.
+      tags:
+      - Communication
+      responses:
+        '200':
+          description: Notification dismissed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - id
+                - dismissed
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  dismissed:
+                    type: boolean
+                    enum:
+                    - true
+        '401':
+          description: Authentication required.
+        '404':
+          description: Notification not found for the current user.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          $ref: '#/components/responses/RateLimitUnavailable'
+  /courses/{courseId}/analytics:
+    parameters:
+    - name: courseId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    get:
+      summary: Get instructor course analytics
+      description: Instructor course-owner or Admin endpoint reserved for approved course metrics. It returns ANALYTICS_DEFINITION_PENDING
+        until GAP-09 formulas, reporting window, timezone and denominators are approved. No synthetic values are
+        returned.
+      tags:
+      - Courses
+      security:
+      - bearerAuth: []
+      responses:
+        '503':
+          description: Analytics definitions are pending (GAP-09), or Redis-backed request protection is unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course instructor ownership or Admin role required.
+        '404':
+          description: Course not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+      operationId: getCourseAnalytics
+  /ai/lectures/{lectureId}/summary:
+    post:
+      operationId: summarizeAiLecture
+      summary: Generate a summary from an accessible lecture transcript
+      description: The authenticated Student must be enrolled in the approved course or the Instructor must own it. Express derives course and module scope from the lecture record and creates trusted service context. Returns no_context with empty key points and citations when the lecture has no indexed transcript. Provider calls remain disabled when AI safety configuration is unavailable.
+      tags: [AI Learning Tools]
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: lectureId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        '200':
+          description: Summary generated or no indexed transcript context was available.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LectureSummaryResponse'
+        '400':
+          description: Invalid request body.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course enrollment or Instructor ownership is not authorized.
+        '404':
+          description: Lecture not found in the current tenant.
+        '429':
+          description: The AI service quota safety limit or authenticated API rate limit was reached.
+        '503':
+          description: The private AI service, retrieval, quota state or request protection is unavailable.
+  /ai/modules/{moduleId}/flashcards:
+    post:
+      operationId: generateAiModuleFlashcards
+      summary: Generate or retrieve saved flashcards for an accessible module
+      description: The authenticated Student must be enrolled in the approved course or the Instructor must own it. Express derives course scope from the module record and creates trusted service context. Generation is bounded to 1–30 cards and persisted by the private AI service.
+      tags: [AI Learning Tools]
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: moduleId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FlashcardGenerationRequest'
+      responses:
+        '200':
+          description: Previously saved or newly generated flashcards.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FlashcardGenerationResponse'
+        '400':
+          description: Invalid flashcard count or request body.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course enrollment or Instructor ownership is not authorized.
+        '404':
+          description: Module or indexed source material not found.
+        '429':
+          description: The AI service quota safety limit or authenticated API rate limit was reached.
+        '503':
+          description: The private AI service, retrieval, quota state or request protection is unavailable.
+  /ai/modules/{moduleId}/mastery:
+    post:
+      operationId: getAiModuleMastery
+      summary: Calculate the authenticated learner's mastery for one module
+      description: Student-only and explicitly user-triggered. Express derives tenant, learner, course and module scope from the authenticated session and module record. The private adaptation service applies the existing GAP-06 finalized-answer formula. No eligible evidence returns mastery_percent null and assessment_status not_assessed; it is not represented as zero. No automatic refresh or background recalculation is scheduled.
+      tags: [AI Adaptation]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        '200':
+          description: Module mastery and advisory mode/difficulty recommendations.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModuleMasteryResponse'
+        '400':
+          description: Invalid module identifier or request body.
+        '401':
+          description: Authentication required.
+        '403':
+          description: An enrolled Student in the approved course is required; Instructor and Admin roles are denied.
+        '404':
+          description: Module not found in the current tenant.
+        '429':
+          description: Authenticated API rate limit was reached.
+        '503':
+          description: The private adaptation service or database is unavailable.
+  /ai/courses/{courseId}/embedding-recommendations:
+    post:
+      operationId: getAiEmbeddingRecommendations
+      summary: Find related approved free course modules using existing embeddings
+      description: Student-only and explicitly user-triggered. Express derives trusted tenant and learner scope from the authenticated session and verifies enrollment in the approved source course. The private adaptation service uses existing indexed vectors and finalized GAP-06 mastery evidence; it does not generate embeddings or call a model provider. Already-enrolled and paid courses are excluded. A learner with no assessed module evidence receives not_assessed with no candidates.
+      tags: [AI Adaptation]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmbeddingRecommendationsRequest'
+      responses:
+        '200':
+          description: Related course modules or a grounded no-result status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmbeddingRecommendationsResponse'
+        '400':
+          description: Invalid course identifier or top_k value.
+        '401':
+          description: Authentication required.
+        '403':
+          description: An enrolled Student in the approved source course is required; Instructor and Admin roles are denied.
+        '404':
+          description: Source course not found in the current tenant.
+        '429':
+          description: Authenticated API rate limit was reached.
+        '503':
+          description: The private adaptation service or database is unavailable.
+  /ai/lectures/{lectureId}/quiz-drafts:
+    post:
+      operationId: generateAiLectureQuizDraft
+      summary: Generate an unpublished AI quiz draft for Instructor review
+      description: Only the owning Instructor can request a draft from an accessible lecture. The private service persists the generated quiz and questions in the LMS with is_published false and is_ai_generated true. The response includes the saved quiz ID and question review content. This API does not expose edit, approval or publication operations for generated drafts; the operation never publishes, approves or grades the quiz. Admin and Student roles are denied.
+      tags: [AI Learning Tools]
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: lectureId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizDraftGenerationRequest'
+      responses:
+        '201':
+          description: Unpublished AI-generated quiz record and questions created and stored for read-only Instructor review; no edit or publish operation is exposed by this endpoint.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizDraftGenerationResponse'
+        '400':
+          description: Invalid question count or request body.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Owning Instructor role and course permission are required.
+        '404':
+          description: Lecture or indexed source material not found.
+        '429':
+          description: The AI service quota safety limit or authenticated API rate limit was reached.
+        '503':
+          description: The private AI service, retrieval, quota state or request protection is unavailable.
+  /ai/chat/sessions:
+    get:
+      summary: List the current user's AI Tutor sessions for a course
+      description: Returns only sessions owned by the authenticated user in the current tenant and authorized course. FastAPI remains private; Express reads the scoped session history from the shared database.
+      tags: [AI Tutor]
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: course_id
+        in: query
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: The current user's recent sessions for the course.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorSessionListResponse'
+        '400':
+          description: Invalid course identifier.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access is not authorized.
+        '404':
+          description: Course not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          description: AI proxy dependencies or request protection are unavailable.
+      operationId: listAiTutorSessions
+    post:
+      summary: Create an AI Tutor session
+      description: Creates a course-scoped Tutor session for the authenticated enrolled Student or owning Instructor. Tenant, user and role context are derived by Express and are never accepted from the browser.
+      tags: [AI Tutor]
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TutorSessionCreateRequest'
+      responses:
+        '201':
+          description: Tutor session created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorSessionCreateResponse'
+        '400':
+          description: Invalid request.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access or role is not authorized.
+        '404':
+          description: Course not found.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          description: The private AI service or request protection is unavailable.
+      operationId: createAiTutorSession
+  /ai/chat/sessions/{sessionId}:
+    get:
+      summary: Get an AI Tutor session and recent messages
+      description: Returns up to 200 messages from a session owned by the authenticated user in the current tenant. The course access check is repeated before history is returned.
+      tags: [AI Tutor]
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: The scoped session and recent conversation messages.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorSessionDetailResponse'
+        '400':
+          description: Invalid session identifier.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access is not authorized.
+        '404':
+          description: Session not found or not owned by this user.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+      operationId: getAiTutorSession
+  /ai/chat/sessions/{sessionId}/messages:
+    post:
+      summary: Send a message to an AI Tutor session
+      description: Sends a bounded message to the private FastAPI Tutor service. Express derives tenant, user, role, course and request context and validates optional module/lecture scope. Citations are returned when retrieval provides source evidence.
+      tags: [AI Tutor]
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TutorMessageRequest'
+      responses:
+        '200':
+          description: Tutor response with source citations and optional advisory explanation mode.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorMessageResponse'
+        '400':
+          description: Invalid message or resource scope.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access is not authorized.
+        '404':
+          description: Session or selected course resource not found.
+        '429':
+          description: The AI service quota safety limit or authenticated API rate limit was reached.
+        '503':
+          description: AI service, retrieval, quota state or request protection is unavailable.
+      operationId: sendAiTutorMessage
+  /ai/chat/sessions/{sessionId}/mode:
+    put:
+      summary: Update the explanation mode for an AI Tutor session
+      description: Updates the authenticated user's session mode. Any mastery-derived suggestion remains advisory and does not override the explicitly selected mode.
+      tags: [AI Tutor]
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TutorModeUpdateRequest'
+      responses:
+        '200':
+          description: Updated explanation mode.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TutorModeUpdateResponse'
+        '400':
+          description: Invalid mode.
+        '401':
+          description: Authentication required.
+        '403':
+          description: Course access is not authorized.
+        '404':
+          description: Session not found or not owned by this user.
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '503':
+          description: The private AI service or request protection is unavailable.
+      operationId: setAiTutorMode
+  /health:
+    get:
+      summary: Check API liveness
+      description: Confirms that the HTTP application is responding. This check does not depend on PostgreSQL or Redis.
+      tags:
+      - Health
+      security: []
+      responses:
+        '200':
+          description: The API process is responding.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                - service
+                - timestamp
+                - requestId
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+                  service:
+                    type: string
+                    example: vertexlearn-ai-api
+                  timestamp:
+                    type: string
+                    format: date-time
+                  requestId:
+                    type: string
+                    format: uuid
+  /ready:
+    get:
+      summary: Check API readiness
+      description: Checks PostgreSQL and Redis connectivity. Returns 503 when either dependency is unavailable.
+      tags:
+      - Health
+      security: []
+      responses:
+        '200':
+          description: PostgreSQL and Redis are both reachable.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                - dependencies
+                - requestId
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ready
+                  dependencies:
+                    type: object
+                    required:
+                    - postgres
+                    - redis
+                    properties:
+                      postgres:
+                        type: string
+                        enum:
+                        - ok
+                      redis:
+                        type: string
+                        enum:
+                        - ok
+                  requestId:
+                    type: string
+                    format: uuid
+        '503':
+          description: PostgreSQL or Redis is unavailable; readiness fails closed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                - dependencies
+                - requestId
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - not_ready
+                  dependencies:
+                    type: object
+                    required:
+                    - postgres
+                    - redis
+                    properties:
+                      postgres:
+                        type: string
+                        enum:
+                        - ok
+                        - unavailable
+                      redis:
+                        type: string
+                        enum:
+                        - ok
+                        - unavailable
+                  requestId:
+                    type: string
+                    format: uuid
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Short-lived access token.
+    refreshCookie:
+      type: apiKey
+      in: cookie
+      name: vertexlearn_refresh
+      description: HttpOnly refresh cookie. SameSite=Lax locally; SameSite=None and Secure in production.
+  parameters:
+    ResourceId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 20
+  schemas:
+    LectureSummaryResponse:
+      type: object
+      additionalProperties: false
+      required: [status, lecture_id, lecture_title, key_points, citations]
+      properties:
+        status:
+          type: string
+          enum: [completed, no_context]
+        lecture_id:
+          type: string
+          format: uuid
+        lecture_title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        key_points:
+          type: array
+          maxItems: 12
+          items:
+            type: string
+        citations:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/LearningToolCitation'
+    LearningToolCitation:
+      type: object
+      additionalProperties: false
+      required: [chunk_id, lecture_id, lecture_title]
+      properties:
+        chunk_id:
+          type: string
+          format: uuid
+        lecture_id:
+          type: string
+          format: uuid
+        lecture_title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        timestamp_seconds:
+          type: integer
+          minimum: 0
+          nullable: true
+        page_number:
+          type: integer
+          minimum: 1
+          nullable: true
+    FlashcardGenerationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        card_count:
+          type: integer
+          minimum: 1
+          maximum: 30
+          default: 10
+    FlashcardGenerationResponse:
+      type: object
+      additionalProperties: false
+      required: [module_id, generation_id, cards, reused_existing_generation]
+      properties:
+        module_id:
+          type: string
+          format: uuid
+        generation_id:
+          type: string
+          format: uuid
+        cards:
+          type: array
+          minItems: 1
+          maxItems: 30
+          items:
+            type: object
+            additionalProperties: false
+            required: [question, answer]
+            properties:
+              question:
+                type: string
+                minLength: 1
+                maxLength: 1000
+              answer:
+                type: string
+                minLength: 1
+                maxLength: 3000
+        reused_existing_generation:
+          type: boolean
+    QuizDraftGenerationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        question_count:
+          type: integer
+          minimum: 5
+          maximum: 10
+          default: 5
+    QuizDraftGenerationResponse:
+      type: object
+      additionalProperties: false
+      required: [quiz_id, status, is_published, questions]
+      properties:
+        quiz_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [review_required]
+        is_published:
+          type: boolean
+          enum: [false]
+        questions:
+          type: array
+          minItems: 5
+          maxItems: 10
+          items:
+            type: object
+            additionalProperties: false
+            required: [question, options, correct_option_indices, explanation]
+            properties:
+              question:
+                type: string
+                minLength: 1
+                maxLength: 1000
+              options:
+                type: array
+                minItems: 2
+                maxItems: 6
+                items:
+                  type: string
+                  minLength: 1
+              correct_option_indices:
+                type: array
+                minItems: 1
+                items:
+                  type: integer
+                  minimum: 0
+              explanation:
+                type: string
+                maxLength: 2000
+    ModuleMasteryResponse:
+      type: object
+      additionalProperties: false
+      required: [course_id, module_id, module_title, assessment_status, eligible_answer_count, correct_answer_count, mastery_percent, recommended_explanation_mode, recommended_quiz_difficulty]
+      properties:
+        course_id:
+          type: string
+          format: uuid
+        module_id:
+          type: string
+          format: uuid
+        module_title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        assessment_status:
+          type: string
+          enum: [assessed, not_assessed]
+        eligible_answer_count:
+          type: integer
+          minimum: 0
+        correct_answer_count:
+          type: integer
+          minimum: 0
+        mastery_percent:
+          type: number
+          minimum: 0
+          maximum: 100
+          nullable: true
+        recommended_explanation_mode:
+          $ref: '#/components/schemas/ExplanationMode'
+        recommended_quiz_difficulty:
+          $ref: '#/components/schemas/ExplanationMode'
+    EmbeddingRecommendationsRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        top_k:
+          type: integer
+          minimum: 1
+          maximum: 5
+          default: 3
+    EmbeddingRecommendationsResponse:
+      type: object
+      additionalProperties: false
+      required: [status, source_course_id, source_module_id, source_module_title, source_mastery_percent, recommendations]
+      properties:
+        status:
+          type: string
+          enum: [recommended, not_assessed, source_embeddings_missing, no_candidates]
+        source_course_id:
+          type: string
+          format: uuid
+        source_module_id:
+          type: string
+          format: uuid
+          nullable: true
+        source_module_title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          nullable: true
+        source_mastery_percent:
+          type: number
+          minimum: 0
+          maximum: 100
+          nullable: true
+        recommendations:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            additionalProperties: false
+            required: [course_id, course_title, module_id, module_title, similarity]
+            properties:
+              course_id:
+                type: string
+                format: uuid
+              course_title:
+                type: string
+                minLength: 1
+                maxLength: 200
+              module_id:
+                type: string
+                format: uuid
+              module_title:
+                type: string
+                minLength: 1
+                maxLength: 200
+              similarity:
+                type: number
+                minimum: -1
+                maximum: 1
+    ExplanationMode:
+      type: string
+      enum: [beginner, intermediate, advanced]
+    TutorSessionCreateRequest:
+      type: object
+      additionalProperties: false
+      required: [course_id]
+      properties:
+        course_id:
+          type: string
+          format: uuid
+        mode:
+          $ref: '#/components/schemas/ExplanationMode'
+          default: intermediate
+    TutorSessionCreateResponse:
+      type: object
+      required: [session]
+      properties:
+        session:
+          type: object
+          required: [session_id, mode]
+          properties:
+            session_id:
+              type: string
+              format: uuid
+            mode:
+              $ref: '#/components/schemas/ExplanationMode'
+    TutorSessionSummary:
+      type: object
+      required: [id, course_id, mode, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        mode:
+          $ref: '#/components/schemas/ExplanationMode'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    TutorSessionListResponse:
+      type: object
+      required: [sessions]
+      properties:
+        sessions:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/TutorSessionSummary'
+    TutorCitation:
+      type: object
+      required: [chunk_id, lecture_id, lecture_title]
+      properties:
+        chunk_id:
+          type: string
+          format: uuid
+        lecture_id:
+          type: string
+          format: uuid
+        lecture_title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        timestamp_seconds:
+          type: integer
+          minimum: 0
+          nullable: true
+        page_number:
+          type: integer
+          minimum: 1
+          nullable: true
+    TutorStoredMessage:
+      type: object
+      required: [id, role, content, citations, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/TutorCitation'
+        created_at:
+          type: string
+          format: date-time
+    TutorSessionDetailResponse:
+      type: object
+      required: [session, messages]
+      properties:
+        session:
+          $ref: '#/components/schemas/TutorSessionSummary'
+        messages:
+          type: array
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/TutorStoredMessage'
+    TutorMessageRequest:
+      type: object
+      additionalProperties: false
+      required: [message]
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        module_id:
+          type: string
+          format: uuid
+        lecture_id:
+          type: string
+          format: uuid
+    TutorMessageResponse:
+      type: object
+      required: [reply, sources, mode, no_context]
+      properties:
+        reply:
+          type: string
+          minLength: 1
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/TutorCitation'
+        mode:
+          $ref: '#/components/schemas/ExplanationMode'
+        no_context:
+          type: boolean
+        recommended_mode:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          nullable: true
+    TutorModeUpdateRequest:
+      type: object
+      additionalProperties: false
+      required: [mode]
+      properties:
+        mode:
+          $ref: '#/components/schemas/ExplanationMode'
+    TutorModeUpdateResponse:
+      type: object
+      required: [mode]
+      properties:
+        mode:
+          $ref: '#/components/schemas/ExplanationMode'
+    AnnouncementCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - content
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 180
+        content:
+          type: string
+          minLength: 1
+          maxLength: 10000
+    AnnouncementItem:
+      type: object
+      required:
+      - id
+      - course_id
+      - title
+      - content
+      - posted_by
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        content:
+          type: string
+        posted_by:
+          type: object
+          required:
+          - id
+          - full_name
+          properties:
+            id:
+              type: string
+              format: uuid
+            full_name:
+              type: string
+        created_at:
+          type: string
+          format: date-time
+    AnnouncementList:
+      type: object
+      required:
+      - announcements
+      - pagination
+      properties:
+        announcements:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnnouncementItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    AnnouncementCreateResponse:
+      type: object
+      required:
+      - announcement
+      - notified_students
+      properties:
+        announcement:
+          $ref: '#/components/schemas/AnnouncementItem'
+        notified_students:
+          type: integer
+          minimum: 0
+    DiscussionPostReportCreate:
+      type: object
+      additionalProperties: false
+      required: [reason]
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    DiscussionPostReportCreateResponse:
+      type: object
+      required: [report]
+      properties:
+        report:
+          type: object
+          required: [id, course_id, thread_id, post_id, status, created_at]
+          properties:
+            id:
+              type: string
+              format: uuid
+            course_id:
+              type: string
+              format: uuid
+            thread_id:
+              type: string
+              format: uuid
+            post_id:
+              type: string
+              format: uuid
+            status:
+              type: string
+              enum: [pending]
+            created_at:
+              type: string
+              format: date-time
+    ModerationReportReview:
+      type: object
+      additionalProperties: false
+      required: [decision]
+      properties:
+        decision:
+          type: string
+          enum: [resolve, dismiss]
+        resolution_note:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    ContentReportItem:
+      type: object
+      required: [id, course, thread, post, reporter, reason, status, reviewer_id, reviewed_at, resolution_note, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        course:
+          type: object
+          required: [id, title]
+          properties:
+            id:
+              type: string
+              format: uuid
+            title:
+              type: string
+        thread:
+          type: object
+          required: [id, title]
+          properties:
+            id:
+              type: string
+              format: uuid
+            title:
+              type: string
+        post:
+          type: object
+          required: [id, content, is_hidden]
+          properties:
+            id:
+              type: string
+              format: uuid
+            content:
+              type: string
+            is_hidden:
+              type: boolean
+        reporter:
+          $ref: '#/components/schemas/DiscussionAuthor'
+        reason:
+          type: string
+        status:
+          type: string
+          enum: [pending, resolved, dismissed]
+        reviewer_id:
+          type: string
+          format: uuid
+          nullable: true
+        reviewed_at:
+          type: string
+          format: date-time
+          nullable: true
+        resolution_note:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+    ContentReportList:
+      type: object
+      required: [reports, pagination]
+      properties:
+        reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContentReportItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    ContentReportReviewResponse:
+      type: object
+      required: [report]
+      properties:
+        report:
+          type: object
+          required: [id, status, reviewer_id, reviewed_at, resolution_note, post_hidden]
+          properties:
+            id:
+              type: string
+              format: uuid
+            status:
+              type: string
+              enum: [resolved, dismissed]
+            reviewer_id:
+              type: string
+              format: uuid
+            reviewed_at:
+              type: string
+              format: date-time
+            resolution_note:
+              type: string
+              nullable: true
+            post_hidden:
+              type: boolean
+    DiscussionThreadCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - content
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 200
+        content:
+          type: string
+          minLength: 1
+          maxLength: 10000
+    DiscussionReplyCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - content
+      - parent_post_id
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        parent_post_id:
+          type: string
+          format: uuid
+    DiscussionAuthor:
+      type: object
+      required:
+      - id
+      - full_name
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+    DiscussionThreadItem:
+      type: object
+      required:
+      - id
+      - course_id
+      - title
+      - created_by
+      - post_count
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        created_by:
+          $ref: '#/components/schemas/DiscussionAuthor'
+        post_count:
+          type: integer
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+    DiscussionPostItem:
+      type: object
+      required:
+      - id
+      - parent_post_id
+      - content
+      - author
+      - created_at
+      - is_hidden
+      properties:
+        id:
+          type: string
+          format: uuid
+        parent_post_id:
+          type: string
+          format: uuid
+          nullable: true
+        content:
+          type: string
+        is_hidden:
+          type: boolean
+        author:
+          $ref: '#/components/schemas/DiscussionAuthor'
+        created_at:
+          type: string
+          format: date-time
+    DiscussionThreadList:
+      type: object
+      required:
+      - threads
+      - pagination
+      properties:
+        threads:
+          type: array
+          items:
+            $ref: '#/components/schemas/DiscussionThreadItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    DiscussionThreadCreateResponse:
+      type: object
+      required:
+      - thread
+      - initial_post
+      properties:
+        thread:
+          $ref: '#/components/schemas/DiscussionThreadItem'
+        initial_post:
+          $ref: '#/components/schemas/DiscussionPostItem'
+    DiscussionThreadDetail:
+      type: object
+      required:
+      - thread
+      - posts
+      - pagination
+      properties:
+        thread:
+          $ref: '#/components/schemas/DiscussionThreadItem'
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/DiscussionPostItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    DiscussionPostCreateResponse:
+      type: object
+      required:
+      - post
+      properties:
+        post:
+          $ref: '#/components/schemas/DiscussionPostItem'
+    NotificationItem:
+      type: object
+      required:
+      - id
+      - title
+      - body
+      - is_read
+      - read_at
+      - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        body:
+          type: string
+        is_read:
+          type: boolean
+        read_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+    NotificationList:
+      type: object
+      required:
+      - notifications
+      - unread_count
+      - pagination
+      properties:
+        notifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotificationItem'
+        unread_count:
+          type: integer
+          minimum: 0
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    ValidationError:
+      type: object
+      required:
+      - error
+      - requestId
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        error:
+          type: object
+          required:
+          - code
+          - message
+          properties:
+            code:
+              type: string
+              example: VALIDATION_ERROR
+            message:
+              type: string
+              example: The request contains invalid data.
+            details:
+              type: array
+              items:
+                type: object
+                required:
+                - field
+                - message
+                properties:
+                  field:
+                    type: string
+                    example: email
+                  message:
+                    type: string
+                    example: Invalid email address
+      example:
+        requestId: 2f31b4e5-fb13-4c6c-9224-a5dfba70fb9f
+        error:
+          code: VALIDATION_ERROR
+          message: The request contains invalid data.
+          details:
+          - field: email
+            message: Invalid email address
+    RegisterRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - full_name
+      - email
+      - password
+      properties:
+        full_name:
+          type: string
+          minLength: 2
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          maxLength: 180
+        password:
+          type: string
+          format: password
+          minLength: 12
+          maxLength: 72
+          description: Password is hashed with bcryptjs. The maximum is 72 UTF-8 bytes.
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 180
+        password:
+          type: string
+          format: password
+          maxLength: 72
+          description: Maximum of 72 UTF-8 bytes.
+    AuthUser:
+      type: object
+      required:
+      - id
+      - full_name
+      - email
+      - role
+      - roles
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        email:
+          type: string
+          format: email
+        avatar_url:
+          type: string
+          nullable: true
+        role:
+          type: string
+          enum:
+          - student
+          - instructor
+          - admin
+          description: Primary role for compatibility with the PRD; roles contains all assigned roles.
+        roles:
+          type: array
+          items:
+            type: string
+            enum:
+            - student
+            - instructor
+            - admin
+    AuthTokenResponse:
+      type: object
+      required:
+      - access_token
+      - token_type
+      - expires_in
+      - user
+      properties:
+        access_token:
+          type: string
+          description: Short-lived JWT. Keep in application memory; do not persist in localStorage.
+        token_type:
+          type: string
+          enum:
+          - Bearer
+        expires_in:
+          type: integer
+          description: Access-token lifetime in seconds.
+        user:
+          $ref: '#/components/schemas/AuthUser'
+    AiChatMessageRequest:
+      type: object
+      required:
+      - message
+      properties:
+        message:
+          type: string
+          example: Why does quicksort degrade to O(n^2) on sorted input?
+      example:
+        message: Why does quicksort degrade to O(n^2) on sorted input?
+    AiSource:
+      type: object
+      required:
+      - lecture_id
+      - lecture_title
+      - timestamp_seconds
+      properties:
+        lecture_id:
+          type: string
+          format: uuid
+        lecture_title:
+          type: string
+          example: Sorting Algorithms - Part 2
+        timestamp_seconds:
+          type: integer
+          format: int32
+          example: 842
+    AiChatMessageResponse:
+      type: object
+      required:
+      - reply
+      - sources
+      - mode
+      properties:
+        reply:
+          type: string
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/AiSource'
+        mode:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+      example:
+        reply: Because the pivot chosen (commonly the first or last element)...
+        sources:
+        - lecture_id: uuid
+          lecture_title: Sorting Algorithms - Part 2
+          timestamp_seconds: 842
+        mode: intermediate
+    GenericSuccess:
+      type: object
+      description: The PRD does not define a response schema for this endpoint. Define its exact payload during
+        backend implementation.
+    Pagination:
+      type: object
+      required:
+      - page
+      - limit
+      - total
+      - total_pages
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer
+    CourseCreateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+          maxLength: 80
+          nullable: true
+        difficulty:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          nullable: true
+        price:
+          type: number
+          minimum: 0
+          default: 0
+          maximum: 99999999.99
+    CourseUpdateRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+          maxLength: 80
+          nullable: true
+        difficulty:
+          type: string
+          enum:
+          - beginner
+          - intermediate
+          - advanced
+          nullable: true
+        price:
+          type: number
+          minimum: 0
+          maximum: 99999999.99
+      minProperties: 1
+    CourseListItem:
+      type: object
+      required:
+      - id
+      - title
+      - price
+      - pricing_tier
+      - instructor_name
+      - learner_count
+      - rating
+      - rating_count
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+        difficulty:
+          type: string
+          nullable: true
+        price:
+          type: number
+        pricing_tier:
+          type: string
+          enum:
+          - free
+          - paid
+        instructor_name:
+          type: string
+        learner_count:
+          type: integer
+        rating:
+          type: number
+          nullable: true
+          description: Average submitted student star rating, rounded to one decimal place; null when unrated.
+        rating_count:
+          type: integer
+          minimum: 0
+          description: Number of enrolled students who have submitted a rating.
+        created_at:
+          type: string
+          format: date-time
+    CourseListResponse:
+      type: object
+      required:
+      - courses
+      - pagination
+      properties:
+        courses:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseListItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    CourseRatingRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - rating
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Whole-star rating selected by the enrolled Student.
+    MyCourseRatingResponse:
+      type: object
+      required:
+      - my_rating
+      properties:
+        my_rating:
+          type: object
+          nullable: true
+          required:
+          - rating
+          - created_at
+          - updated_at
+          properties:
+            rating:
+              type: integer
+              minimum: 1
+              maximum: 5
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+    CourseRatingMutationResponse:
+      type: object
+      required:
+      - rating
+      - course_rating
+      properties:
+        rating:
+          type: object
+          required:
+          - value
+          - created_at
+          - updated_at
+          properties:
+            value:
+              type: integer
+              minimum: 1
+              maximum: 5
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+        course_rating:
+          type: object
+          required:
+          - average_rating
+          - rating_count
+          properties:
+            average_rating:
+              type: number
+              nullable: true
+            rating_count:
+              type: integer
+              minimum: 0
+    ManagedCourseListResponse:
+      type: object
+      required:
+      - courses
+      - pagination
+      properties:
+        courses:
+          type: array
+          items:
+            type: object
+            required:
+            - id
+            - title
+            - status
+            properties:
+              id:
+                type: string
+                format: uuid
+              title:
+                type: string
+              description:
+                type: string
+                nullable: true
+              category:
+                type: string
+                nullable: true
+              difficulty:
+                type: string
+                nullable: true
+              price:
+                type: number
+              status:
+                type: string
+                enum:
+                - pending
+                - approved
+                - rejected
+                - archived
+              instructor_id:
+                type: string
+                format: uuid
+              review_comment:
+                type: string
+                nullable: true
+              last_reviewed_at:
+                type: string
+                format: date-time
+                nullable: true
+              created_at:
+                type: string
+                format: date-time
+              updated_at:
+                type: string
+                format: date-time
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    CourseMutationResponse:
+      type: object
+      required:
+      - course
+      properties:
+        course:
+          type: object
+          required:
+          - id
+          - status
+          properties:
+            id:
+              type: string
+              format: uuid
+            title:
+              type: string
+            status:
+              type: string
+              enum:
+              - pending
+              - approved
+              - rejected
+              - archived
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+    CourseModule:
+      type: object
+      required:
+      - id
+      - title
+      - order_index
+      - lectures
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        order_index:
+          type: integer
+        lectures:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseLecture'
+    CourseLecture:
+      type: object
+      required:
+      - id
+      - title
+      - order_index
+      - has_video
+      - resource_count
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        duration_seconds:
+          type: integer
+          nullable: true
+        order_index:
+          type: integer
+        has_video:
+          type: boolean
+        resource_count:
+          type: integer
+        transcript:
+          type: string
+          nullable: true
+          description: Included only for Instructor/Admin managed detail.
+    CourseDetailResponse:
+      type: object
+      required:
+      - course
+      - modules
+      properties:
+        course:
+          type: object
+          required:
+          - id
+          - title
+          - status
+          - price
+          - rating
+          - rating_count
+          properties:
+            id:
+              type: string
+              format: uuid
+            title:
+              type: string
+            description:
+              type: string
+              nullable: true
+            category:
+              type: string
+              nullable: true
+            difficulty:
+              type: string
+              nullable: true
+            price:
+              type: number
+            pricing_tier:
+              type: string
+              enum:
+              - free
+              - paid
+            rating:
+              type: number
+              nullable: true
+              description: Average submitted student star rating, rounded to one decimal place; null when unrated.
+            rating_count:
+              type: integer
+              minimum: 0
+            status:
+              type: string
+              enum:
+              - pending
+              - approved
+              - rejected
+              - archived
+            instructor_name:
+              type: string
+            instructor_email:
+              type: string
+              format: email
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseModule'
+    CourseApprovalRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - decision
+      properties:
+        decision:
+          type: string
+          enum:
+          - approved
+          - rejected
+        comment:
+          type: string
+          maxLength: 2000
+    ModuleCreateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - order_index
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+        order_index:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+    ModuleUpdateRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+    LectureCreateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - order_index
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+        duration_seconds:
+          type: integer
+          minimum: 0
+          nullable: true
+          maximum: 2147483647
+        transcript:
+          type: string
+          nullable: true
+        order_index:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+    LectureUpdateRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+        duration_seconds:
+          type: integer
+          minimum: 0
+          nullable: true
+          maximum: 2147483647
+        transcript:
+          type: string
+          nullable: true
+    ReorderRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - ordered_ids
+      properties:
+        ordered_ids:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+          maxItems: 200
+    PendingCourseListResponse:
+      type: object
+      required:
+      - courses
+      - pagination
+      properties:
+        courses:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              title:
+                type: string
+              description:
+                type: string
+                nullable: true
+              category:
+                type: string
+                nullable: true
+              difficulty:
+                type: string
+                nullable: true
+              price:
+                type: number
+              instructor_name:
+                type: string
+              instructor_email:
+                type: string
+                format: email
+              submitted_at:
+                type: string
+                format: date-time
+              created_at:
+                type: string
+                format: date-time
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    AdminRoleUpdateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - role
+      - action
+      properties:
+        role:
+          type: string
+          enum:
+          - student
+          - instructor
+          - admin
+        action:
+          type: string
+          enum:
+          - assign
+          - revoke
+    AdminUserStatusRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - suspended
+      properties:
+        suspended:
+          type: boolean
+          description: true suspends; false reactivates. Suspension revokes existing refresh sessions.
+    AdminUserListResponse:
+      type: object
+      required:
+      - users
+      - pagination
+      properties:
+        users:
+          type: array
+          items:
+            type: object
+            required:
+            - id
+            - full_name
+            - email
+            - status
+            - roles
+            - joined_at
+            properties:
+              id:
+                type: string
+                format: uuid
+              full_name:
+                type: string
+              email:
+                type: string
+                format: email
+              status:
+                type: string
+                enum:
+                - active
+                - suspended
+              roles:
+                type: array
+                items:
+                  type: string
+                  enum:
+                  - student
+                  - instructor
+                  - admin
+              course_count:
+                type: integer
+              joined_at:
+                type: string
+                format: date-time
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    ModuleCreateResponse:
+      type: object
+      required:
+      - module
+      properties:
+        module:
+          type: object
+          required:
+          - id
+          - course_id
+          - title
+          - order_index
+          properties:
+            id:
+              type: string
+              format: uuid
+            course_id:
+              type: string
+              format: uuid
+            title:
+              type: string
+            order_index:
+              type: integer
+    ModuleUpdateResponse:
+      type: object
+      required:
+      - module
+      properties:
+        module:
+          type: object
+          required:
+          - id
+          - title
+          - updated_at
+          properties:
+            id:
+              type: string
+              format: uuid
+            title:
+              type: string
+            updated_at:
+              type: string
+              format: date-time
+    LectureCreateResponse:
+      type: object
+      required:
+      - lecture
+      properties:
+        lecture:
+          type: object
+          required:
+          - id
+          - module_id
+          - title
+          - order_index
+          properties:
+            id:
+              type: string
+              format: uuid
+            module_id:
+              type: string
+              format: uuid
+            title:
+              type: string
+            order_index:
+              type: integer
+    LectureUpdateResponse:
+      type: object
+      required:
+      - lecture
+      properties:
+        lecture:
+          type: object
+          required:
+          - id
+          - title
+          - updated_at
+          properties:
+            id:
+              type: string
+              format: uuid
+            title:
+              type: string
+            updated_at:
+              type: string
+              format: date-time
+    AdminRoleUpdateResponse:
+      type: object
+      required:
+      - user
+      properties:
+        user:
+          type: object
+          required:
+          - user_id
+          - roles
+          properties:
+            user_id:
+              type: string
+              format: uuid
+            roles:
+              type: array
+              items:
+                type: string
+                enum:
+                - student
+                - instructor
+                - admin
+    AdminUserStatusResponse:
+      type: object
+      required:
+      - user
+      properties:
+        user:
+          type: object
+          required:
+          - user_id
+          - status
+          properties:
+            user_id:
+              type: string
+              format: uuid
+            status:
+              type: string
+              enum:
+              - active
+              - suspended
+    AssignmentCreateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - course_id
+      - title
+      - instructions
+      properties:
+        course_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        instructions:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        rubric:
+          type: object
+          additionalProperties: true
+          default: {}
+        due_date:
+          type: string
+          format: date-time
+          nullable: true
+    AssignmentGradeRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - grade
+      properties:
+        grade:
+          type: number
+          minimum: 0
+          maximum: 999.99
+          multipleOf: 0.01
+        feedback:
+          type: string
+          maxLength: 10000
+          nullable: true
+    QuizCreateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - module_id
+      - title
+      - questions
+      properties:
+        module_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 5000
+          nullable: true
+        is_published:
+          type: boolean
+          default: false
+        questions:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - question_text
+            - question_type
+            properties:
+              question_text:
+                type: string
+                minLength: 1
+                maxLength: 5000
+              question_type:
+                type: string
+                enum:
+                - mcq
+                - multi_select
+                - short_answer
+              points:
+                type: number
+                minimum: 0.01
+                maximum: 9999.99
+                multipleOf: 0.01
+                default: 1
+              options:
+                type: array
+                maxItems: 10
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                  - option_text
+                  properties:
+                    option_text:
+                      type: string
+                      minLength: 1
+                      maxLength: 1000
+                    is_correct:
+                      type: boolean
+                      default: false
+    QuizAttemptSubmitRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - answers
+      properties:
+        answers:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - question_id
+            properties:
+              question_id:
+                type: string
+                format: uuid
+              selected_option_ids:
+                type: array
+                maxItems: 10
+                uniqueItems: true
+                items:
+                  type: string
+                  format: uuid
+              text_answer:
+                type: string
+                maxLength: 20000
+                nullable: true
+    QuizReviewRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - points_awarded
+      properties:
+        points_awarded:
+          type: number
+          minimum: 0
+          maximum: 9999.99
+          multipleOf: 0.01
+  responses:
+    RateLimitExceeded:
+      description: The request limit was exceeded. Retry after the interval in the Retry-After header.
+      headers:
+        RateLimit-Limit:
+          schema:
+            type: integer
+        RateLimit-Remaining:
+          schema:
+            type: integer
+        RateLimit-Reset:
+          schema:
+            type: integer
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+    RateLimitUnavailable:
+      description: Redis-backed request protection is unavailable. The request is rejected rather than bypassing
+        the limit.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+x-project-phase-status: P4-4A-Express-AI-Tutor-proxy-added; P2-core-LMS-implemented; GAP-09-analytics-blocked
+x-source: Vertexon Learning Technologies — LMS-AI PRD v1.0, Sections 3, 5, 7, 8, 9, 10 and 11.
+x-contract-notes:
+- The PRD specifies /api/v1 as the base path.
+- The active paths section lists operations registered in the current Express application, including the Phase 4 AI Tutor proxy. FastAPI internal routes remain private and server-to-server only. GAP-02 payment records/revenue aggregation, GAP-03 threaded discussions, GAP-04 report moderation and GAP-05 ratings have owner-local verification. The 1 December 2026 full run passed unit tests 23/23 and database integration tests 21/21, along with typecheck, lint, build, migration, seed and audit checks. This does not verify this new remediation patch or a fresh extraction.
+- GET /health and GET /ready are unauthenticated process-liveness and dependency-readiness probes.
+- Authentication endpoints are implemented in Phase 2. `/auth/me` requires a bearer access token.
+- Authentication endpoints are limited to 10 requests per IP per minute.
+- Protected course and enrollment operations must use tenant-scoped ownership middleware before reading or mutating
+  resources.
+- Refresh tokens are delivered only through the HttpOnly `vertexlearn_refresh` cookie, not in JSON responses.
+- Public registration always creates a Student in the default tenant; clients cannot submit a role or tenant ID.
+- The PRD provides complete example payloads only for POST /auth/login, POST /ai/chat/sessions/{id}/messages and
+  the standard validation error. Other request/response schemas and most HTTP status codes are not fully specified.
+- For operations without a documented response code or payload, the default response explicitly records that the
+  PRD leaves those details unspecified.
+- Role labels in operation descriptions follow the PRD endpoints and role-permission matrix; enforcement is a backend
+  responsibility.
+- Course writes accept a numeric `price`; responses derive `pricing_tier` as `free` when price is zero and `paid` when it is greater than zero. Payment processing is not implemented, and paid-course enrollment remains blocked under GAP-02.
+
+- Assignment file submission is intentionally disabled until GAP-12 file limits, storage controls and retention
+  are approved. The endpoint returns UPLOAD_POLICY_NOT_APPROVED.
+- Multi-select quiz questions use exact-set grading with no partial credit. A non-empty short answer is pending
+  until manual review; a blank answer receives zero points.
+- The database schema for quizzes and quiz answers matches the applied P2-2 v1.4 migration.
+- 'P2-9: authenticated routes are limited to 100 requests per minute per user; authentication routes are limited
+  to 10 requests per minute per IP. Redis failure rejects requests with RATE_LIMIT_UNAVAILABLE rather than bypassing
+  protection.'
+- 'P2-9: course catalogue and course metadata cache entries default to a 300-second TTL. Cache invalidation uses
+  a tenant-scoped version key. Leaderboard TTL remains 60 seconds, but no leaderboard endpoint is enabled until
+  its ranking definition is approved.'
+- 'P2-9: BullMQ handles recommendation refresh and notification email jobs. Jobs use tenant-scoped identifiers, retry/backoff and deterministic IDs.'
+- 'P2-9: notification email is delivered to the local Mailpit SMTP service only. No real email provider is configured; in-app notifications remain available if email enqueueing fails.'
+- 'P2-9: platform and course analytics endpoints return ANALYTICS_DEFINITION_PENDING (503) until GAP-09 formulas,
+  period, timezone, currency semantics and denominators are approved. GAP-02 provides a tenant-scoped payment record table and successful-only aggregation; no payment rows are seeded or accepted through a public API. Revenue is unavailable when no genuine successful rows exist.'
+- 'GAP-08: certificate issuance is enabled automatically when all lecture learning units in an approved course are complete. This implementation interpretation must be verified in the latest owner run.'
+- 'P2-9: audit rows are inserted transactionally for privileged actions and selected assessment/communication events.
+  No automatic log deletion is enabled because audit retention duration remains unapproved.'
+
+# PRD alignment audit: see docs/phase2/PRD_ALIGNMENT_AUDIT_v1.0.md for the explicit distinction between PRD requirements, approved interpretations and unresolved source ambiguities.

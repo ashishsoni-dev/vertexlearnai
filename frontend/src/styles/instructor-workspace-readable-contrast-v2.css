@@ -1,0 +1,660 @@
+/*
+ * VertexLearn AI — Instructor workspace light-mode contrast refinement v2
+ * Applies only to the Instructor workspace in light mode.
+ * Purpose: improve text/icon contrast and remove leftover Emerald decorative
+ * accents without changing dark mode or semantic success/warning/error states.
+ */
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] {
+  --instructor-ink: #29232D;
+  --instructor-copy: #514858;
+  --instructor-muted: #625969;
+  --instructor-soft: #746A79;
+  --instructor-line: #D6CBDD;
+  --instructor-surface: #F8F4F8;
+  --instructor-surface-raised: #FCFAFC;
+  --instructor-surface-tint: #F0EAF3;
+  --instructor-coral: #B83F56;
+  --instructor-coral-strong: #963348;
+  --instructor-violet: #6E4AC7;
+  --instructor-violet-strong: #5835A8;
+  --instructor-amber: #8B5B00;
+  --instructor-success: #17664E;
+  color: var(--instructor-ink);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .screen-page {
+  color: var(--instructor-ink);
+}
+
+/* Shared readable copy, form labels and understated helper text. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-welcome-copy > p:not(.instructor-eyebrow),
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-welcome-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-demo-label,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-panel-footnote,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-dashboard-footer-note,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-info > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-info > p span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-review-row small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-activity-row small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-activity-row time,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-insight-row > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-announcement-card p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-announcement-card time,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-hero-copy > p:not(.course-management-eyebrow),
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-heading > div:first-child > p:last-child,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-breadcrumb,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-breadcrumb > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-step small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-panel-heading p:not(.course-panel-eyebrow),
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-panel-footer > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-side-card > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-side-card small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-settings-card > div > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card-body > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card-footer > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-footnote,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .builder-field-label,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .builder-field-hint,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .builder-field-counter,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-selected-file-name,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-field-helper,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-target small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-target-count,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-dropzone small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-list-heading > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-row small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-empty,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-empty p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-level,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-copy > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-module small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-module p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-module p span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-empty-copy,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-side-heading p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-hero-copy > p:not(.operations-eyebrow),
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-hero-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-demo-note,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-privacy-note,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-disclaimer,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-panel-kicker,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-row-copy > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-row-copy > small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-row-actions > small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-submission-count,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-student-table th,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-student-table td,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-chart-wrap,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-chart-legend,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-quality,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-chip,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-demo-chip,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-dialog-heading p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-dialog-note,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-hero-copy p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-panel-heading p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-message,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-demo-note,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-meta {
+  color: var(--instructor-copy);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-eyebrow,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-panel-eyebrow,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-eyebrow,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-panel-eyebrow,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-eyebrow,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-eyebrow {
+  color: var(--instructor-coral-strong);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-panel-heading h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-metric-card strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-title-row h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-review-row strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-activity-row strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-insight-row strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-announcement-card strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-heading h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-heading h1,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-panel-heading h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-side-card h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card-body strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-list-heading h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-row strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-copy h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-curriculum h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-checklist h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-module strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-help-card strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-panel-heading h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-row-copy strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-summary-card strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-analytics-metrics strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-draft-title,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-quiz-row strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-announcement-item strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-hero-copy h1,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-panel-heading h2,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-topline strong {
+  color: var(--instructor-ink);
+}
+
+/* Dashboard icon palette: violet, coral and amber; green stays reserved for real success states. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-metric-icon--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-metric-icon--green,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-quick-action--cyan > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-quick-action--green > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-symbol--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-symbol--green,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-review-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-insight-row > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-activity-row > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-announcement-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-panel-heading-icon {
+  color: var(--instructor-violet-strong);
+  background-color: rgba(110, 74, 199, .105);
+  border-color: rgba(110, 74, 199, .22);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-metric-icon--violet,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-quick-action--violet > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-symbol--violet {
+  color: var(--instructor-violet-strong);
+  background-color: rgba(110, 74, 199, .105);
+  border-color: rgba(110, 74, 199, .22);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-metric-icon--amber,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-quick-action--amber > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-symbol--amber {
+  color: var(--instructor-amber);
+  background-color: rgba(148, 96, 0, .09);
+  border-color: rgba(148, 96, 0, .20);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-quick-action,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-review-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-activity-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-insight-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-announcement-card {
+  border-color: var(--instructor-line);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-quick-action strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-course-title-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-review-row-count {
+  color: var(--instructor-ink);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-legend-dot--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-chart-line--completions,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-chart-point--completions {
+  color: var(--instructor-coral);
+  stroke: var(--instructor-coral);
+  background: var(--instructor-coral);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-chart-label,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-chart-y-label {
+  fill: #625969;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-chart-gridline {
+  stroke: #DCD2E1;
+}
+
+/* My Courses: improve the visibility of the cards and their small labels. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-panel,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-panel,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-side-card,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-overview article {
+  background: linear-gradient(145deg, #FAF7FA 0%, #F1EBF4 100%);
+  border-color: #D6CBDD;
+  box-shadow: 0 9px 24px rgba(54, 37, 61, .07);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-art > svg {
+  color: var(--instructor-violet-strong);
+  filter: drop-shadow(0 5px 12px rgba(110, 74, 199, .17));
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-art--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-art--green {
+  background: linear-gradient(135deg, #E8E0F1, #F4E8F0);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-art--amber {
+  background: linear-gradient(135deg, #F1E8DB, #F5EBF1);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-art--violet {
+  background: linear-gradient(135deg, #E9E1F2, #F2E9F1);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card-body > p,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-management-card-footer > span {
+  color: #514858;
+}
+
+/* Course Builder: thumbnails, resources, controls and helper text. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview {
+  color: var(--instructor-ink);
+  background:
+    radial-gradient(circle at 80% 22%, rgba(110, 74, 199, .19), transparent 38%),
+    radial-gradient(circle at 16% 90%, rgba(184, 63, 86, .12), transparent 42%),
+    linear-gradient(135deg, #E8E0F1 0%, #F3E9F0 58%, #EDE7F2 100%);
+  border-color: #CBBBD7;
+  box-shadow: inset 0 1px rgba(255,255,255,.74), 0 5px 15px rgba(54,37,61,.07);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview::before {
+  border-color: rgba(110, 74, 199, .26);
+  box-shadow: 0 0 0 15px rgba(110, 74, 199, .045), 0 0 0 32px rgba(184, 63, 86, .035);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview > svg {
+  color: var(--instructor-violet-strong);
+  filter: drop-shadow(0 4px 10px rgba(72, 48, 116, .18));
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview strong {
+  color: #29232D;
+  text-shadow: none;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview small {
+  color: #514858;
+  font-weight: 650;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview--green,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview--violet {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(110, 74, 199, .18), transparent 38%),
+    linear-gradient(135deg, #E8E0F1, #F4E9F0 62%, #EDE7F2);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview--amber {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(148, 96, 0, .13), transparent 38%),
+    linear-gradient(135deg, #F1E8DB, #F4EAF0 62%, #EEE7F2);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-thumbnail-preview-glow {
+  background: radial-gradient(ellipse at 78% 22%, rgba(110, 74, 199, .16), transparent 48%);
+}
+
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-panel-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-target > span:first-child,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-dropzone > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-empty > svg,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-type-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-icon {
+  color: var(--instructor-violet-strong);
+  background: rgba(110, 74, 199, .10);
+  border-color: rgba(110, 74, 199, .21);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-icon--pdf {
+  color: var(--instructor-coral-strong);
+  background: rgba(184, 63, 86, .10);
+  border-color: rgba(184, 63, 86, .20);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-icon--video {
+  color: var(--instructor-violet-strong);
+  background: rgba(110, 74, 199, .10);
+  border-color: rgba(110, 74, 199, .21);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-icon--slides {
+  color: var(--instructor-amber);
+  background: rgba(148, 96, 0, .09);
+  border-color: rgba(148, 96, 0, .20);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-dropzone {
+  color: var(--instructor-ink);
+  background: linear-gradient(135deg, rgba(110, 74, 199, .055), rgba(184, 63, 86, .045));
+  border-color: rgba(110, 74, 199, .36);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-dropzone:hover {
+  background: linear-gradient(135deg, rgba(110, 74, 199, .10), rgba(184, 63, 86, .07));
+  border-color: var(--instructor-violet);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-dropzone > b {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, var(--instructor-coral), var(--instructor-violet));
+  border-color: transparent;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-target,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-empty,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-editor,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-card {
+  color: var(--instructor-ink);
+  background: #F5F0F6;
+  border-color: var(--instructor-line);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-target strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-row strong,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-list-heading h3,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-editor-heading strong {
+  color: var(--instructor-ink);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-target small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-row small,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-list-heading > span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-editor-heading small {
+  color: var(--instructor-copy);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-row > button {
+  color: #625969;
+  background: #F8F4F8;
+  border-color: #D6CBDD;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-resource-row > button:hover {
+  color: var(--instructor-coral-strong);
+  background: rgba(184, 63, 86, .08);
+  border-color: rgba(184, 63, 86, .22);
+}
+
+/* Curriculum rows, lesson type icons and builder-side cards. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-card.is-active,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-row.is-selected {
+  background: #EEE7F4;
+  border-color: rgba(110, 74, 199, .34);
+  box-shadow: inset 3px 0 var(--instructor-violet);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-header,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-row {
+  border-color: #DDD3E3;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-header > input,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-order,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-inline-title-input,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-editor-fields input,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-editor-fields textarea {
+  color: var(--instructor-ink);
+  background: #FCFAFC;
+  border-color: #D2C7D9;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-toggle,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-actions button,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-actions button {
+  color: #514858;
+  background: #F8F4F8;
+  border-color: #D6CBDD;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-toggle:hover,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-module-actions button:hover:not(:disabled),
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-lesson-actions button:hover:not(:disabled) {
+  color: var(--instructor-violet-strong);
+  background: #EEE7F4;
+  border-color: rgba(110, 74, 199, .30);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-help-card > span {
+  color: var(--instructor-violet-strong);
+  background: rgba(110, 74, 199, .11);
+  border: 1px solid rgba(110, 74, 199, .20);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-help-card p {
+  color: var(--instructor-copy);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-settings-card > div {
+  border-color: #DDD3E3;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-settings-card > div > span {
+  color: var(--instructor-muted);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-settings-card > div > strong {
+  color: var(--instructor-ink);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-side-heading > span {
+  color: var(--instructor-coral-strong);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-progress-meter {
+  background: #E2D8E7;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-progress-meter > span {
+  background: linear-gradient(90deg, var(--instructor-coral), var(--instructor-violet));
+}
+
+/* Review artwork: dark text over a pale Soft Pearl cover, never white-on-pastel. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art {
+  color: var(--instructor-ink);
+  background: linear-gradient(135deg, #E8E0F1, #F3E9F0 62%, #EDE7F2);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art::before {
+  border-color: rgba(110, 74, 199, .25);
+  box-shadow: 0 0 0 13px rgba(110, 74, 199, .045);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art > svg {
+  color: var(--instructor-violet-strong);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art > span {
+  color: var(--instructor-ink);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art--green,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art--violet {
+  background: linear-gradient(135deg, #E8E0F1, #F3E9F0 62%, #EDE7F2);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-art--amber {
+  background: linear-gradient(135deg, #F1E8DB, #F4EAF0 62%, #EEE7F2);
+}
+
+/* Status colours remain semantic, but their foregrounds are dark enough for light surfaces. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-status-pill--published,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-visibility-choice > span.is-selected,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-review-checklist > div.is-complete svg,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-status-pill--success,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-grade-pill,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-table-check,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-toast {
+  color: #17664E;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-visibility-choice > span.is-selected {
+  background: #E5F2EC;
+  border-color: #B9DCCB;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-feedback {
+  color: #17664E;
+  background: #EAF4EF;
+  border-color: #C4E1D2;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-publish-note {
+  color: #514858;
+  background: rgba(110, 74, 199, .065);
+  border-color: rgba(110, 74, 199, .19);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-publish-note > svg {
+  color: var(--instructor-violet-strong);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-publish-note strong {
+  color: var(--instructor-ink);
+}
+
+/* Operations: coherent icon tones, stronger copy, legible controls and tab states. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-summary-icon--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-summary-icon--green,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-metric-icon--cyan,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-metric-icon--green,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-row-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-quiz-row-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-file-icon,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-dialog-heading > div > span {
+  color: var(--instructor-violet-strong);
+  background: rgba(110, 74, 199, .10);
+  border-color: rgba(110, 74, 199, .21);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-summary-icon--violet,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-metric-icon--violet {
+  color: var(--instructor-violet-strong);
+  background: rgba(110, 74, 199, .10);
+  border-color: rgba(110, 74, 199, .21);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-summary-icon--amber,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-metric-icon--amber {
+  color: var(--instructor-amber);
+  background: rgba(148, 96, 0, .09);
+  border-color: rgba(148, 96, 0, .20);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-tabs button {
+  color: #514858;
+  border-color: #D6CBDD;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-tabs button.is-active {
+  color: #FFFFFF;
+  background: linear-gradient(105deg, var(--instructor-coral), var(--instructor-coral-strong));
+  border-color: var(--instructor-coral-strong);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-tabs button.is-active svg,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-tabs button.is-active small {
+  color: #FFFFFF;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-tabs button:not(.is-active):hover {
+  color: var(--instructor-violet-strong);
+  background: #EEE7F4;
+  border-color: rgba(110, 74, 199, .25);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-panel,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-summary-card,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-question-draft-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-question,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-quiz-row,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-announcement-item,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-submission-card {
+  color: var(--instructor-ink);
+  background: linear-gradient(145deg, #FAF7FA, #F1EBF4);
+  border-color: var(--instructor-line);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-field label,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-field label,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-field,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-field {
+  color: var(--instructor-copy);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-field input,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-field select,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-field textarea,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-field input,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-field textarea,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-question textarea {
+  color: var(--instructor-ink);
+  background: #FCFAFC;
+  border-color: #CFC3D5;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-field input::placeholder,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-field textarea::placeholder,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-field input::placeholder,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-field textarea::placeholder,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-ai-question textarea::placeholder {
+  color: #746A79;
+  opacity: 1;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-student-table-wrap {
+  background: #F8F4F8;
+  border-color: var(--instructor-line);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-student-table th {
+  color: #514858;
+  background: #ECE5F0;
+  border-color: #D6CBDD;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-student-table td {
+  color: #403746;
+  border-color: #DED5E3;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-chart-legend span,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-chart-wrap text {
+  fill: #514858;
+  color: #514858;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-feedback-toast {
+  background: #EAF4EF;
+  border-color: #C4E1D2;
+}
+
+/* Notifications: keep category meaning but use readable ink and coordinated icon tiles. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-hero,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-panel {
+  background: linear-gradient(145deg, #FAF7FA, #F1EBF4);
+  border-color: var(--instructor-line);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-category-icon {
+  color: var(--instructor-violet-strong);
+  background: rgba(110, 74, 199, .10);
+  border-color: rgba(110, 74, 199, .21);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-category-icon.category-course-review {
+  color: var(--instructor-coral-strong);
+  background: rgba(184, 63, 86, .10);
+  border-color: rgba(184, 63, 86, .20);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-category-icon.category-moderation {
+  color: var(--instructor-amber);
+  background: rgba(148, 96, 0, .09);
+  border-color: rgba(148, 96, 0, .20);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-main {
+  color: var(--instructor-ink);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-message,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-meta,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-demo-note {
+  color: var(--instructor-copy);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item.is-unread {
+  background: rgba(110, 74, 199, .055);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-actions button {
+  color: #514858;
+  background: #F8F4F8;
+  border-color: #DDD3E3;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-item-actions button:hover {
+  color: var(--instructor-coral-strong);
+  background: rgba(184, 63, 86, .08);
+  border-color: rgba(184, 63, 86, .22);
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .notification-mark-all {
+  color: var(--instructor-violet-strong);
+  background: rgba(110, 74, 199, .08);
+  border-color: rgba(110, 74, 199, .22);
+}
+
+/* Keep the shared workspace controls legible for the Instructor role. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .workspace-sidebar {
+  background: #F8F4F8;
+  border-right-color: #D6CBDD;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .workspace-label,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .role-switcher,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .sidebar-bottom p {
+  color: #625969;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .sidebar-link {
+  color: #514858;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .workspace-topbar {
+  background: rgba(248, 244, 248, .96);
+  border-bottom-color: #D6CBDD;
+}
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .icon-button,
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .global-search-field {
+  color: #403746;
+  background: #FCFAFC;
+  border-color: #D6CBDD;
+}
+
+/* Strong, consistent focus indication. */
+:root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] :focus-visible {
+  outline: 2px solid var(--instructor-violet);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-art,
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-list-art-glow,
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .instructor-art-laptop,
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .course-builder-art-spark,
+  :root[data-theme="light"] .workspace-layout[data-workspace-role="instructor"] .operations-art-spark {
+    animation: none !important;
+    transition: none !important;
+  }
+}

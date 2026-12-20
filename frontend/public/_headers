@@ -1,0 +1,7 @@
+# Keep the HTML entrypoint fresh so it references the current hashed assets.
+/index.html
+  Cache-Control: no-cache
+
+# Vite emits content-hashed filenames under /assets/; these can be cached long-term.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

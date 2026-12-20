@@ -1,0 +1,25 @@
+name: vertexlearn-ai-p3-migration-test
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    container_name: vertexlearn-p3-pgvector-test
+    restart: "no"
+    environment:
+      POSTGRES_DB: vertexlearn_phase3_test
+      POSTGRES_USER: vertexlearn_test
+      POSTGRES_PASSWORD: vertexlearn_test_only
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - vertexlearn_p3_pgvector_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  vertexlearn_p3_pgvector_test_data:
+    name: vertexlearn_p3_pgvector_test_data

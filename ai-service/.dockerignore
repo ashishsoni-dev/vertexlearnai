@@ -1,0 +1,6 @@
+# Allow-list only the Python dependency manifest and service package.
+# Everything else (including local secrets, .env files, tests and virtualenvs) is excluded.
+**
+!requirements.txt
+!app/
+!app/**
